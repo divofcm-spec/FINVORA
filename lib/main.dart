@@ -323,7 +323,7 @@ class AiPage extends StatefulWidget {
 class _AiPageState extends State<AiPage>{
   final input=TextEditingController();final messages=<String>['Halo! Saya FINVORA AI. Saya dapat membantu menjelaskan konsep keuangan, anggaran, dan skenario bisnis.'];
   @override void dispose(){input.dispose();super.dispose();}
-  void send(){final s=input.text.trim();if(s.isEmpty)return;setState((){messages.add('Anda: '+s);messages.add('FINVORA AI: Fitur ini masih mode demo dan belum terhubung ke layanan AI atau data pasar langsung.');input.clear();});}
+  void send(){final s=input.text.trim();if(s.isEmpty)return;setState((){messages.add('Anda: '+s);messages.add('FINVORA AI • ANALISIS DEMO: Saldo tersedia '+rupiah(DemoLedger.instance.balance)+'. Total pendapatan '+rupiah(DemoLedger.instance.income)+', pengeluaran '+rupiah(DemoLedger.instance.expense)+', dan laba/rugi '+rupiah(DemoLedger.instance.profit)+'. '+(DemoLedger.instance.profit>=0?'Saat ini simulasi mencatat surplus. Pantau biaya dan pertahankan arus kas positif.':'Saat ini simulasi mencatat defisit. Evaluasi pengeluaran dan tingkatkan pendapatan.')+' Analisis ini memakai perhitungan lokal, bukan AI online.' );input.clear();});}
   @override Widget build(BuildContext context)=>Frame(title:'FINVORA AI',subtitle:'Asisten untuk memahami konsep dan keputusan finansial.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(children:[
       const Row(children:[CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.auto_awesome,color:mint)),SizedBox(width:10),Text('FINVORA Assistant',style:TextStyle(fontWeight:FontWeight.bold)),Spacer(),Chip(label:Text('DEMO'))]),
