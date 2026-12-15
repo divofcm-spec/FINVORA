@@ -291,7 +291,7 @@ class DashboardPage extends StatelessWidget {
       Row(children:[Icon(Icons.trending_up,color:Color(0xFF9AF0C9),size:17),SizedBox(width:5),Text('Usaha: '+DemoLedger.instance.businessType+'  •  MODE DEMO',style:TextStyle(color:Color(0xFFB9F5D8),fontSize:11,fontWeight:FontWeight.bold))]),
     ])),
     const SizedBox(height:14),
-    LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?3:1;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==1?3.1:2.1,children:[
+    LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?4:2;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==2?1.85:2.0,children:[
       Metric(title:tr('Pemasukan'),value:rupiah(DemoLedger.instance.income),note:'Total pendapatan demo',icon:Icons.south_west,color:mint),
       Metric(title:tr('Pengeluaran'),value:rupiah(DemoLedger.instance.expense),note:'Total pengeluaran demo',icon:Icons.north_east,color:Color(0xFFFFB45C)),
       Metric(title:tr('Laba bersih'),value:rupiah(DemoLedger.instance.profit),note:'Pendapatan dikurangi biaya',icon:Icons.savings_outlined,color:Color(0xFF7FA8FF)),
