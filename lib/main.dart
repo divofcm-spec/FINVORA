@@ -435,20 +435,32 @@ class _SimulatorPageState extends State<SimulatorPage>{
 class AcademyPage extends StatelessWidget {
   const AcademyPage({super.key});
   @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA Academy'),subtitle:tr('Materi singkat untuk membangun pemahaman finansial.'),child:Column(children:[
-    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:'Membangun anggaran pribadi',body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'8 menit • Pemula'),
-    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:'Mengenal risiko dan imbal hasil',body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'12 menit • Pemula'),
-    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:'Dasar arus kas usaha',body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'10 menit • Menengah'),
-    Course(icon:Icons.public,category:'EKONOMI',title:'Memahami inflasi',body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'7 menit • Pemula'),
+    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:'Membangun anggaran pribadi',body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'3 menit • Pemula',content:'Anggaran membantu kita mengetahui ke mana uang digunakan.\n\nMulailah dengan mencatat seluruh pemasukan. Setelah itu, kelompokkan pengeluaran menjadi kebutuhan pokok, kewajiban, tabungan, dan keinginan.\n\nBandingkan rencana dengan pengeluaran sebenarnya setiap minggu. Jika pengeluaran melebihi rencana, cari kategori yang bisa disesuaikan. Anggaran bukan sekadar membatasi uang, tetapi membantu mengambil keputusan dengan lebih sadar.'),
+    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:'Mengenal risiko dan imbal hasil',body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'3 menit • Pemula',content:'Imbal hasil adalah keuntungan atau kerugian dari suatu investasi. Risiko adalah kemungkinan hasil yang diterima berbeda dari harapan, termasuk kemungkinan kehilangan sebagian nilai investasi.\n\nSetiap jenis aset memiliki karakteristik berbeda. Saham dapat mengalami perubahan harga yang besar, sedangkan obligasi memiliki risiko suku bunga dan gagal bayar. Reksa dana juga memiliki risiko sesuai aset yang dikelolanya.\n\nDiversifikasi berarti menyebarkan dana ke beberapa aset agar hasil tidak bergantung pada satu pilihan saja. Kenali tujuan, jangka waktu, dan risiko sebelum mengambil keputusan.'),
+    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:'Dasar arus kas usaha',body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'3 menit • Menengah',content:'Arus kas mencatat uang yang benar-benar masuk dan keluar dari bisnis. Contohnya, penjualan tunai menambah kas, sedangkan pembayaran sewa mengurangi kas.\n\nLaba tidak selalu sama dengan kas. Usaha bisa mencatat penjualan secara kredit dan memperoleh laba, tetapi uang dari pelanggan belum diterima. Sebaliknya, pembelian mesin mengurangi kas saat dibayar, tetapi mesin merupakan aset yang digunakan dalam jangka panjang.\n\nPantau arus kas secara rutin agar bisnis dapat membayar pemasok, gaji, dan biaya operasional tepat waktu.'),
+    Course(icon:Icons.public,category:'EKONOMI',title:'Memahami inflasi',body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'2 menit • Pemula',content:'Inflasi adalah kenaikan harga barang dan jasa secara umum dalam suatu periode. Ketika inflasi terjadi, jumlah uang yang sama dapat membeli lebih sedikit barang dibandingkan sebelumnya.\n\nBagi rumah tangga, inflasi dapat meningkatkan biaya kebutuhan sehari-hari. Bagi perusahaan, inflasi dapat menaikkan biaya bahan baku, energi, transportasi, dan upah.\n\nPengusaha dapat memantau perubahan biaya, mengevaluasi pemasok, dan menyusun anggaran secara berkala. Kenaikan harga jual perlu dipertimbangkan dengan hati-hati agar tetap sesuai dengan kondisi pelanggan dan pasar.'),
   ]));
 }
 class Course extends StatelessWidget {
-  final IconData icon;final String category,title,body,duration;
-  const Course({super.key,required this.icon,required this.category,required this.title,required this.body,required this.duration});
-  @override Widget build(BuildContext context)=>Card(child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[
-    CircleAvatar(backgroundColor:const Color(0x2242D6A0),child:Icon(icon,color:mint)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text(category,style:const TextStyle(color:mint,fontSize:9,fontWeight:FontWeight.bold,letterSpacing:1)),Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),Text(body,style:const TextStyle(fontSize:11,color:Colors.grey)),Text(duration,style:const TextStyle(fontSize:10,color:Colors.grey)),
-    ])),const Icon(Icons.chevron_right),
-  ])));
+  final IconData icon;final String category,title,body,duration,content;
+  const Course({super.key,required this.icon,required this.category,required this.title,required this.body,required this.duration,required this.content});
+  @override Widget build(BuildContext context)=>Card(child:InkWell(
+    borderRadius:BorderRadius.circular(18),
+    onTap:()=>showModalBottomSheet<void>(context:context,isScrollControlled:true,showDragHandle:true,builder:(sheetContext)=>SafeArea(child:Padding(
+      padding:EdgeInsets.fromLTRB(22,8,22,MediaQuery.viewInsetsOf(sheetContext).bottom+24),
+      child:SingleChildScrollView(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+        Text(category,style:const TextStyle(color:mint,fontSize:10,fontWeight:FontWeight.bold,letterSpacing:1)),
+        const SizedBox(height:9),Text(title,style:const TextStyle(fontSize:22,fontWeight:FontWeight.w800)),
+        const SizedBox(height:18),Text(content,style:TextStyle(fontSize:15,height:1.65,color:Theme.of(sheetContext).colorScheme.onSurface)),
+        const SizedBox(height:20),Align(alignment:Alignment.centerRight,child:TextButton(onPressed:()=>Navigator.pop(sheetContext),child:const Text('Tutup'))),
+      ])),
+    ))),
+    child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[
+      CircleAvatar(backgroundColor:const Color(0x2242D6A0),child:Icon(icon,color:mint)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(category,style:const TextStyle(color:mint,fontSize:9,fontWeight:FontWeight.bold,letterSpacing:1)),Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),Text(body,style:const TextStyle(fontSize:11,color:Colors.grey)),Text(duration,style:const TextStyle(fontSize:10,color:Colors.grey)),
+      ])),const Icon(Icons.menu_book_outlined,color:mint),
+    ])),
+  ));
 }
 
 class ProfilePage extends StatelessWidget {
