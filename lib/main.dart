@@ -30,6 +30,43 @@ const mint = Color(0xFF42D6A0);
 const darkBg = Color(0xFF101722);
 const darkCard = Color(0xFF192332);
 
+
+class FinvoraLogoMark extends StatelessWidget {
+  final double size;
+  const FinvoraLogoMark({super.key, this.size = 40});
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: size, height: size,
+    child: CustomPaint(painter: _FinvoraLogoPainter()),
+  );
+}
+class _FinvoraLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.width / 108;
+    canvas.save();
+    canvas.scale(scale);
+    final bg = Paint()..color = const Color(0xFF061331);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(0,0,108,108),const Radius.circular(25)),bg);
+    final f = Paint()..color = const Color(0xFF16A9F5);
+    final fPath = Path()
+      ..moveTo(24,82)..lineTo(35,26)..quadraticBezierTo(37,17,47,17)
+      ..lineTo(83,17)..lineTo(77,29)..lineTo(49,29)
+      ..lineTo(46,43)..lineTo(73,43)..lineTo(67,55)
+      ..lineTo(43,55)..lineTo(38,75)..close();
+    canvas.drawPath(fPath,f);
+    final arrow = Paint()..color = const Color(0xFF39E6B1)..style=PaintingStyle.stroke..strokeWidth=7..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round;
+    final arrowPath = Path()..moveTo(29,84)..quadraticBezierTo(57,78,75,58)..lineTo(87,43);
+    canvas.drawPath(arrowPath,arrow);
+    final head = Paint()..color = const Color(0xFF39E6B1);
+    final headPath = Path()..moveTo(74,42)..lineTo(91,35)..lineTo(89,54)..close();
+    canvas.drawPath(headPath,head);
+    canvas.restore();
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class FinvoraApp extends StatefulWidget {
   const FinvoraApp({super.key});
   @override State<FinvoraApp> createState() => _FinvoraAppState();
@@ -66,7 +103,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
     ];
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading:false,title:Row(children:[
-        Container(width:34,height:34,decoration:BoxDecoration(color:mint.withOpacity(.14),borderRadius:BorderRadius.circular(11)),child:const Icon(Icons.insights_rounded,color:mint)),
+        const FinvoraLogoMark(size:34),
         const SizedBox(width:10),const Text('FINVORA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
         const SizedBox(width:8),Text('• Financial Intelligence',style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Notifikasi'),content:const Text('Belum ada notifikasi baru.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Tutup'))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]),
