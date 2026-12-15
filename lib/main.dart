@@ -285,7 +285,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
 class DashboardPage extends StatelessWidget {
   final ValueChanged<int> onGo; const DashboardPage({super.key,required this.onGo});
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Selamat datang di FINVORA'),subtitle:tr('Ringkasan keuangan Anda dalam satu tempat.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Container(width:double.infinity,padding:const EdgeInsets.all(23),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF176B58),Color(0xFF183D50)]),borderRadius:BorderRadius.circular(23)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Container(width:double.infinity,padding:const EdgeInsets.all(22),decoration:BoxDecoration(gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xFF102B50),Color(0xFF176B68),Color(0xFF123A52)]),borderRadius:BorderRadius.circular(23)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('TOTAL NET WORTH',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.2)),SizedBox(height:12),
       Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(color:Colors.white,fontSize:30,fontWeight:FontWeight.w900)),SizedBox(height:8),
       Row(children:[Icon(Icons.trending_up,color:Color(0xFF9AF0C9),size:17),SizedBox(width:5),Text('Usaha: '+DemoLedger.instance.businessType+'  •  MODE DEMO',style:TextStyle(color:Color(0xFFB9F5D8),fontSize:11,fontWeight:FontWeight.bold))]),
