@@ -427,6 +427,7 @@ class _AiPageState extends State<AiPage>{
   ]));
 }
 
+IconData _businessTypeIcon(String v){switch(v){case 'Kuliner':return Icons.restaurant_rounded;case 'Retail / Toko':return Icons.storefront_rounded;case 'Kafe / Restoran':return Icons.local_cafe_rounded;case 'Fashion':return Icons.checkroom_rounded;case 'Manufaktur':return Icons.precision_manufacturing_rounded;case 'Pertanian':return Icons.agriculture_rounded;case 'Jasa / Konsultan':return Icons.support_agent_rounded;case 'E-commerce':return Icons.shopping_cart_checkout_rounded;case 'Teknologi':return Icons.devices_rounded;case 'Konstruksi':return Icons.construction_rounded;case 'Pendidikan':return Icons.school_rounded;default:return Icons.business_center_rounded;}}
 class BusinessPage extends StatefulWidget { const BusinessPage({super.key}); @override State<BusinessPage> createState()=>_BusinessPageState(); }
 class _BusinessPageState extends State<BusinessPage> {
   static const types=['Kuliner','Retail / Toko','Kafe / Restoran','Fashion','Manufaktur','Pertanian','Jasa / Konsultan','E-commerce','Teknologi','Konstruksi','Pendidikan','Lainnya'];
@@ -461,7 +462,7 @@ class _BusinessPageState extends State<BusinessPage> {
       Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         const Text('PROFIL USAHA',style:TextStyle(fontSize:10,letterSpacing:1.2,color:mint,fontWeight:FontWeight.bold)),
         const SizedBox(height:8),const Text('Jenis usaha',style:TextStyle(fontWeight:FontWeight.bold)),
-        DropdownButtonFormField<String>(value:l.businessType,items:types.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v){if(v!=null)l.setBusinessType(v);},decoration:const InputDecoration(border:OutlineInputBorder(),prefixIcon:Icon(Icons.storefront_outlined))),
+        DropdownButtonFormField<String>(value:l.businessType,items:types.map((v)=>DropdownMenuItem(value:v,child:Row(children:[Icon(_businessTypeIcon(v),color:mint,size:20),const SizedBox(width:10),Text(v)]))).toList(),selectedItemBuilder:(context)=>types.map((v)=>Row(children:[Icon(_businessTypeIcon(v),color:mint,size:19),const SizedBox(width:9),Text(v)])).toList(),onChanged:(v){if(v!=null)l.setBusinessType(v);},decoration:const InputDecoration(border:OutlineInputBorder(),prefixIcon:Icon(Icons.storefront_outlined))),
         const SizedBox(height:12),Row(children:[Expanded(child:Text('Modal awal\n'+rupiah(l.openingBalance),style:const TextStyle(fontSize:12))),Expanded(child:Text('Kas tersedia\n'+rupiah(l.balance),style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold,color:mint))),IconButton(onPressed:l.transactions.isEmpty?_capital:null,icon:const Icon(Icons.edit_outlined),tooltip:'Ubah modal awal')]),
         const Text('Modal awal dapat diubah sebelum transaksi pertama.',style:TextStyle(fontSize:10,color:Colors.grey)),
       ]))),
