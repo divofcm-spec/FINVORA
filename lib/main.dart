@@ -160,7 +160,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
     final ok=await showDialog<bool>(context:context,builder:(dialogContext)=>StatefulBuilder(builder:(context,setModal)=>AlertDialog(
       title:const Text('Catat transaksi'),
       content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
-        SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('Pengeluaran'),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text('Pendapatan'),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(()=>isIncome=v.first)),
+        SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('Pengeluaran'),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text('Pendapatan'),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(()=>{isIncome=v.first;category=isIncome?'Penjualan':'Operasional';})),
         const SizedBox(height:12),
         TextField(controller:titleCtrl,decoration:const InputDecoration(labelText:'Nama transaksi',hintText:'Contoh: Beli bahan baku')),
         TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Nominal (Rp)',hintText:'Contoh: 250000')),
@@ -198,13 +198,13 @@ class _TransactionsPageState extends State<TransactionsPage> {
 class DashboardPage extends StatelessWidget {
   final ValueChanged<int> onGo; const DashboardPage({super.key,required this.onGo});
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:'Selamat datang di FINVORA',subtitle:'Ringkasan keuangan Anda dalam satu tempat.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Container(width:double.infinity,padding:const EdgeInsets.all(23),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF176B58),Color(0xFF183D50)]),borderRadius:BorderRadius.circular(23)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Container(width:double.infinity,padding:const EdgeInsets.all(23),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF176B58),Color(0xFF183D50)]),borderRadius:BorderRadius.circular(23)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('TOTAL NET WORTH',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.2)),SizedBox(height:12),
       Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(color:Colors.white,fontSize:30,fontWeight:FontWeight.w900)),SizedBox(height:8),
       Row(children:[Icon(Icons.trending_up,color:Color(0xFF9AF0C9),size:17),SizedBox(width:5),Text('+8,4% bulan ini  •  DATA SIMULASI',style:TextStyle(color:Color(0xFFB9F5D8),fontSize:11,fontWeight:FontWeight.bold))]),
     ])),
     const SizedBox(height:14),
-    LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?3:1;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==1?3.1:2.1,children:const[
+    LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?3:1;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==1?3.1:2.1,children:[
       Metric(title:'Pemasukan',value:rupiah(DemoLedger.instance.income),note:'Total pendapatan demo',icon:Icons.south_west,color:mint),
       Metric(title:'Pengeluaran',value:rupiah(DemoLedger.instance.expense),note:'Total pengeluaran demo',icon:Icons.north_east,color:Color(0xFFFFB45C)),
       Metric(title:'Laba bersih',value:rupiah(DemoLedger.instance.profit),note:'Pendapatan dikurangi biaya',icon:Icons.savings_outlined,color:Color(0xFF7FA8FF)),
