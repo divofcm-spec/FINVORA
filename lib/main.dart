@@ -25,17 +25,21 @@ class DemoLedger extends ChangeNotifier {
   final Map<String, int> stock = {};
   final Map<String, double> stockUnitCost = {};
   bool loaded = false;
+  double costOfGoodsSold = 0;
   double get income => transactions.where((t) => t.isIncome).fold(0.0, (a,t) => a+t.amount);
   double get expense => transactions.where((t) => !t.isIncome).fold(0.0, (a,t) => a+t.amount);
   double get balance => openingBalance + income - expense;
-  double get profit => income - expense;
+  double get operatingExpense => transactions.where((t) => !t.isIncome && t.category != 'Persediaan' && t.category != 'Aset').fold(0.0,(a,t)=>a+t.amount);
+  double get assetValue => transactions.where((t)=>!t.isIncome && t.category=='Aset').fold(0.0,(a,t)=>a+t.amount);
+  double get profit => income - operatingExpense - costOfGoodsSold;
   double get inventoryValue => stock.entries.fold(0.0, (a,e) => a + e.value * (stockUnitCost[e.key] ?? 0));
-  double get netWorth => balance + inventoryValue;
+  double get netWorth => balance + inventoryValue + assetValue;
   Future<void> load() async {
     if (loaded) return;
     final p = await SharedPreferences.getInstance();
     openingBalance = p.getDouble('finvora_opening') ?? 100000000;
     businessType = p.getString('finvora_business_type') ?? 'Kuliner';
+    costOfGoodsSold = p.getDouble('finvora_cogs') ?? 0;
     final raw = p.getString('finvora_transactions');
     if (raw != null) { try { final list=jsonDecode(raw) as List; transactions.addAll(list.map((e)=>DemoTransaction(id:e['id'],title:e['title'],category:e['category'],note:e['note']??'',amount:(e['amount'] as num).toDouble(),isIncome:e['isIncome'],date:DateTime.parse(e['date'])))); } catch (_) { transactions.clear(); } }
     final rawStock=p.getString('finvora_stock');
@@ -45,6 +49,7 @@ class DemoLedger extends ChangeNotifier {
   Future<void> _save() async {
     final p=await SharedPreferences.getInstance();
     await p.setDouble('finvora_opening',openingBalance);
+    await p.setDouble('finvora_cogs',costOfGoodsSold);
     await p.setString('finvora_business_type',businessType);
     await p.setString('finvora_transactions',jsonEncode(transactions.map((t)=>{'id':t.id,'title':t.title,'category':t.category,'note':t.note,'amount':t.amount,'isIncome':t.isIncome,'date':t.date.toIso8601String()}).toList()));
     final data=<String,dynamic>{};for(final key in stock.keys){data[key]={'qty':stock[key]??0,'cost':stockUnitCost[key]??0};}
@@ -63,9 +68,10 @@ class DemoLedger extends ChangeNotifier {
   bool sellStock(String name,int qty,double sale){
     final available=stock[name]??0;if(name.trim().isEmpty||qty<=0||qty>available||sale<=0)return false;
     stock[name]=available-qty;
+    costOfGoodsSold += qty*(stockUnitCost[name]??0);
     add(DemoTransaction(id:DateTime.now().microsecondsSinceEpoch.toString(),title:'Penjualan: $name',category:'Penjualan',amount:sale,isIncome:true,date:DateTime.now(),note:'$qty unit terjual'));_save();notifyListeners();return true;
   }
-  void reset(){transactions.clear();stock.clear();stockUnitCost.clear();openingBalance=100000000;businessType='Kuliner';_save();notifyListeners();}
+  void reset(){transactions.clear();stock.clear();stockUnitCost.clear();openingBalance=100000000;businessType='Kuliner';costOfGoodsSold=0;_save();notifyListeners();}
 }
 String rupiah(double n) => 'Rp ' + n.round().toString();
 
@@ -246,7 +252,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
         TextField(controller:titleCtrl,decoration:const InputDecoration(labelText:'Nama transaksi',hintText:'Contoh: Beli bahan baku')),
         TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Nominal (Rp)',hintText:'Contoh: 250000')),
         const SizedBox(height:8),
-        DropdownButtonFormField<String>(value:category,decoration:const InputDecoration(labelText:'Kategori'),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Operasional','Belanja stok','Gaji','Sewa','Transportasi','Pemasaran','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
+        DropdownButtonFormField<String>(value:category,decoration:const InputDecoration(labelText:'Kategori'),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Persediaan','Produksi','Gaji','Operasional','Sewa','Transportasi','Pemasaran','Aset','Ekspansi','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
         TextField(controller:noteCtrl,decoration:const InputDecoration(labelText:'Catatan (opsional)')),
       ])),
       actions:[TextButton(onPressed:()=>Navigator.pop(dialogContext,false),child:const Text('Batal')),FilledButton(onPressed:()=>Navigator.pop(dialogContext,true),child:const Text('Simpan'))],
@@ -282,7 +288,7 @@ class DashboardPage extends StatelessWidget {
     Container(width:double.infinity,padding:const EdgeInsets.all(23),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF176B58),Color(0xFF183D50)]),borderRadius:BorderRadius.circular(23)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('TOTAL NET WORTH',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.2)),SizedBox(height:12),
       Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(color:Colors.white,fontSize:30,fontWeight:FontWeight.w900)),SizedBox(height:8),
-      Row(children:[Icon(Icons.trending_up,color:Color(0xFF9AF0C9),size:17),SizedBox(width:5),Text('+8,4% bulan ini  •  DATA SIMULASI',style:TextStyle(color:Color(0xFFB9F5D8),fontSize:11,fontWeight:FontWeight.bold))]),
+      Row(children:[Icon(Icons.trending_up,color:Color(0xFF9AF0C9),size:17),SizedBox(width:5),Text('Usaha: '+DemoLedger.instance.businessType+'  •  MODE DEMO',style:TextStyle(color:Color(0xFFB9F5D8),fontSize:11,fontWeight:FontWeight.bold))]),
     ])),
     const SizedBox(height:14),
     LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?3:1;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==1?3.1:2.1,children:[
@@ -293,12 +299,13 @@ class DashboardPage extends StatelessWidget {
     const SizedBox(height:22),const Text('Ringkasan arus kas',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),const CashCard(),
     const SizedBox(height:22),const Text('Jelajahi FINVORA',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
     LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?4:2;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:1.35,children:[
-      Feature(icon:Icons.query_stats,title:tr('Market Intelligence'),desc:'Tren dan indikator pasar',tap:()=>onGo(2)),
-      Feature(icon:Icons.account_balance_wallet,title:tr('Portfolio'),desc:'Pantau aset Anda',tap:()=>onGo(3)),
-      Feature(icon:Icons.auto_awesome,title:tr('FINVORA AI'),desc:'Asisten finansial',tap:()=>onGo(4)),
-      Feature(icon:Icons.health_and_safety,title:tr('Kesehatan Bisnis'),desc:'Analisis usaha',tap:()=>onGo(5)),
-      Feature(icon:Icons.tune,title:tr('Simulasi Keputusan'),desc:'Uji skenario',tap:()=>onGo(6)),
-      Feature(icon:Icons.school,title:tr('FINVORA Academy'),desc:'Belajar keuangan',tap:()=>onGo(7)),
+      Feature(icon:Icons.storefront,title:'Bisnis & Operasional',desc:'Kelola aktivitas usaha',tap:()=>onGo(1)),
+      Feature(icon:Icons.receipt_long,title:'Keuangan & Transaksi',desc:'Lihat seluruh arus kas',tap:()=>onGo(2)),
+      Feature(icon:Icons.account_balance_wallet,title:tr('Portfolio'),desc:'Kas, stok, dan aset',tap:()=>onGo(3)),
+      Feature(icon:Icons.query_stats,title:tr('Market Intelligence'),desc:'Indikator pasar • demo',tap:()=>onGo(4)),
+      Feature(icon:Icons.auto_awesome,title:tr('FINVORA AI'),desc:'Asisten lokal demo',tap:()=>onGo(5)),
+      Feature(icon:Icons.tune,title:tr('Simulasi Keputusan'),desc:'Uji skenario bisnis',tap:()=>onGo(6)),
+      Feature(icon:Icons.school,title:'FINVORA Academy',desc:'Belajar keuangan',tap:()=>onGo(7)),
     ]);}),
     const Disclaimer(),
   ])));
@@ -373,21 +380,24 @@ class LinePainter extends CustomPainter {
 
 class PortfolioPage extends StatelessWidget {
   const PortfolioPage({super.key});
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Portfolio'),subtitle:tr('Pantau aset dan alokasi portofolio.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('TOTAL PORTFOLIO VALUE',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),const SizedBox(height:8),
-      Text(rupiah(DemoLedger.instance.netWorth),style:const TextStyle(fontSize:29,fontWeight:FontWeight.w900)),Text('Laba bersih simulasi: '+rupiah(DemoLedger.instance.profit),style:const TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:12)),
-    ]))),
-    const SizedBox(height:18),const Text('Asset allocation',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
-    const Allocation(name:'Reksa dana',amount:'Rp 52,5 jt',percent:42,color:mint),
-    const Allocation(name:'Saham',amount:'Rp 35 jt',percent:28,color:Color(0xFF7FA8FF)),
-    const Allocation(name:'Deposito',amount:'Rp 25 jt',percent:20,color:Color(0xFFFFB45C)),
-    const Allocation(name:'Kas',amount:'Rp 12,5 jt',percent:10,color:Color(0xFFB78BFA)),
-    const SizedBox(height:15),const Text('My assets',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
-    const Watch(name:'Reksa Dana Pasar Uang',symbol:'RDPU • contoh aset',price:'Rp 52,5 jt',change:'42%'),
-    const Watch(name:'Saham Indonesia',symbol:'Equity • contoh aset',price:'Rp 35 jt',change:'28%'),
-    const Watch(name:'Deposito Berjangka',symbol:'Fixed income • contoh aset',price:'Rp 25 jt',change:'20%'),const Disclaimer(),
-  ])));
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
+    final l=DemoLedger.instance;
+    final total=l.netWorth;
+    int pct(double v)=>total<=0?0:((v/total)*100).round().clamp(0,100);
+    return Frame(title:tr('Portfolio'),subtitle:'Ringkasan kas dan aset usaha berdasarkan transaksi demo.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const Text('TOTAL ASET BERSIH (DEMO)',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),
+        const SizedBox(height:8),Text(rupiah(total),style:const TextStyle(fontSize:29,fontWeight:FontWeight.w900)),
+        Text('Laba / rugi operasional: '+rupiah(l.profit),style:TextStyle(color:l.profit>=0?mint:Colors.orange,fontWeight:FontWeight.bold,fontSize:12)),
+      ]))),
+      const SizedBox(height:18),const Text('Komposisi aset',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
+      Allocation(name:'Kas tersedia',amount:rupiah(l.balance),percent:pct(l.balance),color:mint),
+      Allocation(name:'Persediaan',amount:rupiah(l.inventoryValue),percent:pct(l.inventoryValue),color:const Color(0xFF7FA8FF)),
+      Allocation(name:'Aset / peralatan',amount:rupiah(l.assetValue),percent:pct(l.assetValue),color:const Color(0xFFFFB45C)),
+      const SizedBox(height:12),const InfoBox(title:'Sumber data',body:'Nilai kas, persediaan, dan aset dihitung dari transaksi yang Anda catat. Utang dan penyusutan belum dimodelkan pada versi demo ini.'),
+      const Disclaimer(),
+    ]));
+  });
 }
 class Allocation extends StatelessWidget {
   final String name,amount;final int percent;final Color color;
