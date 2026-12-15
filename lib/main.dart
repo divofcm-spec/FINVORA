@@ -165,7 +165,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
             );
           }
         },
-        destinations: const [
+        destinations: [
           NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: tr('Home')),
           NavigationDestination(icon: Icon(Icons.receipt_long), label: tr('Transaksi')),
           NavigationDestination(icon: Icon(Icons.query_stats_rounded), label: tr('Market')),
@@ -202,7 +202,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
     final ok=await showDialog<bool>(context:context,builder:(dialogContext)=>StatefulBuilder(builder:(context,setModal)=>AlertDialog(
       title:const Text('Catat transaksi'),
       content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
-        SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('Pengeluaran'),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text('Pendapatan'),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(()=>{isIncome=v.first;category=isIncome?'Penjualan':'Operasional';})),
+        SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('Pengeluaran'),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text('Pendapatan'),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(() { isIncome=v.first; category=isIncome?'Penjualan':'Operasional'; })),
         const SizedBox(height:12),
         TextField(controller:titleCtrl,decoration:const InputDecoration(labelText:'Nama transaksi',hintText:'Contoh: Beli bahan baku')),
         TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Nominal (Rp)',hintText:'Contoh: 250000')),
@@ -337,7 +337,7 @@ class PortfolioPage extends StatelessWidget {
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Portfolio'),subtitle:tr('Pantau aset dan alokasi portofolio.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       const Text('TOTAL PORTFOLIO VALUE',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),const SizedBox(height:8),
-      const Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(fontSize:29,fontWeight:FontWeight.w900)),const Text('Laba bersih simulasi: '+rupiah(DemoLedger.instance.profit),style:TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:12)),
+      Text(rupiah(DemoLedger.instance.netWorth),style:const TextStyle(fontSize:29,fontWeight:FontWeight.w900)),Text('Laba bersih simulasi: '+rupiah(DemoLedger.instance.profit),style:const TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:12)),
     ]))),
     const SizedBox(height:18),const Text('Asset allocation',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
     const Allocation(name:'Reksa dana',amount:'Rp 52,5 jt',percent:42,color:mint),
