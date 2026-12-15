@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 
+String activeLanguage = 'Indonesia';
+String tr(String s) { final v = _translations[s]; if (v == null || activeLanguage == 'Indonesia') return s; const langs = ['English','中文','日本語','한국어','Deutsch','Français']; final i = langs.indexOf(activeLanguage); return i < 0 ? s : (v[i] ?? s); }
+const Map<String, List<String>> _translations = {"Beranda":["Home","首页","ホーム","홈","Startseite","Accueil"],"Keuangan & Transaksi":["Finance & Transactions","财务与交易","財務・取引","재무 및 거래","Finanzen & Transaktionen","Finances et transactions"],"Market Intelligence":["Market Intelligence","市场情报","マーケット情報","시장 인텔리전스","Marktinformationen","Intelligence de marché"],"Portfolio":["Portfolio","投资组合","ポートフォリオ","포트폴리오","Portfolio","Portefeuille"],"FINVORA AI":["FINVORA AI","FINVORA AI","FINVORA AI","FINVORA AI","FINVORA AI","FINVORA AI"],"Kesehatan Bisnis":["Business Health","企业健康","ビジネス健全性","비즈니스 건전성","Unternehmensgesundheit","Santé de l’entreprise"],"Simulasi Keputusan":["Decision Simulator","决策模拟","意思決定シミュレーター","의사결정 시뮬레이터","Entscheidungssimulation","Simulateur de décision"],"Academy":["Academy","学院","アカデミー","아카데미","Akademie","Académie"],"Profil & Pengaturan":["Profile & Settings","个人资料与设置","プロフィールと設定","프로필 및 설정","Profil & Einstellungen","Profil et paramètres"],"WORKSPACE":["WORKSPACE","工作区","ワークスペース","워크스페이스","ARBEITSBEREICH","ESPACE DE TRAVAIL"],"Demo workspace • Data simulasi":["Demo workspace • Simulated data","演示工作区 • 模拟数据","デモワークスペース • シミュレーションデータ","데모 워크스페이스 • 시뮬레이션 데이터","Demo-Arbeitsbereich • Simulationsdaten","Espace démo • Données simulées"],"Notifikasi":["Notifications","通知","通知","알림","Benachrichtigungen","Notifications"],"Belum ada notifikasi baru.":["No new notifications.","暂无新通知。","新しい通知はありません。","새 알림이 없습니다.","Keine neuen Benachrichtigungen.","Aucune nouvelle notification."],"Tutup":["Close","关闭","閉じる","닫기","Schließen","Fermer"],"Selamat datang di FINVORA":["Welcome to FINVORA","欢迎使用 FINVORA","FINVORAへようこそ","FINVORA에 오신 것을 환영합니다","Willkommen bei FINVORA","Bienvenue sur FINVORA"],"Ringkasan keuangan Anda dalam satu tempat.":["Your financial overview in one place.","一站式财务概览。","財務情報を一か所で確認できます。","한곳에서 확인하는 재무 요약입니다.","Ihre Finanzübersicht an einem Ort.","Votre aperçu financier en un seul endroit."],"TOTAL NET WORTH":["TOTAL NET WORTH","总净资产","純資産合計","총 순자산","GESAMTVERMÖGEN","PATRIMOINE NET TOTAL"],"Pemasukan":["Income","收入","収入","수입","Einnahmen","Revenus"],"Pengeluaran":["Expenses","支出","支出","지출","Ausgaben","Dépenses"],"Laba bersih":["Net profit","净利润","純利益","순이익","Nettogewinn","Bénéfice net"],"Total pendapatan demo":["Total demo income","演示总收入","デモ総収入","데모 총수입","Demo-Gesamteinnahmen","Revenus totaux de démo"],"Total pengeluaran demo":["Total demo expenses","演示总支出","デモ総支出","데모 총지출","Demo-Gesamtausgaben","Dépenses totales de démo"],"Pendapatan dikurangi biaya":["Income minus expenses","收入减去支出","収入から費用を差し引いた額","수입에서 비용을 뺀 금액","Einnahmen abzüglich Ausgaben","Revenus moins dépenses"],"Ringkasan arus kas":["Cash flow summary","现金流摘要","キャッシュフロー概要","현금 흐름 요약","Cashflow-Übersicht","Résumé des flux de trésorerie"],"Jelajahi FINVORA":["Explore FINVORA","探索 FINVORA","FINVORAを探索","FINVORA 둘러보기","FINVORA entdecken","Explorer FINVORA"],"Tren dan indikator pasar":["Market trends and indicators","市场趋势与指标","市場動向と指標","시장 동향 및 지표","Markttrends und Indikatoren","Tendances et indicateurs du marché"],"Pantau aset Anda":["Monitor your assets","监控您的资产","資産を管理","자산 모니터링","Überwachen Sie Ihre Vermögenswerte","Suivez vos actifs"],"Asisten finansial":["Financial assistant","财务助手","金融アシスタント","금융 어시스턴트","Finanzassistent","Assistant financier"],"Analisis usaha":["Business analysis","业务分析","事業分析","사업 분석","Geschäftsanalyse","Analyse d’entreprise"],"Uji skenario":["Test scenarios","测试方案","シナリオを試す","시나리오 테스트","Szenarien testen","Tester des scénarios"],"Belajar keuangan":["Learn finance","学习金融","金融を学ぶ","금융 배우기","Finanzen lernen","Apprendre la finance"],"Gunakan saldo virtual untuk menjalankan bisnis simulasi.":["Use virtual funds to run a simulated business.","使用虚拟资金运营模拟业务。","仮想資金でビジネスをシミュレーションします。","가상 자금으로 비즈니스를 시뮬레이션하세요.","Nutzen Sie virtuelles Guthaben für ein simuliertes Unternehmen.","Utilisez un solde virtuel pour gérer une entreprise simulée."],"Catat transaksi":["Record transaction","记录交易","取引を記録","거래 기록","Transaktion erfassen","Enregistrer une transaction"],"Nama transaksi":["Transaction name","交易名称","取引名","거래명","Transaktionsname","Nom de la transaction"],"Nominal (Rp)":["Amount (Rp)","金额 (Rp)","金額 (Rp)","금액 (Rp)","Betrag (Rp)","Montant (Rp)"],"Kategori":["Category","类别","カテゴリー","카테고리","Kategorie","Catégorie"],"Catatan (opsional)":["Note (optional)","备注（可选）","メモ（任意）","메모 (선택)","Notiz (optional)","Note (facultative)"],"Batal":["Cancel","取消","キャンセル","취소","Abbrechen","Annuler"],"Simpan":["Save","保存","保存","저장","Speichern","Enregistrer"],"Isi nama dan nominal yang valid.":["Enter a valid name and amount.","请输入有效的名称和金额。","有効な名前と金額を入力してください。","유효한 이름과 금액을 입력하세요.","Geben Sie einen gültigen Namen und Betrag ein.","Saisissez un nom et un montant valides."],"Saldo demo tidak mencukupi.":["Insufficient demo balance.","演示余额不足。","デモ残高が不足しています。","데모 잔액이 부족합니다.","Demo-Guthaben reicht nicht aus.","Solde démo insuffisant."],"MODE DEMO • UANG VIRTUAL":["DEMO MODE • VIRTUAL MONEY","演示模式 • 虚拟资金","デモモード • 仮想資金","데모 모드 • 가상 자금","DEMOMODUS • VIRTUELLES GELD","MODE DÉMO • ARGENT VIRTUEL"],"Saldo tersedia":["Available balance","可用余额","利用可能残高","사용 가능 잔액","Verfügbares Guthaben","Solde disponible"],"Modal awal":["Opening capital","初始资金","初期資金","초기 자본","Anfangskapital","Capital initial"],"Tambah transaksi":["Add transaction","添加交易","取引を追加","거래 추가","Transaktion hinzufügen","Ajouter une transaction"],"Riwayat transaksi":["Transaction history","交易记录","取引履歴","거래 내역","Transaktionsverlauf","Historique des transactions"],"Reset simulasi?":["Reset simulation?","重置模拟？","シミュレーションをリセットしますか？","시뮬레이션을 초기화할까요?","Simulation zurücksetzen?","Réinitialiser la simulation ?"],"Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.":["All demo transactions will be deleted and the balance will return to the opening capital.","所有演示交易将被删除，余额将恢复为初始资金。","すべてのデモ取引が削除され、残高は初期資金に戻ります。","모든 데모 거래가 삭제되고 잔액이 초기 자본으로 돌아갑니다.","Alle Demo-Transaktionen werden gelöscht und das Guthaben wird auf das Anfangskapital zurückgesetzt.","Toutes les transactions de démo seront supprimées et le solde reviendra au capital initial."],"Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.":["No transactions yet. Record your first purchase or sale.","暂无交易。试着记录您的第一笔采购或销售。","取引はまだありません。最初の購入または販売を記録してください。","아직 거래가 없습니다. 첫 구매 또는 판매를 기록해 보세요.","Noch keine Transaktionen. Erfassen Sie Ihren ersten Kauf oder Verkauf.","Aucune transaction. Enregistrez votre premier achat ou vente."],"Hapus":["Delete","删除","削除","삭제","Löschen","Supprimer"],"Mode gelap":["Dark mode","深色模式","ダークモード","다크 모드","Dunkelmodus","Mode sombre"],"Sesuaikan tampilan aplikasi":["Customize app appearance","自定义应用外观","アプリの表示を調整","앱 화면 설정","App-Darstellung anpassen","Personnaliser l’apparence de l’application"],"Bahasa":["Language","语言","言語","언어","Sprache","Langue"],"Keamanan & privasi":["Security & privacy","安全与隐私","セキュリティとプライバシー","보안 및 개인정보","Sicherheit & Datenschutz","Sécurité et confidentialité"],"Pengaturan keamanan (demo)":["Security settings (demo)","安全设置（演示）","セキュリティ設定（デモ）","보안 설정 (데모)","Sicherheitseinstellungen (Demo)","Paramètres de sécurité (démo)"],"Pusat bantuan":["Help center","帮助中心","ヘルプセンター","도움말 센터","Hilfezentrum","Centre d’aide"],"Panduan penggunaan FINVORA":["FINVORA user guide","FINVORA 使用指南","FINVORAの使い方","FINVORA 사용 안내","FINVORA-Benutzerhandbuch","Guide d’utilisation de FINVORA"],"Tentang FINVORA":["About FINVORA","关于 FINVORA","FINVORAについて","FINVORA 정보","Über FINVORA","À propos de FINVORA"],"Financial Intelligence Platform":["Financial Intelligence Platform","金融智能平台","金融インテリジェンスプラットフォーム","금융 인텔리전스 플랫폼","Plattform für Finanzintelligenz","Plateforme d’intelligence financière"],"Market overview":["Market overview","市场概览","市場概要","시장 개요","Marktübersicht","Aperçu du marché"],"Watchlist":["Watchlist","自选列表","ウォッチリスト","관심 목록","Beobachtungsliste","Liste de suivi"],"Asset allocation":["Asset allocation","资产配置","資産配分","자산 배분","Vermögensaufteilung","Allocation d’actifs"],"My assets":["My assets","我的资产","保有資産","내 자산","Meine Vermögenswerte","Mes actifs"],"Business Health Score":["Business Health Score","企业健康评分","ビジネス健全性スコア","비즈니스 건전성 점수","Unternehmensgesundheits-Score","Score de santé de l’entreprise"],"Baik":["Good","良好","良好","양호","Gut","Bon"],"Positif":["Positive","正向","プラス","긍정적","Positiv","Positif"],"Negatif":["Negative","负向","マイナス","부정적","Negativ","Négatif"],"Perlu dipantau":["Needs monitoring","需要关注","要注意","모니터링 필요","Muss überwacht werden","À surveiller"],"Insight dari transaksi demo":["Insights from demo transactions","演示交易洞察","デモ取引からの洞察","데모 거래 인사이트","Einblicke aus Demo-Transaktionen","Analyses des transactions de démo"],"Atur skenario bulanan":["Set monthly scenario","设置月度方案","月次シナリオを設定","월간 시나리오 설정","Monatliches Szenario festlegen","Définir un scénario mensuel"],"HASIL SIMULASI":["SIMULATION RESULT","模拟结果","シミュレーション結果","시뮬레이션 결과","SIMULATIONSERGEBNIS","RÉSULTAT DE LA SIMULATION"],"FINVORA Assistant":["FINVORA Assistant","FINVORA 助手","FINVORAアシスタント","FINVORA 어시스턴트","FINVORA-Assistent","Assistant FINVORA"],"Contoh pertanyaan":["Suggested questions","示例问题","質問例","예시 질문","Beispielfragen","Exemples de questions"],"Cara membuat anggaran":["How to make a budget","如何制定预算","予算の立て方","예산 세우는 방법","So erstellen Sie ein Budget","Comment établir un budget"],"Apa itu arus kas?":["What is cash flow?","什么是现金流？","キャッシュフローとは？","현금 흐름이란?","Was ist Cashflow?","Qu’est-ce que le flux de trésorerie ?"],"Jelaskan diversifikasi":["Explain diversification","解释分散投资","分散投資を説明","분산투자 설명","Diversifikation erklären","Expliquer la diversification"],"Tanyakan tentang keuangan...":["Ask about finance...","询问财务问题...","金融について質問...","금융에 대해 질문...","Fragen Sie zur Finanzwelt...","Posez une question financière..."],"Dashboard":"Dashboard"};
+
+
 void main() => runApp(const FinvoraApp());
 
 class DemoTransaction {
@@ -79,7 +84,7 @@ class _FinvoraAppState extends State<FinvoraApp> {
     themeMode: dark ? ThemeMode.dark : ThemeMode.light,
     theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF168B68)), scaffoldBackgroundColor: const Color(0xFFF4F7F6)),
     darkTheme: ThemeData(useMaterial3: true, colorScheme: const ColorScheme.dark(primary: mint, surface: darkCard), scaffoldBackgroundColor: darkBg),
-    home: FinvoraShell(dark: dark, language: language, onTheme: () => setState(() => dark = !dark), onLanguage: (v) => setState(() => language = v)),
+    home: FinvoraShell(dark: dark, language: language, onTheme: () => setState(() => dark = !dark), onLanguage: (v) => setState(() { language = v; activeLanguage = v; })),
   );
 }
 
@@ -104,8 +109,8 @@ class _FinvoraShellState extends State<FinvoraShell> {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading:false,title:Row(children:[
         const FinvoraLogoMark(size:34),
-        const SizedBox(width:10),const Text('FINVORA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
-        const SizedBox(width:8),Text('• Financial Intelligence',style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
+        const SizedBox(width:10),const Text(tr('FINVORA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
+        const SizedBox(width:8),Text(tr('• Financial Intelligence'),style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Notifikasi'),content:const Text('Belum ada notifikasi baru.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Tutup'))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]),
       body:Row(children:[
         if(wide) Container(width:230,decoration:BoxDecoration(border:Border(right:BorderSide(color:Theme.of(context).dividerColor.withOpacity(.3)))),child:Column(children:[
@@ -122,7 +127,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
                     selectedTileColor: mint.withOpacity(.12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
                     leading: Icon(navIcons[i], color: selected == i ? mint : null, size: 20),
-                    title: Text(navNames[i], style: const TextStyle(fontSize: 12)),
+                    title: Text(tr(navNames[i]), style: const TextStyle(fontSize: 12)),
                     onTap: () => go(i),
                   ),
                 ),
@@ -148,7 +153,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
                     final k = j + 4;
                     return ListTile(
                       leading: Icon(navIcons[k]),
-                      title: Text(navNames[k]),
+                      title: Text(tr(navNames[k])),
                       onTap: () {
                         Navigator.pop(c);
                         go(k);
@@ -161,12 +166,12 @@ class _FinvoraShellState extends State<FinvoraShell> {
           }
         },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.receipt_long), label: 'Transaksi'),
-          NavigationDestination(icon: Icon(Icons.query_stats_rounded), label: 'Market'),
-          NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Portfolio'),
-          NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'AI'),
-          NavigationDestination(icon: Icon(Icons.apps_rounded), label: 'Lainnya'),
+          NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: tr('Home')),
+          NavigationDestination(icon: Icon(Icons.receipt_long), label: tr('Transaksi')),
+          NavigationDestination(icon: Icon(Icons.query_stats_rounded), label: tr('Market')),
+          NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: tr('Portfolio')),
+          NavigationDestination(icon: Icon(Icons.auto_awesome), label: tr('AI')),
+          NavigationDestination(icon: Icon(Icons.apps_rounded), label: tr('Lainnya')),
         ],
       ),
     );
@@ -202,7 +207,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
         TextField(controller:titleCtrl,decoration:const InputDecoration(labelText:'Nama transaksi',hintText:'Contoh: Beli bahan baku')),
         TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Nominal (Rp)',hintText:'Contoh: 250000')),
         const SizedBox(height:8),
-        DropdownButtonFormField<String>(value:category,decoration:const InputDecoration(labelText:'Kategori'),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Operasional','Belanja stok','Gaji','Sewa','Transportasi','Pemasaran','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
+        DropdownButtonFormField<String>(value:category,decoration:const InputDecoration(labelText:'Kategori'),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Operasional','Belanja stok','Gaji','Sewa','Transportasi','Pemasaran','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
         TextField(controller:noteCtrl,decoration:const InputDecoration(labelText:'Catatan (opsional)')),
       ])),
       actions:[TextButton(onPressed:()=>Navigator.pop(dialogContext,false),child:const Text('Batal')),FilledButton(onPressed:()=>Navigator.pop(dialogContext,true),child:const Text('Simpan'))],
@@ -216,7 +221,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
   }
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
     final ledger=DemoLedger.instance;
-    return Frame(title:'Keuangan & Transaksi',subtitle:'Gunakan saldo virtual untuk menjalankan bisnis simulasi.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    return Frame(title:tr('Keuangan & Transaksi'),subtitle:tr('Gunakan saldo virtual untuk menjalankan bisnis simulasi.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         const Row(children:[Icon(Icons.science_outlined,color:mint),SizedBox(width:8),Text('MODE DEMO • UANG VIRTUAL',style:TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:11))]),
         const SizedBox(height:12),const Text('Saldo tersedia',style:TextStyle(color:Colors.grey,fontSize:12)),
@@ -234,7 +239,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
 
 class DashboardPage extends StatelessWidget {
   final ValueChanged<int> onGo; const DashboardPage({super.key,required this.onGo});
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:'Selamat datang di FINVORA',subtitle:'Ringkasan keuangan Anda dalam satu tempat.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Selamat datang di FINVORA'),subtitle:tr('Ringkasan keuangan Anda dalam satu tempat.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Container(width:double.infinity,padding:const EdgeInsets.all(23),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF176B58),Color(0xFF183D50)]),borderRadius:BorderRadius.circular(23)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('TOTAL NET WORTH',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.2)),SizedBox(height:12),
       Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(color:Colors.white,fontSize:30,fontWeight:FontWeight.w900)),SizedBox(height:8),
@@ -242,19 +247,19 @@ class DashboardPage extends StatelessWidget {
     ])),
     const SizedBox(height:14),
     LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?3:1;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:n==1?3.1:2.1,children:[
-      Metric(title:'Pemasukan',value:rupiah(DemoLedger.instance.income),note:'Total pendapatan demo',icon:Icons.south_west,color:mint),
-      Metric(title:'Pengeluaran',value:rupiah(DemoLedger.instance.expense),note:'Total pengeluaran demo',icon:Icons.north_east,color:Color(0xFFFFB45C)),
-      Metric(title:'Laba bersih',value:rupiah(DemoLedger.instance.profit),note:'Pendapatan dikurangi biaya',icon:Icons.savings_outlined,color:Color(0xFF7FA8FF)),
+      Metric(title:tr('Pemasukan'),value:rupiah(DemoLedger.instance.income),note:'Total pendapatan demo',icon:Icons.south_west,color:mint),
+      Metric(title:tr('Pengeluaran'),value:rupiah(DemoLedger.instance.expense),note:'Total pengeluaran demo',icon:Icons.north_east,color:Color(0xFFFFB45C)),
+      Metric(title:tr('Laba bersih'),value:rupiah(DemoLedger.instance.profit),note:'Pendapatan dikurangi biaya',icon:Icons.savings_outlined,color:Color(0xFF7FA8FF)),
     ]);}),
     const SizedBox(height:22),const Text('Ringkasan arus kas',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),const CashCard(),
     const SizedBox(height:22),const Text('Jelajahi FINVORA',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
     LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?4:2;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:1.35,children:[
-      Feature(icon:Icons.query_stats,title:'Market Intelligence',desc:'Tren dan indikator pasar',tap:()=>onGo(2)),
-      Feature(icon:Icons.account_balance_wallet,title:'Portfolio',desc:'Pantau aset Anda',tap:()=>onGo(3)),
-      Feature(icon:Icons.auto_awesome,title:'FINVORA AI',desc:'Asisten finansial',tap:()=>onGo(4)),
-      Feature(icon:Icons.health_and_safety,title:'Kesehatan Bisnis',desc:'Analisis usaha',tap:()=>onGo(5)),
-      Feature(icon:Icons.tune,title:'Simulasi Keputusan',desc:'Uji skenario',tap:()=>onGo(6)),
-      Feature(icon:Icons.school,title:'FINVORA Academy',desc:'Belajar keuangan',tap:()=>onGo(7)),
+      Feature(icon:Icons.query_stats,title:tr('Market Intelligence'),desc:'Tren dan indikator pasar',tap:()=>onGo(2)),
+      Feature(icon:Icons.account_balance_wallet,title:tr('Portfolio'),desc:'Pantau aset Anda',tap:()=>onGo(3)),
+      Feature(icon:Icons.auto_awesome,title:tr('FINVORA AI'),desc:'Asisten finansial',tap:()=>onGo(4)),
+      Feature(icon:Icons.health_and_safety,title:tr('Kesehatan Bisnis'),desc:'Analisis usaha',tap:()=>onGo(5)),
+      Feature(icon:Icons.tune,title:tr('Simulasi Keputusan'),desc:'Uji skenario',tap:()=>onGo(6)),
+      Feature(icon:Icons.school,title:tr('FINVORA Academy'),desc:'Belajar keuangan',tap:()=>onGo(7)),
     ]);}),
     const Disclaimer(),
   ])));
@@ -288,7 +293,7 @@ class Feature extends StatelessWidget {
 
 class MarketPage extends StatelessWidget {
   const MarketPage({super.key});
-  @override Widget build(BuildContext context)=>Frame(title:'Market Intelligence',subtitle:'Wawasan pasar dan indikator ekonomi.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>Frame(title:tr('Market Intelligence'),subtitle:tr('Wawasan pasar dan indikator ekonomi.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Wrap(spacing:10,runSpacing:10,children:const[
       MarketStat(name:'IHSG',value:'7.245,18',change:'+0,82%'),
       MarketStat(name:'USD / IDR',value:'Rp 16.250',change:'+0,12%'),
@@ -314,7 +319,7 @@ class MarketStat extends StatelessWidget {
 }
 class Watch extends StatelessWidget {
   final String name,symbol,price,change;const Watch({super.key,required this.name,required this.symbol,required this.price,required this.change});
-  @override Widget build(BuildContext context)=>Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.show_chart,color:mint)),title:Text(name,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(symbol),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.bold)),Text(change,style:const TextStyle(color:mint,fontSize:11))])));
+  @override Widget build(BuildContext context)=>Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.show_chart,color:mint)),title:Text(tr(name),style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(symbol),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.bold)),Text(change,style:const TextStyle(color:mint,fontSize:11))])));
 }
 class LinePainter extends CustomPainter {
   @override void paint(Canvas canvas,Size size){
@@ -329,7 +334,7 @@ class LinePainter extends CustomPainter {
 
 class PortfolioPage extends StatelessWidget {
   const PortfolioPage({super.key});
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:'Portfolio',subtitle:'Pantau aset dan alokasi portofolio.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Portfolio'),subtitle:tr('Pantau aset dan alokasi portofolio.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       const Text('TOTAL PORTFOLIO VALUE',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),const SizedBox(height:8),
       const Text(rupiah(DemoLedger.instance.netWorth),style:TextStyle(fontSize:29,fontWeight:FontWeight.w900)),const Text('Laba bersih simulasi: '+rupiah(DemoLedger.instance.profit),style:TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:12)),
@@ -361,7 +366,7 @@ class _AiPageState extends State<AiPage>{
   final input=TextEditingController();final messages=<String>['Halo! Saya FINVORA AI. Saya dapat membantu menjelaskan konsep keuangan, anggaran, dan skenario bisnis.'];
   @override void dispose(){input.dispose();super.dispose();}
   void send(){final s=input.text.trim();if(s.isEmpty)return;setState((){messages.add('Anda: '+s);messages.add('FINVORA AI • ANALISIS DEMO: Saldo tersedia '+rupiah(DemoLedger.instance.balance)+'. Total pendapatan '+rupiah(DemoLedger.instance.income)+', pengeluaran '+rupiah(DemoLedger.instance.expense)+', dan laba/rugi '+rupiah(DemoLedger.instance.profit)+'. '+(DemoLedger.instance.profit>=0?'Saat ini simulasi mencatat surplus. Pantau biaya dan pertahankan arus kas positif.':'Saat ini simulasi mencatat defisit. Evaluasi pengeluaran dan tingkatkan pendapatan.')+' Analisis ini memakai perhitungan lokal, bukan AI online.' );input.clear();});}
-  @override Widget build(BuildContext context)=>Frame(title:'FINVORA AI',subtitle:'Asisten untuk memahami konsep dan keputusan finansial.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA AI'),subtitle:tr('Asisten untuk memahami konsep dan keputusan finansial.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(children:[
       const Row(children:[CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.auto_awesome,color:mint)),SizedBox(width:10),Text('FINVORA Assistant',style:TextStyle(fontWeight:FontWeight.bold)),Spacer(),Chip(label:Text('DEMO'))]),
       const SizedBox(height:12),for(final m in messages)Container(width:double.infinity,margin:const EdgeInsets.only(bottom:8),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Theme.of(context).scaffoldBackgroundColor,borderRadius:BorderRadius.circular(13)),child:Text(m,style:const TextStyle(fontSize:13))),
@@ -375,13 +380,13 @@ class _AiPageState extends State<AiPage>{
 
 class BusinessPage extends StatelessWidget {
   const BusinessPage({super.key});
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:'Kesehatan Bisnis',subtitle:'Indikator sederhana untuk memahami kondisi usaha.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Kesehatan Bisnis'),subtitle:tr('Indikator sederhana untuk memahami kondisi usaha.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.health_and_safety,color:mint)),title:const Text('Business Health Score',style:TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(DemoLedger.instance.profit>=0?'Kondisi simulasi: surplus':'Kondisi simulasi: defisit'),trailing:const Text('82/100',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:mint)))),
     const SizedBox(height:15),const Health(name:'Likuiditas',status:'Baik',detail:'Contoh rasio lancar 2,1x',value:.82,color:mint),
     const Health(name:'Profitabilitas',status:DemoLedger.instance.profit>=0?'Positif':'Negatif',detail:'Laba bersih: '+rupiah(DemoLedger.instance.profit),value:(DemoLedger.instance.income==0?0.0:(DemoLedger.instance.profit/DemoLedger.instance.income).clamp(0.0,1.0)),color:Color(0xFF7FA8FF)),
     const Health(name:'Efisiensi biaya',status:'Perlu dipantau',detail:'Biaya operasional 62% dari pendapatan',value:.55,color:Color(0xFFFFB45C)),
     const Health(name:'Pertumbuhan',status:'Positif',detail:'Pertumbuhan penjualan 12%',value:.74,color:mint),
-    const SizedBox(height:12),const InfoBox(title:'Insight dari transaksi demo',body:DemoLedger.instance.transactions.isEmpty?'Mulai catat pembelian dan penjualan. Analisis akan berubah mengikuti transaksi Anda.':(DemoLedger.instance.profit>=0?'Bisnis simulasi mencatat surplus '+rupiah(DemoLedger.instance.profit)+'. Pantau biaya dan pertahankan arus kas positif.':'Bisnis simulasi mengalami defisit '+rupiah(-DemoLedger.instance.profit)+'. Evaluasi pengeluaran dan tingkatkan pendapatan.')),
+    const SizedBox(height:12),const InfoBox(title:tr('Insight dari transaksi demo'),body:DemoLedger.instance.transactions.isEmpty?'Mulai catat pembelian dan penjualan. Analisis akan berubah mengikuti transaksi Anda.':(DemoLedger.instance.profit>=0?'Bisnis simulasi mencatat surplus '+rupiah(DemoLedger.instance.profit)+'. Pantau biaya dan pertahankan arus kas positif.':'Bisnis simulasi mengalami defisit '+rupiah(-DemoLedger.instance.profit)+'. Evaluasi pengeluaran dan tingkatkan pendapatan.')),
     const Disclaimer(),
   ])));
 }
@@ -406,7 +411,7 @@ class _SimulatorPageState extends State<SimulatorPage>{
   double income=10,expense=6,saving=20;
   @override Widget build(BuildContext context){
     final remainder=income*(1-saving/100)-expense;
-    return Frame(title:'Simulasi Keputusan',subtitle:'Ubah asumsi untuk melihat dampaknya pada anggaran.',child:Column(children:[
+    return Frame(title:tr('Simulasi Keputusan'),subtitle:tr('Ubah asumsi untuk melihat dampaknya pada anggaran.'),child:Column(children:[
       Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         const Text('Atur skenario bulanan',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
         slider('Pemasukan',income,1,50,(v)=>setState(()=>income=v),'Rp '+income.toStringAsFixed(1)+' jt'),
@@ -429,11 +434,11 @@ class _SimulatorPageState extends State<SimulatorPage>{
 
 class AcademyPage extends StatelessWidget {
   const AcademyPage({super.key});
-  @override Widget build(BuildContext context)=>Frame(title:'FINVORA Academy',subtitle:'Materi singkat untuk membangun pemahaman finansial.',child:Column(children:const[
-    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:'Membangun anggaran pribadi',body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'8 menit • Pemula'),
-    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:'Mengenal risiko dan imbal hasil',body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'12 menit • Pemula'),
-    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:'Dasar arus kas usaha',body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'10 menit • Menengah'),
-    Course(icon:Icons.public,category:'EKONOMI',title:'Memahami inflasi',body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'7 menit • Pemula'),
+  @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA Academy'),subtitle:tr('Materi singkat untuk membangun pemahaman finansial.'),child:Column(children:const[
+    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:tr('Membangun anggaran pribadi'),body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'8 menit • Pemula'),
+    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:tr('Mengenal risiko dan imbal hasil'),body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'12 menit • Pemula'),
+    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:tr('Dasar arus kas usaha'),body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'10 menit • Menengah'),
+    Course(icon:Icons.public,category:'EKONOMI',title:tr('Memahami inflasi'),body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'7 menit • Pemula'),
   ]));
 }
 class Course extends StatelessWidget {
@@ -449,12 +454,12 @@ class Course extends StatelessWidget {
 class ProfilePage extends StatelessWidget {
   final bool dark;final String language;final VoidCallback onTheme;final ValueChanged<String> onLanguage;
   const ProfilePage({super.key,required this.dark,required this.language,required this.onTheme,required this.onLanguage});
-  @override Widget build(BuildContext context)=>Frame(title:'Profil & Pengaturan',subtitle:'Atur pengalaman penggunaan FINVORA.',child:Column(children:[
+  @override Widget build(BuildContext context)=>Frame(title:tr('Profil & Pengaturan'),subtitle:tr('Atur pengalaman penggunaan FINVORA.'),child:Column(children:[
     const Card(child:ListTile(leading:CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.person_outline,color:mint)),title:Text('Pengguna FINVORA',style:TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('Personal workspace'),trailing:Chip(label:Text('DEMO')))),
     Card(child:Column(children:[
       SwitchListTile(value:dark,onChanged:(_)=>onTheme(),secondary:const Icon(Icons.dark_mode_outlined),title:const Text('Mode gelap'),subtitle:const Text('Sesuaikan tampilan aplikasi')),
       const Divider(height:1),
-      ListTile(leading:const Icon(Icons.language),title:const Text('Bahasa'),subtitle:Text(language),trailing:DropdownButton<String>(value:language,underline:const SizedBox(),items:const ['Indonesia','English','中文','日本語','한국어','Deutsch','Français'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v){if(v!=null)onLanguage(v);})),
+      ListTile(leading:const Icon(Icons.language),title:const Text('Bahasa'),subtitle:Text(tr(language)),trailing:DropdownButton<String>(value:language,underline:const SizedBox(),items:const ['Indonesia','English','中文','日本語','한국어','Deutsch','Français'].map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v){if(v!=null)onLanguage(v);})),
       const Divider(height:1),const ListTile(leading:Icon(Icons.security_outlined),title:Text('Keamanan & privasi'),subtitle:Text('Pengaturan keamanan (demo)')),
       const ListTile(leading:Icon(Icons.help_outline),title:Text('Pusat bantuan'),subtitle:Text('Panduan penggunaan FINVORA')),
       const ListTile(leading:Icon(Icons.info_outline),title:Text('Tentang FINVORA'),subtitle:Text('Financial Intelligence Platform')),
