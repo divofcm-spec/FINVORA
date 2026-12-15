@@ -1,0 +1,41 @@
+
+name: Build FINVORA APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lib/**'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode FINVORA
+        uses: actions/checkout@v4
+
+      - name: Pasang Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Buat proyek Android
+        run: flutter create --platforms=android --project-name finvora finvora_build
+
+      - name: Masukkan kode FINVORA
+        run: cp lib/main.dart finvora_build/lib/main.dart
+
+      - name: Bangun APK
+        working-directory: finvora_build
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Simpan hasil APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FINVORA-APK
+          path: finvora_build/build/app/outputs/flutter-apk/app-release.apk
+          
