@@ -297,7 +297,7 @@ class DashboardPage extends StatelessWidget {
       Metric(title:tr('Laba bersih'),value:rupiah(DemoLedger.instance.profit),note:'Pendapatan dikurangi biaya',icon:Icons.savings_outlined,color:Color(0xFF7FA8FF)),
     ]);}),
     const SizedBox(height:22),const Text('Ringkasan arus kas',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),const CashCard(),
-    const SizedBox(height:22),const Text('Jelajahi FINVORA',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
+    const SizedBox(height:22),const Text('Tren keuangan • grafik garis',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Perkembangan tren • ilustrasi demo',style:TextStyle(fontSize:11,color:Colors.grey)),const SizedBox(height:12),SizedBox(height:115,child:CustomPaint(painter:LinePainter(),child:const SizedBox.expand()))]))),const SizedBox(height:22),const Text('Jelajahi FINVORA',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
     LayoutBuilder(builder:(c,b){final n=b.maxWidth>700?4:2;return GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:n,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:1.35,children:[
       Feature(icon:Icons.storefront,title:'Bisnis & Operasional',desc:'Kelola aktivitas usaha',tap:()=>onGo(1)),
       Feature(icon:Icons.receipt_long,title:'Keuangan & Transaksi',desc:'Lihat seluruh arus kas',tap:()=>onGo(2)),
