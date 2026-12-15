@@ -46,7 +46,20 @@ jobs:
         working-directory: finvora_build
         run: |
           flutter pub get
-          flutter build apk --release
+          # Ulangi build jika Maven Central sementara membatasi unduhan (HTTP 429).
+          for attempt in 1 2 3; do
+            echo "Percobaan build APK ke-$attempt dari 3"
+            if flutter build apk --release; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              wait_time=$((attempt * 90))
+              echo "Build gagal. Menunggu ${wait_time} detik sebelum mencoba lagi..."
+              sleep "$wait_time"
+            fi
+          done
+          echo "Build APK gagal setelah 3 percobaan."
+          exit 1
 
       - name: Simpan hasil APK
         uses: actions/upload-artifact@v4
