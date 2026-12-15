@@ -47,7 +47,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
         const SizedBox(width:8),Text('• Financial Intelligence',style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Notifikasi'),content:const Text('Belum ada notifikasi baru.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Tutup'))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]),
       body:Row(children:[
-        if(wide) Container(width:230,decoration:BoxDecoration(border:right:BorderSide(color:Theme.of(context).dividerColor.withOpacity(.3))),child:Column(children:[
+        if(wide) Container(width:230,decoration:BoxDecoration(border:Border(right:BorderSide(color:Theme.of(context).dividerColor.withOpacity(.3)))),child:Column(children:[
           const Padding(padding:EdgeInsets.fromLTRB(18,20,18,12),child:Align(alignment:Alignment.centerLeft,child:Text('WORKSPACE',style:TextStyle(fontSize:10,letterSpacing:1.5,color:Colors.grey,fontWeight:FontWeight.bold)))),
           Expanded(child:ListView(padding:const EdgeInsets.symmetric(horizontal:9),children:List.generate(navNames.length,(i)=>Padding(padding:const EdgeInsets.only(bottom:4),child:ListTile(selected:selected==i,selectedTileColor:mint.withOpacity(.12),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(13)),leading:Icon(navIcons[i],color:selected==i?mint:null,size:20),title:Text(navNames[i],style:const TextStyle(fontSize:12)),onTap:()=>go(i))))),
           const Padding(padding:EdgeInsets.all(14),child:Text('Demo workspace • Data simulasi',style:TextStyle(fontSize:10,color:Colors.grey))),
