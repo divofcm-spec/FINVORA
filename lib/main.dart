@@ -109,7 +109,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading:false,title:Row(children:[
         const FinvoraLogoMark(size:34),
-        const SizedBox(width:10),const Text(tr('FINVORA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
+        const SizedBox(width:10),const Text('FINVORA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
         const SizedBox(width:8),Text(tr('• Financial Intelligence'),style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Notifikasi'),content:const Text('Belum ada notifikasi baru.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Tutup'))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]),
       body:Row(children:[
@@ -383,10 +383,10 @@ class BusinessPage extends StatelessWidget {
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_)=>Frame(title:tr('Kesehatan Bisnis'),subtitle:tr('Indikator sederhana untuk memahami kondisi usaha.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.health_and_safety,color:mint)),title:const Text('Business Health Score',style:TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(DemoLedger.instance.profit>=0?'Kondisi simulasi: surplus':'Kondisi simulasi: defisit'),trailing:const Text('82/100',style:TextStyle(fontSize:22,fontWeight:FontWeight.w900,color:mint)))),
     const SizedBox(height:15),const Health(name:'Likuiditas',status:'Baik',detail:'Contoh rasio lancar 2,1x',value:.82,color:mint),
-    const Health(name:'Profitabilitas',status:DemoLedger.instance.profit>=0?'Positif':'Negatif',detail:'Laba bersih: '+rupiah(DemoLedger.instance.profit),value:(DemoLedger.instance.income==0?0.0:(DemoLedger.instance.profit/DemoLedger.instance.income).clamp(0.0,1.0)),color:Color(0xFF7FA8FF)),
+    Health(name:'Profitabilitas',status:DemoLedger.instance.profit>=0?'Positif':'Negatif',detail:'Laba bersih: '+rupiah(DemoLedger.instance.profit),value:(DemoLedger.instance.income==0?0.0:(DemoLedger.instance.profit/DemoLedger.instance.income).clamp(0.0,1.0)),color:Color(0xFF7FA8FF)),
     const Health(name:'Efisiensi biaya',status:'Perlu dipantau',detail:'Biaya operasional 62% dari pendapatan',value:.55,color:Color(0xFFFFB45C)),
     const Health(name:'Pertumbuhan',status:'Positif',detail:'Pertumbuhan penjualan 12%',value:.74,color:mint),
-    const SizedBox(height:12),const InfoBox(title:tr('Insight dari transaksi demo'),body:DemoLedger.instance.transactions.isEmpty?'Mulai catat pembelian dan penjualan. Analisis akan berubah mengikuti transaksi Anda.':(DemoLedger.instance.profit>=0?'Bisnis simulasi mencatat surplus '+rupiah(DemoLedger.instance.profit)+'. Pantau biaya dan pertahankan arus kas positif.':'Bisnis simulasi mengalami defisit '+rupiah(-DemoLedger.instance.profit)+'. Evaluasi pengeluaran dan tingkatkan pendapatan.')),
+    const SizedBox(height:12),InfoBox(title:tr('Insight dari transaksi demo'),body:DemoLedger.instance.transactions.isEmpty?'Mulai catat pembelian dan penjualan. Analisis akan berubah mengikuti transaksi Anda.':(DemoLedger.instance.profit>=0?'Bisnis simulasi mencatat surplus '+rupiah(DemoLedger.instance.profit)+'. Pantau biaya dan pertahankan arus kas positif.':'Bisnis simulasi mengalami defisit '+rupiah(-DemoLedger.instance.profit)+'. Evaluasi pengeluaran dan tingkatkan pendapatan.')),
     const Disclaimer(),
   ])));
 }
@@ -434,11 +434,11 @@ class _SimulatorPageState extends State<SimulatorPage>{
 
 class AcademyPage extends StatelessWidget {
   const AcademyPage({super.key});
-  @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA Academy'),subtitle:tr('Materi singkat untuk membangun pemahaman finansial.'),child:Column(children:const[
-    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:tr('Membangun anggaran pribadi'),body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'8 menit • Pemula'),
-    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:tr('Mengenal risiko dan imbal hasil'),body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'12 menit • Pemula'),
-    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:tr('Dasar arus kas usaha'),body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'10 menit • Menengah'),
-    Course(icon:Icons.public,category:'EKONOMI',title:tr('Memahami inflasi'),body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'7 menit • Pemula'),
+  @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA Academy'),subtitle:tr('Materi singkat untuk membangun pemahaman finansial.'),child:Column(children:[
+    Course(icon:Icons.account_balance_wallet_outlined,category:'DASAR KEUANGAN',title:'Membangun anggaran pribadi',body:'Pahami pemasukan, pengeluaran, dana darurat, dan tujuan keuangan.',duration:'8 menit • Pemula'),
+    Course(icon:Icons.show_chart,category:'PASAR & INVESTASI',title:'Mengenal risiko dan imbal hasil',body:'Pelajari risiko, diversifikasi, dan horizon waktu.',duration:'12 menit • Pemula'),
+    Course(icon:Icons.business_center_outlined,category:'BISNIS',title:'Dasar arus kas usaha',body:'Bedakan laba dan arus kas untuk membaca kesehatan bisnis.',duration:'10 menit • Menengah'),
+    Course(icon:Icons.public,category:'EKONOMI',title:'Memahami inflasi',body:'Kenali dampak perubahan harga terhadap daya beli.',duration:'7 menit • Pemula'),
   ]));
 }
 class Course extends StatelessWidget {
