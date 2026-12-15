@@ -276,7 +276,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
       const SizedBox(height:12),SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:addTransaction,icon:const Icon(Icons.add),label:const Text('Tambah transaksi'))),
       const SizedBox(height:16),Row(children:[const Expanded(child:Text('Riwayat transaksi',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17))),TextButton.icon(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Reset simulasi?'),content:const Text('Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Batal')),FilledButton(onPressed:(){DemoLedger.instance.reset();Navigator.pop(c);},child:const Text('Reset'))])),icon:const Icon(Icons.restart_alt),label:const Text('Reset'))]),
       if(ledger.transactions.isEmpty) const Card(child:Padding(padding:EdgeInsets.all(22),child:Center(child:Text('Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.',textAlign:TextAlign.center,style:TextStyle(color:Colors.grey)))))
-      else ...ledger.transactions.map((t)=>Card(child:ListTile(leading:CircleAvatar(backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange)),title:Text(t.title,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(t.category+' • '+t.date.day.toString()+'/'+t.date.month.toString()),trailing:Row(mainAxisSize:MainAxisSize.min,children:[Text((t.isIncome?'+ ':'− ')+rupiah(t.amount),style:TextStyle(fontWeight:FontWeight.bold,color:t.isIncome?mint:Colors.orange)),IconButton(tooltip:'Hapus',onPressed:()=>DemoLedger.instance.remove(t.id),icon:const Icon(Icons.delete_outline,size:19))])))),
+      else ...ledger.transactions.map((t)=>Card(child:ListTile(leading:CircleAvatar(backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange)),title:Text(t.title,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(t.category+' • '+t.date.day.toString()+'/'+t.date.month.toString()),trailing:Row(mainAxisSize:MainAxisSize.min,children:[Text((t.isIncome?'+ ':'− ')+rupiah(t.amount),style:TextStyle(fontWeight:FontWeight.bold,color:t.isIncome?mint:Colors.orange)),if(t.category!='Persediaan' && t.category!='Penjualan') IconButton(tooltip:'Hapus',onPressed:()=>DemoLedger.instance.remove(t.id),icon:const Icon(Icons.delete_outline,size:19)) else const SizedBox(width:48)])))),
       const Disclaimer(),
     ]));
   });
@@ -507,34 +507,38 @@ class InfoBox extends StatelessWidget {
   @override Widget build(BuildContext context)=>Card(child:ListTile(leading:const Icon(Icons.lightbulb_outline,color:mint),title:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(body)));
 }
 
-class SimulatorPage extends StatefulWidget {
-  const SimulatorPage({super.key});@override State<SimulatorPage> createState()=>_SimulatorPageState();
-}
-class _SimulatorPageState extends State<SimulatorPage>{
-  double income=10,expense=6,saving=20;
-  @override Widget build(BuildContext context){
-    final remainder=income*(1-saving/100)-expense;
-    return Frame(title:tr('Simulasi Keputusan'),subtitle:tr('Ubah asumsi untuk melihat dampaknya pada anggaran.'),child:Column(children:[
+class SimulatorPage extends StatefulWidget { const SimulatorPage({super.key}); @override State<SimulatorPage> createState()=>_SimulatorPageState(); }
+class _SimulatorPageState extends State<SimulatorPage> {
+  double salesChange=10,costChange=5,expansion=0;
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
+    final l=DemoLedger.instance;
+    final projectedIncome=l.income*(1+salesChange/100);
+    final projectedCost=l.operatingExpense*(1+costChange/100)+l.costOfGoodsSold;
+    final projectedProfit=projectedIncome-projectedCost-expansion;
+    final afterCash=l.balance-expansion;
+    return Frame(title:tr('Simulasi Keputusan'),subtitle:'Uji perubahan penjualan, biaya, dan rencana ekspansi berdasarkan transaksi demo.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        const Text('Atur skenario bulanan',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
-        slider('Pemasukan',income,1,50,(v)=>setState(()=>income=v),'Rp '+income.toStringAsFixed(1)+' jt'),
-        slider('Pengeluaran',expense,0,40,(v)=>setState(()=>expense=v),'Rp '+expense.toStringAsFixed(1)+' jt'),
-        slider('Target tabungan',saving,0,60,(v)=>setState(()=>saving=v),saving.toStringAsFixed(0)+'%'),
+        const Text('ASUMSI SKENARIO',style:TextStyle(fontSize:10,letterSpacing:1.2,color:mint,fontWeight:FontWeight.bold)),
+        const SizedBox(height:12),_slider('Perubahan penjualan',salesChange,-50,100,(v)=>setState(()=>salesChange=v),'${salesChange.toStringAsFixed(0)}%'),
+        _slider('Perubahan biaya operasional',costChange,-30,80,(v)=>setState(()=>costChange=v),'${costChange.toStringAsFixed(0)}%'),
+        _slider('Anggaran ekspansi',expansion,0,l.balance.clamp(0,1000000000).toDouble(),(v)=>setState(()=>expansion=v),rupiah(expansion)),
       ]))),
-      const SizedBox(height:14),Card(child:Padding(padding:const EdgeInsets.all(19),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        const Text('HASIL SIMULASI',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),
-        Text('Rp '+remainder.toStringAsFixed(2)+' jt',style:TextStyle(fontSize:30,fontWeight:FontWeight.w900,color:remainder>=0?mint:Colors.orange)),
-        Text(remainder>=0?'Sisa dana setelah alokasi tabungan.':'Pengeluaran melebihi dana setelah alokasi tabungan.',style:const TextStyle(fontSize:12)),
-        Text('Alokasi tabungan: Rp '+(income*saving/100).toStringAsFixed(2)+' jt',style:const TextStyle(fontSize:12,color:Colors.grey)),
-      ]))),const Disclaimer(),
+      const SizedBox(height:12),Card(child:Padding(padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const Text('HASIL PROYEKSI',style:TextStyle(fontSize:10,letterSpacing:1.2,color:mint,fontWeight:FontWeight.bold)),
+        const SizedBox(height:8),Text(rupiah(projectedProfit),style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:projectedProfit>=0?mint:Colors.orange)),
+        const Text('Estimasi hasil setelah perubahan asumsi dan anggaran ekspansi.',style:TextStyle(fontSize:11,color:Colors.grey)),
+        const Divider(height:24),_resultRow('Proyeksi pendapatan',rupiah(projectedIncome)),_resultRow('Proyeksi biaya + HPP',rupiah(projectedCost)),_resultRow('Kas setelah anggaran ekspansi',rupiah(afterCash)),
+      ]))),
+      if(l.transactions.isEmpty) const InfoBox(title:'Belum ada dasar transaksi',body:'Catat pembelian, biaya, dan penjualan di menu Bisnis atau Keuangan agar simulasi memakai data usaha Anda.'),
+      const Disclaimer(),
     ]));
-  }
-  Widget slider(String title,double value,double min,double max,ValueChanged<double> change,String display)=>Column(children:[
-    Row(children:[Expanded(child:Text(title,style:const TextStyle(fontWeight:FontWeight.w600))),Text(display,style:const TextStyle(color:mint,fontWeight:FontWeight.bold))]),
-    Slider(value:value,min:min,max:max,onChanged:change),
+  });
+  Widget _slider(String label,double value,double min,double max,ValueChanged<double> change,String display)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Row(children:[Expanded(child:Text(label,style:const TextStyle(fontWeight:FontWeight.w600))),Text(display,style:const TextStyle(color:mint,fontWeight:FontWeight.bold))]),
+    Slider(value:value.clamp(min,max).toDouble(),min:min,max:max>min?max:min+1,onChanged:change),
   ]);
+  Widget _resultRow(String a,String b)=>Padding(padding:const EdgeInsets.symmetric(vertical:5),child:Row(children:[Expanded(child:Text(a,style:const TextStyle(fontSize:12))),Text(b,style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold))]));
 }
-
 class AcademyPage extends StatelessWidget {
   const AcademyPage({super.key});
   @override Widget build(BuildContext context)=>Frame(title:tr('FINVORA Academy'),subtitle:tr('Materi singkat untuk membangun pemahaman finansial.'),child:Column(children:[
