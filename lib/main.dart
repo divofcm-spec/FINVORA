@@ -49,18 +49,64 @@ class _FinvoraShellState extends State<FinvoraShell> {
       body:Row(children:[
         if(wide) Container(width:230,decoration:BoxDecoration(border:Border(right:BorderSide(color:Theme.of(context).dividerColor.withOpacity(.3)))),child:Column(children:[
           const Padding(padding:EdgeInsets.fromLTRB(18,20,18,12),child:Align(alignment:Alignment.centerLeft,child:Text('WORKSPACE',style:TextStyle(fontSize:10,letterSpacing:1.5,color:Colors.grey,fontWeight:FontWeight.bold)))),
-          Expanded(child:ListView(padding:const EdgeInsets.symmetric(horizontal:9),children:List.generate(navNames.length,(i)=>Padding(padding:const EdgeInsets.only(bottom:4),child:ListTile(selected:selected==i,selectedTileColor:mint.withOpacity(.12),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(13)),leading:Icon(navIcons[i],color:selected==i?mint:null,size:20),title:Text(navNames[i],style:const TextStyle(fontSize:12)),onTap:()=>go(i))))),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 9),
+              children: List.generate(
+                navNames.length,
+                (i) => Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: ListTile(
+                    selected: selected == i,
+                    selectedTileColor: mint.withOpacity(.12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                    leading: Icon(navIcons[i], color: selected == i ? mint : null, size: 20),
+                    title: Text(navNames[i], style: const TextStyle(fontSize: 12)),
+                    onTap: () => go(i),
+                  ),
+                ),
+              ),
+            ),
+          ),
           const Padding(padding:EdgeInsets.all(14),child:Text('Demo workspace • Data simulasi',style:TextStyle(fontSize:10,color:Colors.grey))),
         ])),
         Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:KeyedSubtree(key:ValueKey(selected),child:pages[selected]))),
       ]),
-      bottomNavigationBar:wide?null:NavigationBar(selectedIndex:selected<4?selected:4,onDestinationSelected:(i){if(i<4){go(i);}else{showModalBottomSheet(context:context,builder:(c)=>SafeArea(child:Column(mainAxisSize:MainAxisSize.min,children:List.generate(4,(j){final k=j+4;return ListTile(leading:Icon(navIcons[k]),title:Text(navNames[k]),onTap:(){Navigator.pop(c);go(k);} );})));}},destinations:const[
-        NavigationDestination(icon:Icon(Icons.grid_view_rounded),label:'Home'),
-        NavigationDestination(icon:Icon(Icons.query_stats_rounded),label:'Market'),
-        NavigationDestination(icon:Icon(Icons.account_balance_wallet_outlined),label:'Portfolio'),
-        NavigationDestination(icon:Icon(Icons.auto_awesome),label:'AI'),
-        NavigationDestination(icon:Icon(Icons.apps_rounded),label:'Lainnya'),
-      ]),
+      bottomNavigationBar: wide ? null : NavigationBar(
+        selectedIndex: selected < 4 ? selected : 4,
+        onDestinationSelected: (i) {
+          if (i < 4) {
+            go(i);
+          } else {
+            showModalBottomSheet(
+              context: context,
+              builder: (c) => SafeArea(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(4, (j) {
+                    final k = j + 4;
+                    return ListTile(
+                      leading: Icon(navIcons[k]),
+                      title: Text(navNames[k]),
+                      onTap: () {
+                        Navigator.pop(c);
+                        go(k);
+                      },
+                    );
+                  }),
+                ),
+              ),
+            );
+          }
+        },
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.query_stats_rounded), label: 'Market'),
+          NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Portfolio'),
+          NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'AI'),
+          NavigationDestination(icon: Icon(Icons.apps_rounded), label: 'Lainnya'),
+        ],
+      ),
     );
   }
 }
