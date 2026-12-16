@@ -30,15 +30,26 @@ jobs:
         working-directory: merciva_build
         run: flutter pub add shared_preferences
 
-      - name: Masukkan kode MERCIVA
-        run: cp lib/main.dart merciva_build/lib/main.dart
+      - name: Masukkan kode MERCIVA dan aset logo
+        run: |
+          mkdir -p merciva_build/assets
+          cp lib/main.dart merciva_build/lib/main.dart
+          python -m pip install --quiet cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='assets/merciva_logo.svg', write_to='merciva_build/assets/merciva_logo.png', output_width=512, output_height=512)"
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('merciva_build/pubspec.yaml')
+          s = p.read_text()
+          s = s.replace('  uses-material-design: true', '  uses-material-design: true\\n  assets:\\n    - assets/merciva_logo.png')
+          p.write_text(s)
+          PY
 
       - name: Pasang ikon aplikasi MERCIVA
         run: |
-          mkdir -p finvora_build/android/app/src/main/res/drawable-nodpi
-          cp finvora_build/assets/merciva_logo.png finvora_build/android/app/src/main/res/drawable-nodpi/merciva_logo.png
-          sed -i 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/merciva_logo"|' finvora_build/android/app/src/main/AndroidManifest.xml
-          sed -i 's|android:label="[^"]*"|android:label="MERCIVA"|' finvora_build/android/app/src/main/AndroidManifest.xml
+          mkdir -p merciva_build/android/app/src/main/res/drawable-nodpi
+          cp merciva_build/assets/merciva_logo.png merciva_build/android/app/src/main/res/drawable-nodpi/merciva_logo.png
+          sed -i 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/merciva_logo"|' merciva_build/android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="[^"]*"|android:label="MERCIVA"|' merciva_build/android/app/src/main/AndroidManifest.xml
 
       - name: Bangun APK
         working-directory: merciva_build
