@@ -269,7 +269,7 @@ class DashboardPage extends StatelessWidget {
       final w=MediaQuery.sizeOf(context).width;
       final compact=w<600;
       return Container(
-        decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF03112D),Color(0xFF071B3B),Color(0xFF020C20)])),
+        decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF10172D),Color(0xFF151B2E),Color(0xFF0A0E1C)])),
         child:Stack(children:[
           Positioned(top:0,left:0,right:0,height:compact?340:420,child:CustomPaint(painter:FinvoraSkylinePainter())),
           SafeArea(bottom:false,child:SingleChildScrollView(
@@ -279,43 +279,43 @@ class DashboardPage extends StatelessWidget {
                 FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
                 Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:Colors.white)),
-                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:Color(0xFFB8C9E8))),
+                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:Color(0xFFB9B4A9))),
                 ])),
                 _roundHeaderButton(Icons.notifications_none_rounded),
                 const SizedBox(width:8),_roundHeaderButton(Icons.person_outline_rounded),
               ]),
               SizedBox(height:compact?22:30),
-              Text('Selamat datang,',style:TextStyle(fontSize:compact?16:19,color:Color(0xFFD0DDF4))),
+              Text('Selamat datang,',style:TextStyle(fontSize:compact?16:19,color:Color(0xFFF2EEE7))),
               Text('Pengusaha Muda! 👑',style:TextStyle(fontSize:compact?22:28,fontWeight:FontWeight.w900,color:Colors.white)),
               const SizedBox(height:5),
-              Text('Terus kembangkan bisnismu menuju kesuksesan!',style:TextStyle(fontSize:compact?12:14,color:Color(0xFFB8C9E8))),
+              Text('Terus kembangkan bisnismu menuju kesuksesan!',style:TextStyle(fontSize:compact?12:14,color:Color(0xFFB9B4A9))),
               SizedBox(height:compact?17:22),
               GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:2,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:compact?2.15:2.4,children:[
-                _GlowMetric(icon:Icons.account_balance_wallet_rounded,title:'Modal tersedia',value:rupiah(l.balance),colors:[Color(0xFF087BC5),Color(0xFF102D59)]),
-                _GlowMetric(icon:Icons.trending_up_rounded,title:'Laba bersih',value:rupiah(l.profit),colors:[Color(0xFF007C67),Color(0xFF103B4B)]),
-                _GlowMetric(icon:Icons.bar_chart_rounded,title:'Pendapatan',value:rupiah(l.income),colors:[Color(0xFF5141A5),Color(0xFF1B2E63)]),
-                _GlowMetric(icon:Icons.south_east_rounded,title:'Pengeluaran',value:rupiah(l.expense),colors:[Color(0xFF91435E),Color(0xFF302B58)]),
+                _GlowMetric(icon:Icons.account_balance_wallet_rounded,title:'Modal tersedia',value:rupiah(l.balance),colors:[Color(0xFF202B45),Color(0xFF10172D)]),
+                _GlowMetric(icon:Icons.trending_up_rounded,title:'Laba bersih',value:rupiah(l.profit),colors:[Color(0xFF252D3B),Color(0xFF151B2E)]),
+                _GlowMetric(icon:Icons.bar_chart_rounded,title:'Pendapatan',value:rupiah(l.income),colors:[Color(0xFF252A40),Color(0xFF10172D)]),
+                _GlowMetric(icon:Icons.south_east_rounded,title:'Pengeluaran',value:rupiah(l.expense),colors:[Color(0xFF302B39),Color(0xFF151B2E)]),
               ]),
               SizedBox(height:compact?15:20),
               _DashboardPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFF28B9F7),size:22),const SizedBox(width:8),const Expanded(child:Text('Performa Bisnis',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill('30 Hari')]),
+                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),const Expanded(child:Text('Performa Bisnis',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill('30 Hari')]),
                 const SizedBox(height:10),SizedBox(height:compact?142:180,child:CustomPaint(painter:FinvoraDashboardChart(),child:const SizedBox.expand())),
                 const SizedBox(height:4),const Row(mainAxisAlignment:MainAxisAlignment.center,children:[
-                  _LegendDot(color:Color(0xFF16B9FF),label:'Pendapatan'),SizedBox(width:18),_LegendDot(color:Color(0xFF16D99B),label:'Laba'),
+                  _LegendDot(color:Color(0xFFD6AD70),label:'Pendapatan'),SizedBox(width:18),_LegendDot(color:Color(0xFF9B8B70),label:'Laba'),
                 ]),
               ])),
               SizedBox(height:compact?13:18),
               _DashboardPanel(child:Row(children:[
-                Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF345B91),borderRadius:BorderRadius.circular(14)),child:Icon(_businessTypeIcon(l.businessType),color:Colors.white,size:25)),
+                Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF303B55),borderRadius:BorderRadius.circular(14)),child:Icon(_businessTypeIcon(l.businessType),color:Colors.white,size:25)),
                 const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                  const Text('JENIS USAHA AKTIF',style:TextStyle(color:Color(0xFFFFC86B),fontSize:9,fontWeight:FontWeight.bold,letterSpacing:.8)),
+                  const Text('JENIS USAHA AKTIF',style:TextStyle(color:Color(0xFFD6AD70),fontSize:9,fontWeight:FontWeight.bold,letterSpacing:.8)),
                   const SizedBox(height:4),Text(l.businessType,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),
-                  const Text('Bisnis simulasi Anda',style:TextStyle(color:Color(0xFFB8C9E8),fontSize:10)),
+                  const Text('Bisnis simulasi Anda',style:TextStyle(color:Color(0xFFB9B4A9),fontSize:10)),
                 ])),
                 _smallPill('Aktif',green:true),
               ])),
               SizedBox(height:compact?15:20),
-              Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),const Expanded(child:Text('Menu Cepat',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:const Text('Lihat Semua  ›',style:TextStyle(color:Color(0xFFB8C9E8),fontSize:11)))]),
+              Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),const Expanded(child:Text('Menu Cepat',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:const Text('Lihat Semua  ›',style:TextStyle(color:Color(0xFFB9B4A9),fontSize:11)))]),
               GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,mainAxisSpacing:8,crossAxisSpacing:8,childAspectRatio:compact ? .94 : 1.15,children:[
                 _QuickAction(icon:Icons.shopping_cart_outlined,label:'Beli Stok',onTap:()=>onGo(1)),
                 _QuickAction(icon:Icons.precision_manufacturing_outlined,label:'Produksi',onTap:()=>onGo(1)),
@@ -327,7 +327,7 @@ class DashboardPage extends StatelessWidget {
                 _QuickAction(icon:Icons.analytics_outlined,label:'Laporan',onTap:()=>onGo(3)),
               ]),
               const SizedBox(height:10),
-              const Text('Data simulasi • Belum terhubung ke layanan keuangan nyata',style:TextStyle(fontSize:9,color:Color(0xFF91A7C9))),
+              const Text('Data simulasi • Belum terhubung ke layanan keuangan nyata',style:TextStyle(fontSize:9,color:Color(0xFF68738C))),
             ]))),
           )),
         ]),
@@ -335,13 +335,13 @@ class DashboardPage extends StatelessWidget {
     });
 }
 Widget _roundHeaderButton(IconData icon)=>Container(width:37,height:37,decoration:BoxDecoration(color:Colors.white.withOpacity(.08),shape:BoxShape.circle,border:Border.all(color:Colors.white.withOpacity(.16))),child:Icon(icon,color:Colors.white,size:20));
-Widget _smallPill(String text,{bool green=false})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:6),decoration:BoxDecoration(color:(green?const Color(0xFF00B985):const Color(0xFF35527D)).withOpacity(.3),borderRadius:BorderRadius.circular(20),border:Border.all(color:green?const Color(0xFF00D59A):const Color(0xFF6886B4).withOpacity(.5))),child:Text(text,style:TextStyle(color:green?const Color(0xFF64F0C0):Colors.white,fontSize:10,fontWeight:FontWeight.w700)));
+Widget _smallPill(String text,{bool green=false})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:6),decoration:BoxDecoration(color:(green?const Color(0xFF8C744E):const Color(0xFF303B55)).withOpacity(.3),borderRadius:BorderRadius.circular(20),border:Border.all(color:green?const Color(0xFFD6AD70):const Color(0xFF68738C).withOpacity(.5))),child:Text(text,style:TextStyle(color:green?const Color(0xFFF2EEE7):Colors.white,fontSize:10,fontWeight:FontWeight.w700)));
 class _GlowMetric extends StatelessWidget {
   final IconData icon;final String title,value;final List<Color> colors;
   const _GlowMetric({required this.icon,required this.title,required this.value,required this.colors});
   @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:10),decoration:BoxDecoration(gradient:LinearGradient(colors:colors),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.13)),boxShadow:[BoxShadow(color:colors.first.withOpacity(.18),blurRadius:12,offset:const Offset(0,5))]),child:Row(children:[
-    Icon(icon,color:colors.first==const Color(0xFF007C67)?const Color(0xFF31E7A8):const Color(0xFF39BFFF),size:26),const SizedBox(width:8),Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text(title,style:const TextStyle(color:Color(0xFFCAD8EF),fontSize:10),maxLines:1,overflow:TextOverflow.ellipsis),
+    Icon(icon,color:colors.first==const Color(0xFFD6AD70)?const Color(0xFFD6AD70):const Color(0xFFD6AD70),size:26),const SizedBox(width:8),Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Text(title,style:const TextStyle(color:Color(0xFFF2EEE7),fontSize:10),maxLines:1,overflow:TextOverflow.ellipsis),
       const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:Text(value,style:const TextStyle(color:Colors.white,fontSize:compactValueFont,fontWeight:FontWeight.w900))),
     ])),
   ]));
@@ -349,36 +349,36 @@ class _GlowMetric extends StatelessWidget {
 const double compactValueFont=13;
 class _DashboardPanel extends StatelessWidget {
   final Widget child;const _DashboardPanel({required this.child});
-  @override Widget build(BuildContext context)=>Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xE8102D55),Color(0xE8092042)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFF3E6C9D).withOpacity(.48)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(.18),blurRadius:12,offset:const Offset(0,5))]),child:child);
+  @override Widget build(BuildContext context)=>Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xE8151B2E),Color(0xE810172D)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFF68738C).withOpacity(.48)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(.18),blurRadius:12,offset:const Offset(0,5))]),child:child);
 }
 class _LegendDot extends StatelessWidget {
   final Color color;final String label;const _LegendDot({required this.color,required this.label});
-  @override Widget build(BuildContext context)=>Row(children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(color:Color(0xFFCAD8EF),fontSize:10))]);
+  @override Widget build(BuildContext context)=>Row(children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(color:Color(0xFFF2EEE7),fontSize:10))]);
 }
 class _QuickAction extends StatelessWidget {
   final IconData icon;final String label;final VoidCallback onTap;
   const _QuickAction({required this.icon,required this.label,required this.onTap});
-  @override Widget build(BuildContext context)=>Material(color:const Color(0xFF173565),borderRadius:BorderRadius.circular(15),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(15),child:Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFF5D83BA).withOpacity(.35))),padding:const EdgeInsets.symmetric(horizontal:4,vertical:9),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-    Icon(icon,color:const Color(0xFFB9D9FF),size:23),const SizedBox(height:7),Text(label,textAlign:TextAlign.center,maxLines:2,style:const TextStyle(color:Colors.white,fontSize:9,fontWeight:FontWeight.w600)),
+  @override Widget build(BuildContext context)=>Material(color:const Color(0xFF151B2E),borderRadius:BorderRadius.circular(15),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(15),child:Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFF68738C).withOpacity(.35))),padding:const EdgeInsets.symmetric(horizontal:4,vertical:9),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+    Icon(icon,color:const Color(0xFFD6AD70),size:23),const SizedBox(height:7),Text(label,textAlign:TextAlign.center,maxLines:2,style:const TextStyle(color:Colors.white,fontSize:9,fontWeight:FontWeight.w600)),
   ]))));
 }
 class FinvoraSkylinePainter extends CustomPainter {
   @override void paint(Canvas canvas,Size size){
-    final wash=Paint()..shader=const LinearGradient(colors:[Color(0x001D7AC5),Color(0x88336FB0),Color(0x00204D88)],begin:Alignment.topLeft,end:Alignment.bottomRight).createShader(Offset.zero&size);
+    final wash=Paint()..shader=const LinearGradient(colors:[Color(0x00D6AD70),Color(0x443B3A35),Color(0x0010172D)],begin:Alignment.topLeft,end:Alignment.bottomRight).createShader(Offset.zero&size);
     canvas.drawRect(Offset.zero&size,wash);
-    final haze=Paint()..color=const Color(0xFF1B5C91).withOpacity(.18);
+    final haze=Paint()..color=const Color(0xFF68738C).withOpacity(.18);
     canvas.drawCircle(Offset(size.width*.78,size.height*.3),size.width*.35,haze);
-    final p=Paint()..color=const Color(0xFF102D55).withOpacity(.82);
+    final p=Paint()..color=const Color(0xFF10172D).withOpacity(.82);
     final buildings=[Rect.fromLTWH(size.width*.50,size.height*.35,size.width*.10,size.height*.55),Rect.fromLTWH(size.width*.62,size.height*.20,size.width*.12,size.height*.70),Rect.fromLTWH(size.width*.77,size.height*.31,size.width*.09,size.height*.59),Rect.fromLTWH(size.width*.88,size.height*.14,size.width*.12,size.height*.76),Rect.fromLTWH(size.width*.35,size.height*.48,size.width*.12,size.height*.42)];
-    for(final b in buildings){canvas.drawRRect(RRect.fromRectAndRadius(b,const Radius.circular(3)),p);final win=Paint()..color=const Color(0xFF54B9F2).withOpacity(.24);for(var y=b.top+12;y<b.bottom-8;y+=18){for(var x=b.left+8;x<b.right-5;x+=13){canvas.drawRect(Rect.fromLTWH(x,y,4,6),win);}}}
+    for(final b in buildings){canvas.drawRRect(RRect.fromRectAndRadius(b,const Radius.circular(3)),p);final win=Paint()..color=const Color(0x66D6AD70).withOpacity(.24);for(var y=b.top+12;y<b.bottom-8;y+=18){for(var x=b.left+8;x<b.right-5;x+=13){canvas.drawRect(Rect.fromLTWH(x,y,4,6),win);}}}
     final wave=Path()..moveTo(0,size.height*.86)..quadraticBezierTo(size.width*.45,size.height*.72,size.width,size.height*.82)..lineTo(size.width,size.height)..lineTo(0,size.height)..close();
-    canvas.drawPath(wave,Paint()..color=const Color(0xFF03142F).withOpacity(.58));
+    canvas.drawPath(wave,Paint()..color=const Color(0xFF0A0E1C).withOpacity(.58));
   }
   @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class FinvoraDashboardChart extends CustomPainter {
   @override void paint(Canvas canvas,Size size){
-    final grid=Paint()..color=const Color(0xFF9AB4D5).withOpacity(.18)..strokeWidth=1;
+    final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.18)..strokeWidth=1;
     for(var i=0;i<4;i++){final y=size.height*i/3;canvas.drawLine(Offset(0,y),Offset(size.width,y),grid);}
     const a=[.78,.57,.62,.35,.46,.58,.42,.43,.22],b=[.91,.75,.72,.59,.57,.75,.63,.55,.39];
     void draw(List<double> values,Color color){
@@ -386,7 +386,7 @@ class FinvoraDashboardChart extends CustomPainter {
       canvas.drawPath(path,Paint()..color=color..strokeWidth=2.8..style=PaintingStyle.stroke..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
       for(var i=0;i<values.length;i++){canvas.drawCircle(Offset(size.width*i/(values.length-1),size.height*values[i]),3,Paint()..color=color);}
     }
-    draw(a,const Color(0xFF16B9FF));draw(b,const Color(0xFF16D99B));
+    draw(a,const Color(0xFFD6AD70));draw(b,const Color(0xFF9B8B70));
   }
   @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
