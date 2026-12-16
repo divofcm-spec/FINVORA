@@ -1,11 +1,12 @@
 
-name: Build FINVORA APK
+name: Build MERCIVA APK
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'lib/**'
+      - 'assets/**'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -14,7 +15,7 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Ambil kode FINVORA
+      - name: Ambil kode MERCIVA
         uses: actions/checkout@v4
 
       - name: Pasang Flutter
@@ -23,31 +24,24 @@ jobs:
           channel: stable
 
       - name: Buat proyek Android
-        run: flutter create --platforms=android --project-name finvora finvora_build
+        run: flutter create --platforms=android --project-name merciva merciva_build
 
       - name: Tambahkan penyimpanan lokal
-        working-directory: finvora_build
+        working-directory: merciva_build
         run: flutter pub add shared_preferences
 
-      - name: Masukkan kode FINVORA
-        run: cp lib/main.dart finvora_build/lib/main.dart
+      - name: Masukkan kode MERCIVA
+        run: cp lib/main.dart merciva_build/lib/main.dart
 
-      - name: Pasang ikon aplikasi FINVORA
+      - name: Pasang ikon aplikasi MERCIVA
         run: |
-          mkdir -p finvora_build/android/app/src/main/res/drawable
-          cat > finvora_build/android/app/src/main/res/drawable/finvora_logo.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#061331" android:pathData="M25,0 L83,0 Q108,0 108,25 L108,83 Q108,108 83,108 L25,108 Q0,108 0,83 L0,25 Q0,0 25,0 Z"/>
-              <path android:fillColor="#16A9F5" android:pathData="M24,82 L35,26 Q37,17 47,17 L83,17 L77,29 L49,29 L46,43 L73,43 L67,55 L43,55 L38,75 Z"/>
-              <path android:fillColor="#39E6B1" android:pathData="M29,84 Q57,78 75,58 L87,43 L74,42 L91,35 L89,54 L84,49 Q59,79 29,84 Z"/>
-          </vector>
-          EOF
-          sed -i 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/finvora_logo"|' finvora_build/android/app/src/main/AndroidManifest.xml
+          mkdir -p finvora_build/android/app/src/main/res/drawable-nodpi
+          cp finvora_build/assets/merciva_logo.png finvora_build/android/app/src/main/res/drawable-nodpi/merciva_logo.png
+          sed -i 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/merciva_logo"|' finvora_build/android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="[^"]*"|android:label="MERCIVA"|' finvora_build/android/app/src/main/AndroidManifest.xml
 
       - name: Bangun APK
-        working-directory: finvora_build
+        working-directory: merciva_build
         run: |
           flutter pub get
           # Ulangi build jika Maven Central sementara membatasi unduhan (HTTP 429).
@@ -68,6 +62,6 @@ jobs:
       - name: Simpan hasil APK
         uses: actions/upload-artifact@v4
         with:
-          name: FINVORA-APK
-          path: finvora_build/build/app/outputs/flutter-apk/app-release.apk
+          name: MERCIVA-APK
+          path: merciva_build/build/app/outputs/flutter-apk/app-release.apk
           
