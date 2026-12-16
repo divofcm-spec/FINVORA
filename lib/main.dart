@@ -299,10 +299,10 @@ class DashboardPage extends StatelessWidget {
             padding:EdgeInsets.fromLTRB(compact?18:28,compact?8:22,compact?18:28,compact?14:28),
             child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:850),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
               Row(children:[
-                const FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
-                const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
+                Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Text('FINVORA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:Colors.white)),
-                  Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:Color(0xFFB8C9E8))),
+                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:Color(0xFFB8C9E8))),
                 ])),
                 _roundHeaderButton(Icons.notifications_none_rounded),
                 const SizedBox(width:8),_roundHeaderButton(Icons.person_outline_rounded),
@@ -339,7 +339,7 @@ class DashboardPage extends StatelessWidget {
               ])),
               SizedBox(height:compact?15:20),
               Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),const Expanded(child:Text('Menu Cepat',style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:const Text('Lihat Semua  ›',style:TextStyle(color:Color(0xFFB8C9E8),fontSize:11)))]),
-              GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,mainAxisSpacing:8,crossAxisSpacing:8,childAspectRatio:compact?.94:1.15,children:[
+              GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,mainAxisSpacing:8,crossAxisSpacing:8,childAspectRatio:compact ? .94 : 1.15,children:[
                 _QuickAction(icon:Icons.shopping_cart_outlined,label:'Beli Stok',onTap:()=>onGo(1)),
                 _QuickAction(icon:Icons.precision_manufacturing_outlined,label:'Produksi',onTap:()=>onGo(1)),
                 _QuickAction(icon:Icons.sell_outlined,label:'Jual Produk',onTap:()=>onGo(1)),
