@@ -710,7 +710,7 @@ class _BusinessPageState extends State<BusinessPage> {
         _ActionTile(icon:Icons.trending_up,title:tr('Pendapatan lain'),subtitle:'Pemasukan non-penjualan',onTap:()=>_simpleEntry('Pendapatan lain','Pendapatan lain',income:true)),
       ]),
       const SizedBox(height:18),Text(tr('Persediaan saat ini'),style:TextStyle(fontSize:17,fontWeight:FontWeight.bold)),
-      if(l.stock.isEmpty) const Card(child:Padding(padding:EdgeInsets.all(16),child:Text(tr('Belum ada stok. Gunakan “Beli bahan / stok” untuk menambahkan barang.'),style:TextStyle(color:Colors.grey))))
+      if(l.stock.isEmpty) Card(child:Padding(padding:const EdgeInsets.all(16),child:Text(tr('Belum ada stok. Gunakan “Beli bahan / stok” untuk menambahkan barang.'),style:TextStyle(color:Colors.grey))))
       else ...l.stock.entries.map((e)=>Card(child:ListTile(leading:const Icon(Icons.inventory_2_outlined,color:mint),title:Text(e.key),subtitle:Text(tr('Nilai perkiraan: ')+rupiah(e.value*(l.stockUnitCost[e.key]??0))),trailing:Text('${e.value} unit',style:const TextStyle(fontWeight:FontWeight.bold))))),
       Card(child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(tr('Ringkasan usaha'),style:TextStyle(fontWeight:FontWeight.bold)),const SizedBox(height:10),
