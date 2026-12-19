@@ -47,9 +47,7 @@ jobs:
           from pathlib import Path
           p = Path('merciva_build/pubspec.yaml')
           s = p.read_text()
-          s = s.replace('  uses-material-design: true', '  uses-material-design: true
-  assets:
-    - assets/merciva_logo.png')
+          s = s.replace('  uses-material-design: true', '  uses-material-design: true\n  assets:\n    - assets/merciva_logo.png')
           p.write_text(s)
           PY
 
