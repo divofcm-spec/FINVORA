@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 String activeLanguage = 'Indonesia';
 String tr(String s) { final v = _translations[s]; if (v == null || activeLanguage == 'Indonesia') return s; const langs = ['English','中文','日本語','한국어','Deutsch','Français']; final i = langs.indexOf(activeLanguage); return i < 0 ? s : (v[i] ?? s); }
-const Map<String, List<String>> _translations = {"Beranda":["Home","首页","ホーム","홈","Startseite","Accueil"],"Keuangan & Transaksi":["Finance & Transactions","财务与交易","財務・取引","재무 및 거래","Finanzen & Transaktionen","Finances et transactions"],"Market Intelligence":["Market Intelligence","市场情报","マーケット情報","시장 인텔리전스","Marktinformationen","Intelligence de marché"],"Portfolio":["Portfolio","投资组合","ポートフォリオ","포트폴리오","Portfolio","Portefeuille"],"MERCIVA AI":["MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI"],"Kesehatan Bisnis":["Business Health","企业健康","ビジネス健全性","비즈니스 건전성","Unternehmensgesundheit","Santé de l’entreprise"],"Simulasi Keputusan":["Decision Simulator","决策模拟","意思決定シミュレーター","의사결정 시뮬레이터","Entscheidungssimulation","Simulateur de décision"],"Academy":["Academy","学院","アカデミー","아카데미","Akademie","Académie"],"Profil & Pengaturan":["Profile & Settings","个人资料与设置","プロフィールと設定","프로필 및 설정","Profil & Einstellungen","Profil et paramètres"],"WORKSPACE":["WORKSPACE","工作区","ワークスペース","워크스페이스","ARBEITSBEREICH","ESPACE DE TRAVAIL"],"Demo workspace • Data simulasi":["Demo workspace • Simulated data","演示工作区 • 模拟数据","デモワークスペース • シミュレーションデータ","데모 워크스페이스 • 시뮬레이션 데이터","Demo-Arbeitsbereich • Simulationsdaten","Espace démo • Données simulées"],"Notifikasi":["Notifications","通知","通知","알림","Benachrichtigungen","Notifications"],"Belum ada notifikasi baru.":["No new notifications.","暂无新通知。","新しい通知はありません。","새 알림이 없습니다.","Keine neuen Benachrichtigungen.","Aucune nouvelle notification."],"Tutup":["Close","关闭","閉じる","닫기","Schließen","Fermer"],"Selamat datang di MERCIVA":["Welcome to MERCIVA","欢迎使用 MERCIVA","MERCIVAへようこそ","MERCIVA에 오신 것을 환영합니다","Willkommen bei MERCIVA","Bienvenue sur MERCIVA"],"Ringkasan keuangan Anda dalam satu tempat.":["Your financial overview in one place.","一站式财务概览。","財務情報を一か所で確認できます。","한곳에서 확인하는 재무 요약입니다.","Ihre Finanzübersicht an einem Ort.","Votre aperçu financier en un seul endroit."],"TOTAL NET WORTH":["TOTAL NET WORTH","总净资产","純資産合計","총 순자산","GESAMTVERMÖGEN","PATRIMOINE NET TOTAL"],"Pemasukan":["Income","收入","収入","수입","Einnahmen","Revenus"],"Pengeluaran":["Expenses","支出","支出","지출","Ausgaben","Dépenses"],"Laba bersih":["Net profit","净利润","純利益","순이익","Nettogewinn","Bénéfice net"],"Total pendapatan demo":["Total demo income","演示总收入","デモ総収入","데모 총수입","Demo-Gesamteinnahmen","Revenus totaux de démo"],"Total pengeluaran demo":["Total demo expenses","演示总支出","デモ総支出","데모 총지출","Demo-Gesamtausgaben","Dépenses totales de démo"],"Pendapatan dikurangi biaya":["Income minus expenses","收入减去支出","収入から費用を差し引いた額","수입에서 비용을 뺀 금액","Einnahmen abzüglich Ausgaben","Revenus moins dépenses"],"Ringkasan arus kas":["Cash flow summary","现金流摘要","キャッシュフロー概要","현금 흐름 요약","Cashflow-Übersicht","Résumé des flux de trésorerie"],"Jelajahi MERCIVA":["Explore MERCIVA","探索 MERCIVA","MERCIVAを探索","MERCIVA 둘러보기","MERCIVA entdecken","Explorer MERCIVA"],"Tren dan indikator pasar":["Market trends and indicators","市场趋势与指标","市場動向と指標","시장 동향 및 지표","Markttrends und Indikatoren","Tendances et indicateurs du marché"],"Pantau aset Anda":["Monitor your assets","监控您的资产","資産を管理","자산 모니터링","Überwachen Sie Ihre Vermögenswerte","Suivez vos actifs"],"Asisten finansial":["Financial assistant","财务助手","金融アシスタント","금융 어시스턴트","Finanzassistent","Assistant financier"],"Analisis usaha":["Business analysis","业务分析","事業分析","사업 분석","Geschäftsanalyse","Analyse d’entreprise"],"Uji skenario":["Test scenarios","测试方案","シナリオを試す","시나리오 테스트","Szenarien testen","Tester des scénarios"],"Belajar keuangan":["Learn finance","学习金融","金融を学ぶ","금융 배우기","Finanzen lernen","Apprendre la finance"],"Gunakan saldo virtual untuk menjalankan bisnis simulasi.":["Use virtual funds to run a simulated business.","使用虚拟资金运营模拟业务。","仮想資金でビジネスをシミュレーションします。","가상 자금으로 비즈니스를 시뮬레이션하세요.","Nutzen Sie virtuelles Guthaben für ein simuliertes Unternehmen.","Utilisez un solde virtuel pour gérer une entreprise simulée."],"Catat transaksi":["Record transaction","记录交易","取引を記録","거래 기록","Transaktion erfassen","Enregistrer une transaction"],"Nama transaksi":["Transaction name","交易名称","取引名","거래명","Transaktionsname","Nom de la transaction"],"Nominal (Rp)":["Amount (Rp)","金额 (Rp)","金額 (Rp)","금액 (Rp)","Betrag (Rp)","Montant (Rp)"],"Kategori":["Category","类别","カテゴリー","카테고리","Kategorie","Catégorie"],"Catatan (opsional)":["Note (optional)","备注（可选）","メモ（任意）","메모 (선택)","Notiz (optional)","Note (facultative)"],"Batal":["Cancel","取消","キャンセル","취소","Abbrechen","Annuler"],"Simpan":["Save","保存","保存","저장","Speichern","Enregistrer"],"Isi nama dan nominal yang valid.":["Enter a valid name and amount.","请输入有效的名称和金额。","有効な名前と金額を入力してください。","유효한 이름과 금액을 입력하세요.","Geben Sie einen gültigen Namen und Betrag ein.","Saisissez un nom et un montant valides."],"Saldo demo tidak mencukupi.":["Insufficient demo balance.","演示余额不足。","デモ残高が不足しています。","데모 잔액이 부족합니다.","Demo-Guthaben reicht nicht aus.","Solde démo insuffisant."],"MODE DEMO • UANG VIRTUAL":["DEMO MODE • VIRTUAL MONEY","演示模式 • 虚拟资金","デモモード • 仮想資金","데모 모드 • 가상 자금","DEMOMODUS • VIRTUELLES GELD","MODE DÉMO • ARGENT VIRTUEL"],"Saldo tersedia":["Available balance","可用余额","利用可能残高","사용 가능 잔액","Verfügbares Guthaben","Solde disponible"],"Modal awal":["Opening capital","初始资金","初期資金","초기 자본","Anfangskapital","Capital initial"],"Tambah transaksi":["Add transaction","添加交易","取引を追加","거래 추가","Transaktion hinzufügen","Ajouter une transaction"],"Riwayat transaksi":["Transaction history","交易记录","取引履歴","거래 내역","Transaktionsverlauf","Historique des transactions"],"Reset simulasi?":["Reset simulation?","重置模拟？","シミュレーションをリセットしますか？","시뮬레이션을 초기화할까요?","Simulation zurücksetzen?","Réinitialiser la simulation ?"],"Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.":["All demo transactions will be deleted and the balance will return to the opening capital.","所有演示交易将被删除，余额将恢复为初始资金。","すべてのデモ取引が削除され、残高は初期資金に戻ります。","모든 데모 거래가 삭제되고 잔액이 초기 자본으로 돌아갑니다.","Alle Demo-Transaktionen werden gelöscht und das Guthaben wird auf das Anfangskapital zurückgesetzt.","Toutes les transactions de démo seront supprimées et le solde reviendra au capital initial."],"Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.":["No transactions yet. Record your first purchase or sale.","暂无交易。试着记录您的第一笔采购或销售。","取引はまだありません。最初の購入または販売を記録してください。","아직 거래가 없습니다. 첫 구매 또는 판매를 기록해 보세요.","Noch keine Transaktionen. Erfassen Sie Ihren ersten Kauf oder Verkauf.","Aucune transaction. Enregistrez votre premier achat ou vente."],"Hapus":["Delete","删除","削除","삭제","Löschen","Supprimer"],"Mode gelap":["Dark mode","深色模式","ダークモード","다크 모드","Dunkelmodus","Mode sombre"],"Sesuaikan tampilan aplikasi":["Customize app appearance","自定义应用外观","アプリの表示を調整","앱 화면 설정","App-Darstellung anpassen","Personnaliser l’apparence de l’application"],"Bahasa":["Language","语言","言語","언어","Sprache","Langue"],"Keamanan & privasi":["Security & privacy","安全与隐私","セキュリティとプライバシー","보안 및 개인정보","Sicherheit & Datenschutz","Sécurité et confidentialité"],"Pengaturan keamanan (demo)":["Security settings (demo)","安全设置（演示）","セキュリティ設定（デモ）","보안 설정 (데모)","Sicherheitseinstellungen (Demo)","Paramètres de sécurité (démo)"],"Pusat bantuan":["Help center","帮助中心","ヘルプセンター","도움말 센터","Hilfezentrum","Centre d’aide"],"Panduan penggunaan MERCIVA":["MERCIVA user guide","MERCIVA 使用指南","MERCIVAの使い方","MERCIVA 사용 안내","MERCIVA-Benutzerhandbuch","Guide d’utilisation de MERCIVA"],"Tentang MERCIVA":["About MERCIVA","关于 MERCIVA","MERCIVAについて","MERCIVA 정보","Über MERCIVA","À propos de MERCIVA"],"Financial Intelligence Platform":["Financial Intelligence Platform","金融智能平台","金融インテリジェンスプラットフォーム","금융 인텔리전스 플랫폼","Plattform für Finanzintelligenz","Plateforme d’intelligence financière"],"Market overview":["Market overview","市场概览","市場概要","시장 개요","Marktübersicht","Aperçu du marché"],"Watchlist":["Watchlist","自选列表","ウォッチリスト","관심 목록","Beobachtungsliste","Liste de suivi"],"Asset allocation":["Asset allocation","资产配置","資産配分","자산 배분","Vermögensaufteilung","Allocation d’actifs"],"My assets":["My assets","我的资产","保有資産","내 자산","Meine Vermögenswerte","Mes actifs"],"Business Health Score":["Business Health Score","企业健康评分","ビジネス健全性スコア","비즈니스 건전성 점수","Unternehmensgesundheits-Score","Score de santé de l’entreprise"],"Baik":["Good","良好","良好","양호","Gut","Bon"],"Positif":["Positive","正向","プラス","긍정적","Positiv","Positif"],"Negatif":["Negative","负向","マイナス","부정적","Negativ","Négatif"],"Perlu dipantau":["Needs monitoring","需要关注","要注意","모니터링 필요","Muss überwacht werden","À surveiller"],"Insight dari transaksi demo":["Insights from demo transactions","演示交易洞察","デモ取引からの洞察","데모 거래 인사이트","Einblicke aus Demo-Transaktionen","Analyses des transactions de démo"],"Atur skenario bulanan":["Set monthly scenario","设置月度方案","月次シナリオを設定","월간 시나리오 설정","Monatliches Szenario festlegen","Définir un scénario mensuel"],"HASIL SIMULASI":["SIMULATION RESULT","模拟结果","シミュレーション結果","시뮬레이션 결과","SIMULATIONSERGEBNIS","RÉSULTAT DE LA SIMULATION"],"MERCIVA Assistant":["MERCIVA Assistant","MERCIVA 助手","MERCIVAアシスタント","MERCIVA 어시스턴트","MERCIVA-Assistent","Assistant MERCIVA"],"Contoh pertanyaan":["Suggested questions","示例问题","質問例","예시 질문","Beispielfragen","Exemples de questions"],"Cara membuat anggaran":["How to make a budget","如何制定预算","予算の立て方","예산 세우는 방법","So erstellen Sie ein Budget","Comment établir un budget"],"Apa itu arus kas?":["What is cash flow?","什么是现金流？","キャッシュフローとは？","현금 흐름이란?","Was ist Cashflow?","Qu’est-ce que le flux de trésorerie ?"],"Jelaskan diversifikasi":["Explain diversification","解释分散投资","分散投資を説明","분산투자 설명","Diversifikation erklären","Expliquer la diversification"],"Tanyakan tentang keuangan...":["Ask about finance...","询问财务问题...","金融について質問...","금융에 대해 질문...","Fragen Sie zur Finanzwelt...","Posez une question financière..."]};
+const Map<String, List<String>> _translations = {"Beranda":["Home","首页","ホーム","홈","Startseite","Accueil"],"Keuangan & Transaksi":["Finance & Transactions","财务与交易","財務・取引","재무 및 거래","Finanzen & Transaktionen","Finances et transactions"],"Market Intelligence":["Market Intelligence","市场情报","マーケット情報","시장 인텔리전스","Marktinformationen","Intelligence de marché"],"Portfolio":["Portfolio","投资组合","ポートフォリオ","포트폴리오","Portfolio","Portefeuille"],"MERCIVA AI":["MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI","MERCIVA AI"],"Kesehatan Bisnis":["Business Health","企业健康","ビジネス健全性","비즈니스 건전성","Unternehmensgesundheit","Santé de l’entreprise"],"Simulasi Keputusan":["Decision Simulator","决策模拟","意思決定シミュレーター","의사결정 시뮬레이터","Entscheidungssimulation","Simulateur de décision"],"Academy":["Academy","学院","アカデミー","아카데미","Akademie","Académie"],"Profil & Pengaturan":["Profile & Settings","个人资料与设置","プロフィールと設定","프로필 및 설정","Profil & Einstellungen","Profil et paramètres"],"WORKSPACE":["WORKSPACE","工作区","ワークスペース","워크스페이스","ARBEITSBEREICH","ESPACE DE TRAVAIL"],"Demo workspace • Data simulasi":["Demo workspace • Simulated data","演示工作区 • 模拟数据","デモワークスペース • シミュレーションデータ","데모 워크스페이스 • 시뮬레이션 데이터","Demo-Arbeitsbereich • Simulationsdaten","Espace démo • Données simulées"],"Notifikasi":["Notifications","通知","通知","알림","Benachrichtigungen","Notifications"],"Belum ada notifikasi baru.":["No new notifications.","暂无新通知。","新しい通知はありません。","새 알림이 없습니다.","Keine neuen Benachrichtigungen.","Aucune nouvelle notification."],"Tutup":["Close","关闭","閉じる","닫기","Schließen","Fermer"],"Selamat datang di MERCIVA":["Welcome to MERCIVA","欢迎使用 MERCIVA","MERCIVAへようこそ","MERCIVA에 오신 것을 환영합니다","Willkommen bei MERCIVA","Bienvenue sur MERCIVA"],"Ringkasan keuangan Anda dalam satu tempat.":["Your financial overview in one place.","一站式财务概览。","財務情報を一か所で確認できます。","한곳에서 확인하는 재무 요약입니다.","Ihre Finanzübersicht an einem Ort.","Votre aperçu financier en un seul endroit."],"TOTAL NET WORTH":["TOTAL NET WORTH","总净资产","純資産合計","총 순자산","GESAMTVERMÖGEN","PATRIMOINE NET TOTAL"],"Pemasukan":["Income","收入","収入","수입","Einnahmen","Revenus"],"Pengeluaran":["Expenses","支出","支出","지출","Ausgaben","Dépenses"],"Laba bersih":["Net profit","净利润","純利益","순이익","Nettogewinn","Bénéfice net"],"Total pendapatan demo":["Total demo income","演示总收入","デモ総収入","데모 총수입","Demo-Gesamteinnahmen","Revenus totaux de démo"],"Total pengeluaran demo":["Total demo expenses","演示总支出","デモ総支出","데모 총지출","Demo-Gesamtausgaben","Dépenses totales de démo"],"Pendapatan dikurangi biaya":["Income minus expenses","收入减去支出","収入から費用を差し引いた額","수입에서 비용을 뺀 금액","Einnahmen abzüglich Ausgaben","Revenus moins dépenses"],"Ringkasan arus kas":["Cash flow summary","现金流摘要","キャッシュフロー概要","현금 흐름 요약","Cashflow-Übersicht","Résumé des flux de trésorerie"],"Jelajahi MERCIVA":["Explore MERCIVA","探索 MERCIVA","MERCIVAを探索","MERCIVA 둘러보기","MERCIVA entdecken","Explorer MERCIVA"],"Tren dan indikator pasar":["Market trends and indicators","市场趋势与指标","市場動向と指標","시장 동향 및 지표","Markttrends und Indikatoren","Tendances et indicateurs du marché"],"Pantau aset Anda":["Monitor your assets","监控您的资产","資産を管理","자산 모니터링","Überwachen Sie Ihre Vermögenswerte","Suivez vos actifs"],"Asisten finansial":["Financial assistant","财务助手","金融アシスタント","금융 어시스턴트","Finanzassistent","Assistant financier"],"Analisis usaha":["Business analysis","业务分析","事業分析","사업 분석","Geschäftsanalyse","Analyse d’entreprise"],"Uji skenario":["Test scenarios","测试方案","シナリオを試す","시나리오 테스트","Szenarien testen","Tester des scénarios"],"Belajar keuangan":["Learn finance","学习金融","金融を学ぶ","금융 배우기","Finanzen lernen","Apprendre la finance"],"Gunakan saldo virtual untuk menjalankan bisnis simulasi.":["Use virtual funds to run a simulated business.","使用虚拟资金运营模拟业务。","仮想資金でビジネスをシミュレーションします。","가상 자금으로 비즈니스를 시뮬레이션하세요.","Nutzen Sie virtuelles Guthaben für ein simuliertes Unternehmen.","Utilisez un solde virtuel pour gérer une entreprise simulée."],"Catat transaksi":["Record transaction","记录交易","取引を記録","거래 기록","Transaktion erfassen","Enregistrer une transaction"],"Nama transaksi":["Transaction name","交易名称","取引名","거래명","Transaktionsname","Nom de la transaction"],"Nominal (Rp)":["Amount (Rp)","金额 (Rp)","金額 (Rp)","금액 (Rp)","Betrag (Rp)","Montant (Rp)"],"Kategori":["Category","类别","カテゴリー","카테고리","Kategorie","Catégorie"],"Catatan (opsional)":["Note (optional)","备注（可选）","メモ（任意）","메모 (선택)","Notiz (optional)","Note (facultative)"],"Batal":["Cancel","取消","キャンセル","취소","Abbrechen","Annuler"],"Simpan":["Save","保存","保存","저장","Speichern","Enregistrer"],"Isi nama dan nominal yang valid.":["Enter a valid name and amount.","请输入有效的名称和金额。","有効な名前と金額を入力してください。","유효한 이름과 금액을 입력하세요.","Geben Sie einen gültigen Namen und Betrag ein.","Saisissez un nom et un montant valides."],"Saldo demo tidak mencukupi.":["Insufficient demo balance.","演示余额不足。","デモ残高が不足しています。","데모 잔액이 부족합니다.","Demo-Guthaben reicht nicht aus.","Solde démo insuffisant."],"MODE DEMO • UANG VIRTUAL":["DEMO MODE • VIRTUAL MONEY","演示模式 • 虚拟资金","デモモード • 仮想資金","데모 모드 • 가상 자금","DEMOMODUS • VIRTUELLES GELD","MODE DÉMO • ARGENT VIRTUEL"],"Saldo tersedia":["Available balance","可用余额","利用可能残高","사용 가능 잔액","Verfügbares Guthaben","Solde disponible"],"Modal awal":["Opening capital","初始资金","初期資金","초기 자본","Anfangskapital","Capital initial"],"Tambah transaksi":["Add transaction","添加交易","取引を追加","거래 추가","Transaktion hinzufügen","Ajouter une transaction"],"Riwayat transaksi":["Transaction history","交易记录","取引履歴","거래 내역","Transaktionsverlauf","Historique des transactions"],"Reset simulasi?":["Reset simulation?","重置模拟？","シミュレーションをリセットしますか？","시뮬레이션을 초기화할까요?","Simulation zurücksetzen?","Réinitialiser la simulation ?"],"Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.":["All demo transactions will be deleted and the balance will return to the opening capital.","所有演示交易将被删除，余额将恢复为初始资金。","すべてのデモ取引が削除され、残高は初期資金に戻ります。","모든 데모 거래가 삭제되고 잔액이 초기 자본으로 돌아갑니다.","Alle Demo-Transaktionen werden gelöscht und das Guthaben wird auf das Anfangskapital zurückgesetzt.","Toutes les transactions de démo seront supprimées et le solde reviendra au capital initial."],"Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.":["No transactions yet. Record your first purchase or sale.","暂无交易。试着记录您的第一笔采购或销售。","取引はまだありません。最初の購入または販売を記録してください。","아직 거래가 없습니다. 첫 구매 또는 판매를 기록해 보세요.","Noch keine Transaktionen. Erfassen Sie Ihren ersten Kauf oder Verkauf.","Aucune transaction. Enregistrez votre premier achat ou vente."],"Hapus":["Delete","删除","削除","삭제","Löschen","Supprimer"],"Mode gelap":["Dark mode","深色模式","ダークモード","다크 모드","Dunkelmodus","Mode sombre"],"Sesuaikan tampilan aplikasi":["Customize app appearance","自定义应用外观","アプリの表示を調整","앱 화면 설정","App-Darstellung anpassen","Personnaliser l’apparence de l’application"],"Bahasa":["Language","语言","言語","언어","Sprache","Langue"],"Keamanan & privasi":["Security & privacy","安全与隐私","セキュリティとプライバシー","보안 및 개인정보","Sicherheit & Datenschutz","Sécurité et confidentialité"],"Pengaturan keamanan (demo)":["Security settings (demo)","安全设置（演示）","セキュリティ設定（デモ）","보안 설정 (데모)","Sicherheitseinstellungen (Demo)","Paramètres de sécurité (démo)"],"Pusat bantuan":["Help center","帮助中心","ヘルプセンター","도움말 센터","Hilfezentrum","Centre d’aide"],"Panduan penggunaan MERCIVA":["MERCIVA user guide","MERCIVA 使用指南","MERCIVAの使い方","MERCIVA 사용 안내","MERCIVA-Benutzerhandbuch","Guide d’utilisation de MERCIVA"],"Tentang MERCIVA":["About MERCIVA","关于 MERCIVA","MERCIVAについて","MERCIVA 정보","Über MERCIVA","À propos de MERCIVA"],"Financial Intelligence Platform":["Financial Intelligence Platform","金融智能平台","金融インテリジェンスプラットフォーム","금융 인텔리전스 플랫폼","Plattform für Finanzintelligenz","Plateforme d’intelligence financière"],"Market overview":["Market overview","市场概览","市場概要","시장 개요","Marktübersicht","Aperçu du marché"],"Watchlist":["Watchlist","自选列表","ウォッチリスト","관심 목록","Beobachtungsliste","Liste de suivi"],"Asset allocation":["Asset allocation","资产配置","資産配分","자산 배분","Vermögensaufteilung","Allocation d’actifs"],"My assets":["My assets","我的资产","保有資産","내 자산","Meine Vermögenswerte","Mes actifs"],"Business Health Score":["Business Health Score","企业健康评分","ビジネス健全性スコア","비즈니스 건전성 점수","Unternehmensgesundheits-Score","Score de santé de l’entreprise"],"Baik":["Good","良好","良好","양호","Gut","Bon"],"Positif":["Positive","正向","プラス","긍정적","Positiv","Positif"],"Negatif":["Negative","负向","マイナス","부정적","Negativ","Négatif"],"Perlu dipantau":["Needs monitoring","需要关注","要注意","모니터링 필요","Muss überwacht werden","À surveiller"],"Insight dari transaksi demo":["Insights from demo transactions","演示交易洞察","デモ取引からの洞察","데모 거래 인사이트","Einblicke aus Demo-Transaktionen","Analyses des transactions de démo"],"Atur skenario bulanan":["Set monthly scenario","设置月度方案","月次シナリオを設定","월간 시나리오 설정","Monatliches Szenario festlegen","Définir un scénario mensuel"],"HASIL SIMULASI":["SIMULATION RESULT","模拟结果","シミュレーション結果","시뮬레이션 결과","SIMULATIONSERGEBNIS","RÉSULTAT DE LA SIMULATION"],"MERCIVA Assistant":["MERCIVA Assistant","MERCIVA 助手","MERCIVAアシスタント","MERCIVA 어시스턴트","MERCIVA-Assistent","Assistant MERCIVA"],"Contoh pertanyaan":["Suggested questions","示例问题","質問例","예시 질문","Beispielfragen","Exemples de questions"],"Cara membuat anggaran":["How to make a budget","如何制定预算","予算の立て方","예산 세우는 방법","So erstellen Sie ein Budget","Comment établir un budget"],"Apa itu arus kas?":["What is cash flow?","什么是现金流？","キャッシュフローとは？","현금 흐름이란?","Was ist Cashflow?","Qu’est-ce que le flux de trésorerie ?"],"Jelaskan diversifikasi":["Explain diversification","解释分散投资","分散投資を説明","분산투자 설명","Diversifikation erklären","Expliquer la diversification"],"Tanyakan tentang keuangan...":["Ask about finance...","询问财务问题...","金融について質問...","금융에 대해 질문...","Fragen Sie zur Finanzwelt...","Posez une question financière..."],"Modal tersedia":["Available capital","可用资金","利用可能な資金","사용 가능한 자본","Verfügbares Kapital","Capital disponible"],"Pendapatan":["Income","收入","収入","수입","Einnahmen","Revenus"],"Performa Bisnis":["Business Performance","业务表现","事業実績","비즈니스 성과","Geschäftsleistung","Performance de l’entreprise"],"Jenis usaha aktif":["Active business type","当前业务类型","現在の事業種別","활성 사업 유형","Aktive Geschäftsart","Type d’activité actif"],"Bisnis simulasi Anda":["Your simulated business","您的模拟业务","シミュレーション中の事業","시뮬레이션 비즈니스","Ihr simuliertes Unternehmen","Votre entreprise simulée"],"Menu Cepat":["Quick Actions","快捷操作","クイックメニュー","빠른 메뉴","Schnellzugriff","Actions rapides"],"Lihat Semua  ›":["View All  ›","查看全部  ›","すべて表示  ›","모두 보기  ›","Alle anzeigen  ›","Tout afficher  ›"],"Beli Stok":["Buy Inventory","采购库存","在庫を購入","재고 구매","Lager kaufen","Acheter du stock"],"Produksi":["Production","生产","生産","생산","Produktion","Production"],"Jual Produk":["Sell Product","销售产品","商品を販売","제품 판매","Produkt verkaufen","Vendre un produit"],"Keuangan":["Finance","财务","財務","재무","Finanzen","Finances"],"Gaji":["Payroll","工资","給与","급여","Gehaltsabrechnung","Paie"],"Pemasaran":["Marketing","营销","マーケティング","마케팅","Marketing","Marketing"],"Ekspansi":["Expansion","扩张","事業拡大","확장","Expansion","Expansion"],"Laporan":["Reports","报告","レポート","보고서","Berichte","Rapports"],"Home":["Home","首页","ホーム","홈","Startseite","Accueil"],"Transaksi":["Transactions","交易","取引","거래","Transaktionen","Transactions"],"Market":["Market","市场","市場","시장","Markt","Marché"],"AI":["AI","人工智能","AI","AI","KI","IA"],"Lainnya":["More","更多","その他","더 보기","Mehr","Plus"],"Indeks Saham":["Stock Index","股票指数","株価指数","주가지수","Aktienindex","Indice boursier"],"Emas":["Gold","黄金","金","금","Gold","Or"],"Nilai Tukar":["Exchange Rate","汇率","為替レート","환율","Wechselkurs","Taux de change"],"Pengguna MERCIVA":["MERCIVA user","MERCIVA 用户","MERCIVAユーザー","MERCIVA 사용자","MERCIVA-Nutzer","Utilisateur MERCIVA"],"Personal workspace":["Personal workspace","个人工作区","個人ワークスペース","개인 워크스페이스","Persönlicher Arbeitsbereich","Espace de travail personnel"],"Materi singkat untuk membangun pemahaman finansial.":["Learning resources to build financial knowledge.","帮助建立金融知识的学习资料。","金融知識を深めるための学習コンテンツ。","금융 지식을 쌓기 위한 학습 자료입니다.","Lerninhalte zum Aufbau von Finanzwissen.","Ressources pour développer vos connaissances financières."],"Catatan: angka dan grafik pada versi ini adalah data simulasi, bukan data pasar real-time atau rekomendasi investasi.":["Note: figures and charts in this version are simulated, not real-time market data or investment recommendations.","注意：本版本中的数字和图表均为模拟数据，并非实时市场数据或投资建议。","注：このバージョンの数値とグラフはシミュレーションであり、リアルタイム市場データや投資助言ではありません。","참고: 이 버전의 수치와 차트는 시뮬레이션 데이터이며 실시간 시장 데이터나 투자 권고가 아닙니다.","Hinweis: Zahlen und Diagramme in dieser Version sind Simulationen, keine Echtzeitmarktdaten oder Anlageempfehlungen.","Remarque : les chiffres et graphiques de cette version sont simulés, et non des données de marché en temps réel ou des recommandations d’investissement."]};
 
 
 void main() { WidgetsFlutterBinding.ensureInitialized(); DemoLedger.instance.load(); runApp(const FinvoraApp()); }
@@ -102,12 +102,32 @@ class FinvoraApp extends StatefulWidget {
 class _FinvoraAppState extends State<FinvoraApp> {
   bool dark = true;
   String language = 'Indonesia';
+  @override void initState() { super.initState(); _restorePreferences(); }
+  Future<void> _restorePreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      dark = prefs.getBool('merciva_dark_mode') ?? true;
+      language = prefs.getString('merciva_language') ?? 'Indonesia';
+      activeLanguage = language;
+    });
+  }
+  Future<void> _toggleTheme() async {
+    setState(() => dark = !dark);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('merciva_dark_mode', dark);
+  }
+  Future<void> _changeLanguage(String value) async {
+    setState(() { language = value; activeLanguage = value; });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('merciva_language', value);
+  }
   @override Widget build(BuildContext context) => MaterialApp(
     title: 'MERCIVA', debugShowCheckedModeBanner: false,
     themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: mint, brightness: Brightness.light), scaffoldBackgroundColor: ivory),
-    darkTheme: ThemeData(useMaterial3: true, colorScheme: const ColorScheme.dark(primary: mint, secondary: const Color(0xFFC9CDD6), surface: darkCard), scaffoldBackgroundColor: darkBg),
-    home: FinvoraShell(dark: dark, language: language, onTheme: () => setState(() => dark = !dark), onLanguage: (v) => setState(() { language = v; activeLanguage = v; })),
+    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: mint, brightness: Brightness.light), scaffoldBackgroundColor: const Color(0xFFF4F5F8), cardTheme: const CardThemeData(color: Colors.white, elevation: 1), appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFF4F5F8), foregroundColor: Color(0xFF182033))),
+    darkTheme: ThemeData(useMaterial3: true, colorScheme: const ColorScheme.dark(primary: mint, secondary: Color(0xFFC9CDD6), surface: darkCard), scaffoldBackgroundColor: darkBg, cardTheme: const CardThemeData(color: darkCard, elevation: 0), appBarTheme: const AppBarTheme(backgroundColor: darkBg, foregroundColor: Colors.white)),
+    home: FinvoraShell(dark: dark, language: language, onTheme: _toggleTheme, onLanguage: _changeLanguage),
   );
 }
 
@@ -279,24 +299,27 @@ class DashboardPage extends StatelessWidget {
       final l=DemoLedger.instance;
       final w=MediaQuery.sizeOf(context).width;
       final compact=w<600;
+      final isDark=Theme.of(context).brightness==Brightness.dark;
+      final primaryText=isDark?Colors.white:const Color(0xFF172033);
+      final secondaryText=isDark?const Color(0xFFB9B4A9):const Color(0xFF586174);
       return Container(
-        decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF10172D),Color(0xFF151B2E),Color(0xFF0A0E1C)])),
+        decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:isDark?[const Color(0xFF10172D),const Color(0xFF151B2E),const Color(0xFF0A0E1C)]:[const Color(0xFFF7F8FC),const Color(0xFFF0F2F7),const Color(0xFFE8ECF4)])),
         child:Stack(children:[
-          Positioned(top:0,left:0,right:0,height:compact?340:420,child:CustomPaint(painter:FinvoraSkylinePainter())),
+          Positioned(top:0,left:0,right:0,height:compact?340:420,child:CustomPaint(painter:FinvoraSkylinePainter(dark:isDark))),
           SafeArea(bottom:false,child:SingleChildScrollView(
             padding:EdgeInsets.fromLTRB(compact?18:28,compact?8:22,compact?18:28,compact?14:28),
             child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:850),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
               Row(children:[
                 FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
                 Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                  Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:Colors.white)),
-                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:Color(0xFFB9B4A9))),
+                  Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:primaryText)),
+                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:secondaryText)),
                 ])),
                 _roundHeaderButton(Icons.notifications_none_rounded),
                 const SizedBox(width:8),_roundHeaderButton(Icons.person_outline_rounded),
               ]),
               SizedBox(height:compact?22:30),
-              Text('Selamat datang,',style:TextStyle(fontSize:compact?16:19,color:Color(0xFFF2EEE7))),
+              Text('Selamat datang,',style:TextStyle(fontSize:compact?16:19,color:primaryText)),
               Text('Pengusaha! 👑',style:TextStyle(fontSize:compact?22:28,fontWeight:FontWeight.w900,color:Colors.white)),
               const SizedBox(height:5),
               Text('Terus kembangkan bisnismu menuju kesuksesan!',style:TextStyle(fontSize:compact?12:14,color:Color(0xFFB9B4A9))),
@@ -348,62 +371,72 @@ class DashboardPage extends StatelessWidget {
 Widget _roundHeaderButton(IconData icon)=>Container(width:37,height:37,decoration:BoxDecoration(color:Colors.white.withOpacity(.08),shape:BoxShape.circle,border:Border.all(color:Colors.white.withOpacity(.16))),child:Icon(icon,color:Colors.white,size:20));
 Widget _smallPill(String text,{bool green=false})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:6),decoration:BoxDecoration(color:(green?const Color(0xFF8C744E):const Color(0xFF303B55)).withOpacity(.3),borderRadius:BorderRadius.circular(20),border:Border.all(color:green?const Color(0xFFD6AD70):const Color(0xFF68738C).withOpacity(.5))),child:Text(text,style:TextStyle(color:green?const Color(0xFFF2EEE7):Colors.white,fontSize:10,fontWeight:FontWeight.w700)));
 class _GlowMetric extends StatelessWidget {
-  final IconData icon;final String title,value;final List<Color> colors;
-  const _GlowMetric({required this.icon,required this.title,required this.value,required this.colors});
-  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:10),decoration:BoxDecoration(gradient:LinearGradient(colors:colors),borderRadius:BorderRadius.circular(17),border:Border.all(color:Colors.white.withOpacity(.13)),boxShadow:[BoxShadow(color:colors.first.withOpacity(.18),blurRadius:12,offset:const Offset(0,5))]),child:Row(children:[
-    Icon(icon,color:colors.first==const Color(0xFFD6AD70)?const Color(0xFFD6AD70):const Color(0xFFD6AD70),size:26),const SizedBox(width:8),Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text(title,style:const TextStyle(color:Color(0xFFF2EEE7),fontSize:10),maxLines:1,overflow:TextOverflow.ellipsis),
-      const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:Text(value,style:const TextStyle(color:Colors.white,fontSize:compactValueFont,fontWeight:FontWeight.w900))),
-    ])),
+ final IconData icon;final String title,value;final List<Color> colors;
+ const _GlowMetric({required this.icon,required this.title,required this.value,required this.colors});
+ @override Widget build(BuildContext context){
+  final dark=Theme.of(context).brightness==Brightness.dark;
+  final ink=dark?Colors.white:const Color(0xFF172033);
+  return Container(padding:const EdgeInsets.symmetric(horizontal:11,vertical:10),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?colors:[Colors.white,const Color(0xFFF1F3F8)]),borderRadius:BorderRadius.circular(17),border:Border.all(color:dark?Colors.white.withOpacity(.13):const Color(0xFFCBD2DF)),boxShadow:[BoxShadow(color:(dark?colors.first:const Color(0xFF9AA8BE)).withOpacity(.14),blurRadius:12,offset:const Offset(0,5))]),child:Row(children:[
+   Icon(icon,color:const Color(0xFFD6AD70),size:26),const SizedBox(width:8),Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text(tr(title),style:TextStyle(color:dark?const Color(0xFFE2E5EC):const Color(0xFF586174),fontSize:10),maxLines:1,overflow:TextOverflow.ellipsis),
+    const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:Text(value,style:TextStyle(color:ink,fontSize:compactValueFont,fontWeight:FontWeight.w900))),
+   ])),
   ]));
+ }
 }
 const double compactValueFont=13;
 class _DashboardPanel extends StatelessWidget {
-  final Widget child;const _DashboardPanel({required this.child});
-  @override Widget build(BuildContext context)=>Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xE8151B2E),Color(0xE810172D)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFF68738C).withOpacity(.48)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(.18),blurRadius:12,offset:const Offset(0,5))]),child:child);
+ final Widget child;const _DashboardPanel({required this.child});
+ @override Widget build(BuildContext context){
+  final dark=Theme.of(context).brightness==Brightness.dark;
+  return Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.48):const Color(0xFFCAD1DE)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(dark?.18:.06),blurRadius:12,offset:const Offset(0,5))]),child:child);
+ }
 }
 class _LegendDot extends StatelessWidget {
-  final Color color;final String label;const _LegendDot({required this.color,required this.label});
-  @override Widget build(BuildContext context)=>Row(children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(color:Color(0xFFF2EEE7),fontSize:10))]);
+ final Color color;final String label;const _LegendDot({required this.color,required this.label});
+ @override Widget build(BuildContext context){final dark=Theme.of(context).brightness==Brightness.dark;return Row(children:[Container(width:8,height:8,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(tr(label),style:TextStyle(color:dark?const Color(0xFFF2EEE7):const Color(0xFF394256),fontSize:10))]);}
 }
 class _QuickAction extends StatelessWidget {
-  final IconData icon;final String label;final VoidCallback onTap;
-  const _QuickAction({required this.icon,required this.label,required this.onTap});
-  @override Widget build(BuildContext context)=>Material(color:const Color(0xFF151B2E),borderRadius:BorderRadius.circular(15),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(15),child:Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFF68738C).withOpacity(.35))),padding:const EdgeInsets.symmetric(horizontal:4,vertical:9),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-    Icon(icon,color:const Color(0xFFD6AD70),size:23),const SizedBox(height:7),Text(label,textAlign:TextAlign.center,maxLines:2,style:const TextStyle(color:Colors.white,fontSize:9,fontWeight:FontWeight.w600)),
-  ]))));
+ final IconData icon;final String label;final VoidCallback onTap;
+ const _QuickAction({required this.icon,required this.label,required this.onTap});
+ @override Widget build(BuildContext context){final dark=Theme.of(context).brightness==Brightness.dark;final ink=dark?Colors.white:const Color(0xFF172033);return Material(color:dark?const Color(0xFF151B2E):Colors.white,borderRadius:BorderRadius.circular(15),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(15),child:Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(15),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.35):const Color(0xFFCAD1DE))),padding:const EdgeInsets.symmetric(horizontal:4,vertical:9),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,color:const Color(0xFFD6AD70),size:23),const SizedBox(height:7),Text(tr(label),textAlign:TextAlign.center,maxLines:2,style:TextStyle(color:ink,fontSize:9,fontWeight:FontWeight.w600))]))));}
 }
 class FinvoraSkylinePainter extends CustomPainter {
+  final bool dark;
+  const FinvoraSkylinePainter({this.dark=true});
   @override void paint(Canvas canvas,Size size){
     final wash=Paint()..shader=const LinearGradient(colors:[Color(0x00D6AD70),Color(0x443B3A35),Color(0x0010172D)],begin:Alignment.topLeft,end:Alignment.bottomRight).createShader(Offset.zero&size);
     canvas.drawRect(Offset.zero&size,wash);
     final haze=Paint()..color=const Color(0xFF68738C).withOpacity(.18);
     canvas.drawCircle(Offset(size.width*.78,size.height*.3),size.width*.35,haze);
-    final p=Paint()..color=const Color(0xFF10172D).withOpacity(.82);
+    final p=Paint()..color=(dark?const Color(0xFF10172D):const Color(0xFFDCE2ED)).withOpacity(.82);
     final buildings=[Rect.fromLTWH(size.width*.50,size.height*.35,size.width*.10,size.height*.55),Rect.fromLTWH(size.width*.62,size.height*.20,size.width*.12,size.height*.70),Rect.fromLTWH(size.width*.77,size.height*.31,size.width*.09,size.height*.59),Rect.fromLTWH(size.width*.88,size.height*.14,size.width*.12,size.height*.76),Rect.fromLTWH(size.width*.35,size.height*.48,size.width*.12,size.height*.42)];
-    for(final b in buildings){canvas.drawRRect(RRect.fromRectAndRadius(b,const Radius.circular(3)),p);final win=Paint()..color=const Color(0x66D6AD70).withOpacity(.24);for(var y=b.top+12;y<b.bottom-8;y+=18){for(var x=b.left+8;x<b.right-5;x+=13){canvas.drawRect(Rect.fromLTWH(x,y,4,6),win);}}}
+    for(final b in buildings){canvas.drawRRect(RRect.fromRectAndRadius(b,const Radius.circular(3)),p);final win=Paint()..color=(dark?const Color(0x66D6AD70):const Color(0xFF9AA8BE)).withOpacity(.32);for(var y=b.top+12;y<b.bottom-8;y+=18){for(var x=b.left+8;x<b.right-5;x+=13){canvas.drawRect(Rect.fromLTWH(x,y,4,6),win);}}}
     final wave=Path()..moveTo(0,size.height*.86)..quadraticBezierTo(size.width*.45,size.height*.72,size.width,size.height*.82)..lineTo(size.width,size.height)..lineTo(0,size.height)..close();
-    canvas.drawPath(wave,Paint()..color=const Color(0xFF0A0E1C).withOpacity(.58));
+    canvas.drawPath(wave,Paint()..color=(dark?const Color(0xFF0A0E1C):const Color(0xFFE7EBF2)).withOpacity(.58));
   }
   @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class FinvoraDashboardChart extends CustomPainter {
- void series(Canvas c,Size s,List<double> v,Color color,{bool fill=false}){
-  final pts=[for(var i=0;i<v.length;i++) Offset(s.width*i/(v.length-1),s.height*v[i])];
-  final p=Path()..moveTo(pts.first.dx,pts.first.dy);
-  for(var i=1;i<pts.length;i++){final m=(pts[i-1].dx+pts[i].dx)/2;p.quadraticBezierTo(m,pts[i-1].dy,pts[i].dx,pts[i].dy);}
-  if(fill){final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();c.drawPath(a,Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[color.withOpacity(.22),color.withOpacity(0)]).createShader(Offset.zero&s));}
-  c.drawPath(p,Paint()..color=color.withOpacity(.2)..style=PaintingStyle.stroke..strokeWidth=7..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
-  c.drawPath(p,Paint()..color=color..style=PaintingStyle.stroke..strokeWidth=2.8..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
-  for(final q in pts){c.drawCircle(q,4,Paint()..color=color.withOpacity(.16));c.drawCircle(q,2.5,Paint()..color=color);}
- }
- @override void paint(Canvas c,Size s){
-  final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.16)..strokeWidth=1;
-  for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
-  series(c,s,const [.78,.57,.62,.35,.46,.58,.42,.43,.22],const Color(0xFFD6AD70),fill:true);
-  series(c,s,const [.91,.75,.72,.59,.57,.75,.63,.55,.39],const Color(0xFFB6A58B));
- }
- @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+  void series(Canvas c, Size size, List<double> values, Color color, {bool fill=false, bool strongerFill=false}) {
+    final pts=[for(var i=0;i<values.length;i++) Offset(size.width*i/(values.length-1),size.height*values[i])];
+    final path=Path()..moveTo(pts.first.dx,pts.first.dy);
+    for(var i=1;i<pts.length;i++){path.lineTo(pts[i].dx,pts[i].dy);}
+    if(fill){
+      final area=Path.from(path)..lineTo(size.width,size.height)..lineTo(0,size.height)..close();
+      c.drawPath(area,Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[color.withOpacity(strongerFill?.28:.22),color.withOpacity(.015)]).createShader(Offset.zero&size));
+    }
+    c.drawPath(path,Paint()..color=color.withOpacity(.42)..style=PaintingStyle.stroke..strokeWidth=7..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+    c.drawPath(path,Paint()..color=color..style=PaintingStyle.stroke..strokeWidth=2.9..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+    for(final q in pts){c.drawCircle(q,4,Paint()..color=color.withOpacity(.24));c.drawCircle(q,2.7,Paint()..color=color);}
+  }
+  @override void paint(Canvas c,Size s){
+    final grid=Paint()..color=const Color(0xFF8993A8).withOpacity(.28)..strokeWidth=1;
+    for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
+    series(c,s,const [.78,.57,.62,.35,.46,.58,.42,.43,.22],const Color(0xFFD6AD70),fill:true);
+    series(c,s,const [.91,.75,.72,.59,.57,.75,.63,.55,.39],const Color(0xFFC4B9A8),fill:true,strongerFill:true);
+  }
+  @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class Metric extends StatelessWidget {
   final String title,value,note;final IconData icon;final Color color;
@@ -444,34 +477,37 @@ class MarketPage extends StatelessWidget {
  const SizedBox(height:18),const Text('Watchlist',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
  const _MarketWatchCard(icon:Icons.account_balance_rounded,tag:'IDX',name:'Indeks Saham',symbol:'IHSG • IDX Composite',price:'5.191,50',change:'+2,57%',positive:true),
  const _MarketWatchCard(icon:Icons.workspace_premium_rounded,tag:'GOLD',name:'Emas',symbol:'Gold Spot • USD / troy ounce',price:'US\$ 3.714,20',change:'−0,55%',positive:false),
- const _MarketWatchCard(icon:Icons.currency_exchange_rounded,tag:'USD',name:'Nilai Tukar',symbol:'USD / IDR',price:'Rp 18.428',change:'−0,16%',positive:true),
+ const _MarketWatchCard(icon:Icons.currency_exchange_rounded,tag:'USD',name:'Nilai Tukar',symbol:'USD / IDR',price:'Rp 18.428',change:'−0,16%',positive:false),
  const SizedBox(height:8),const Text('Acuan data: penutupan/perkiraan pasar terakhir 18 Desember 2026. Angka ditampilkan sebagai ilustrasi historis, bukan kuotasi live.',style:TextStyle(color:Colors.grey,fontSize:10,height:1.5)),const Disclaimer(),
  ]));
 }
 class _MarketWatchCard extends StatelessWidget {
  final IconData icon;final String tag,name,symbol,price,change;final bool positive;
  const _MarketWatchCard({required this.icon,required this.tag,required this.name,required this.symbol,required this.price,required this.change,required this.positive});
- @override Widget build(BuildContext context)=>Card(child:Padding(padding:const EdgeInsets.symmetric(horizontal:13,vertical:14),child:Row(children:[
- Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF19363C),borderRadius:BorderRadius.circular(15)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,color:const Color(0xFFD6AD70),size:20),Text(tag,style:const TextStyle(color:Color(0xFFD6AD70),fontSize:7,fontWeight:FontWeight.w900,letterSpacing:.5))])),
- const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(name,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:14)),const SizedBox(height:3),Text(symbol,style:const TextStyle(color:Colors.grey,fontSize:11))])),
- const SizedBox(width:6),Column(crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:13)),const SizedBox(height:3),Text(change,style:TextStyle(color:positive?const Color(0xFFD6AD70):Colors.orangeAccent,fontSize:11,fontWeight:FontWeight.w700))]),
- ])));
+ @override Widget build(BuildContext context){
+  final trendColor=positive?const Color(0xFF3997F5):const Color(0xFFE35D6A);
+  return Card(child:Padding(padding:const EdgeInsets.symmetric(horizontal:13,vertical:14),child:Row(children:[
+   Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF19363C),borderRadius:BorderRadius.circular(15)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,color:const Color(0xFFD6AD70),size:20),Text(tag,style:const TextStyle(color:Color(0xFFD6AD70),fontSize:7,fontWeight:FontWeight.w900,letterSpacing:.5))])),
+   const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(tr(name),style:const TextStyle(fontWeight:FontWeight.w800,fontSize:14)),const SizedBox(height:3),Text(tr(symbol),style:const TextStyle(color:Colors.grey,fontSize:11))])),
+   const SizedBox(width:6),Column(crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:13)),const SizedBox(height:3),Row(mainAxisSize:MainAxisSize.min,children:[Icon(positive?Icons.arrow_upward_rounded:Icons.arrow_downward_rounded,color:trendColor,size:14),const SizedBox(width:3),Text(change,style:TextStyle(color:trendColor,fontSize:11,fontWeight:FontWeight.w700))])]),
+  ])));
+ }
 }
 class MarketTrendPainter extends CustomPainter {
- @override void paint(Canvas c,Size s){
-  final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.16)..strokeWidth=1;
-  for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
-  const v=[.78,.67,.70,.43,.49,.34,.42,.23,.28,.12,.19,.08];
-  final pts=[for(var i=0;i<v.length;i++)Offset(s.width*i/(v.length-1),s.height*v[i])];
-  final p=Path()..moveTo(pts.first.dx,pts.first.dy);
-  for(var i=1;i<pts.length;i++){final m=(pts[i-1].dx+pts[i].dx)/2;p.quadraticBezierTo(m,pts[i-1].dy,pts[i].dx,pts[i].dy);}
-  final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();
-  c.drawPath(a,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x44D6AD70),Color(0x00D6AD70)]).createShader(Offset.zero&s));
-  c.drawPath(p,Paint()..color=const Color(0x33D6AD70)..style=PaintingStyle.stroke..strokeWidth=8..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
-  c.drawPath(p,Paint()..color=const Color(0xFFD6AD70)..style=PaintingStyle.stroke..strokeWidth=2.8..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
-  for(final q in pts){c.drawCircle(q,4,Paint()..color=const Color(0x33D6AD70));c.drawCircle(q,2.5,Paint()..color=const Color(0xFFD6AD70));}
- }
- @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+  @override void paint(Canvas c,Size s){
+    final grid=Paint()..color=const Color(0xFF8993A8).withOpacity(.28)..strokeWidth=1;
+    for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
+    const v=[.78,.67,.70,.43,.49,.34,.42,.23,.28,.12,.19,.08];
+    final pts=[for(var i=0;i<v.length;i++)Offset(s.width*i/(v.length-1),s.height*v[i])];
+    final p=Path()..moveTo(pts.first.dx,pts.first.dy);
+    for(var i=1;i<pts.length;i++){p.lineTo(pts[i].dx,pts[i].dy);}
+    final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();
+    c.drawPath(a,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x55D6AD70),Color(0x12D6AD70)]).createShader(Offset.zero&s));
+    c.drawPath(p,Paint()..color=const Color(0x66D6AD70)..style=PaintingStyle.stroke..strokeWidth=8..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+    c.drawPath(p,Paint()..color=const Color(0xFFD6AD70)..style=PaintingStyle.stroke..strokeWidth=2.9..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+    for(final q in pts){c.drawCircle(q,4,Paint()..color=const Color(0x44D6AD70));c.drawCircle(q,2.7,Paint()..color=const Color(0xFFD6AD70));}
+  }
+  @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class PortfolioPage extends StatelessWidget {
  const PortfolioPage({super.key});
