@@ -346,7 +346,7 @@ class DashboardPage extends StatelessWidget {
                 FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
                 Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:primaryText)),
-                  const Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:secondaryText)),
+                  Text('Build. Manage. Grow.',style:TextStyle(fontSize:10,color:secondaryText)),
                 ])),
                 _roundHeaderButton(Icons.notifications_none_rounded),
                 const SizedBox(width:8),_roundHeaderButton(Icons.person_outline_rounded),
@@ -422,7 +422,7 @@ class _DashboardPanel extends StatelessWidget {
  final Widget child;const _DashboardPanel({required this.child});
  @override Widget build(BuildContext context){
   final dark=Theme.of(context).brightness==Brightness.dark;
-  return Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.48):const Color(0xFFCAD1DE)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(dark?.18:.06),blurRadius:12,offset:const Offset(0,5))]),child:child);
+  return Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.48):const Color(0xFFCAD1DE)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(dark ? .18 : .06),blurRadius:12,offset:const Offset(0,5))]),child:child);
  }
 }
 class _LegendDot extends StatelessWidget {
@@ -457,7 +457,7 @@ class FinvoraDashboardChart extends CustomPainter {
     for(var i=1;i<pts.length;i++){path.lineTo(pts[i].dx,pts[i].dy);}
     if(fill){
       final area=Path.from(path)..lineTo(size.width,size.height)..lineTo(0,size.height)..close();
-      c.drawPath(area,Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[color.withOpacity(strongerFill?.28:.22),color.withOpacity(.015)]).createShader(Offset.zero&size));
+      c.drawPath(area,Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[color.withOpacity(strongerFill ? .28 : .22),color.withOpacity(.015)]).createShader(Offset.zero&size));
     }
     c.drawPath(path,Paint()..color=color.withOpacity(.42)..style=PaintingStyle.stroke..strokeWidth=7..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
     c.drawPath(path,Paint()..color=color..style=PaintingStyle.stroke..strokeWidth=2.9..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
