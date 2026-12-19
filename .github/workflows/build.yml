@@ -23,7 +23,13 @@ jobs:
         with:
           flutter-version: 3.35.7
 
-      - name: Siapkan Java untuk Gradle\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '17'\n\n      - name: Buat proyek Android
+      - name: Siapkan Java untuk Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Buat proyek Android
         run: flutter create --platforms=android --project-name merciva merciva_build
 
       - name: Tambahkan dependensi MERCIVA
@@ -41,7 +47,9 @@ jobs:
           from pathlib import Path
           p = Path('merciva_build/pubspec.yaml')
           s = p.read_text()
-          s = s.replace('  uses-material-design: true', '  uses-material-design: true\n  assets:\n    - assets/merciva_logo.png')
+          s = s.replace('  uses-material-design: true', '  uses-material-design: true
+  assets:
+    - assets/merciva_logo.png')
           p.write_text(s)
           PY
 
