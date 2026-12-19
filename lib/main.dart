@@ -278,21 +278,21 @@ class _TransactionsPageState extends State<TransactionsPage> {
     final ok=await showDialog<bool>(context:context,builder:(dialogContext)=>StatefulBuilder(builder:(context,setModal)=>AlertDialog(
       title:Text(tr('Catat transaksi')),
       content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
-        SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text(tr('Pengeluaran')),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text(tr('Pendapatan')),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(() { isIncome=v.first; category=isIncome?'Penjualan':'Operasional'; })),
+        SegmentedButton<bool>(segments:[ButtonSegment(value:false,label:Text(tr('Pengeluaran')),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text(tr('Pendapatan')),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(() { isIncome=v.first; category=isIncome?'Penjualan':'Operasional'; })),
         const SizedBox(height:12),
-        TextField(controller:titleCtrl,decoration:const InputDecoration(labelText:tr('Nama transaksi'),hintText:tr('Contoh: Beli bahan baku'))),
-        TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:tr('Nominal (Rp)'),hintText:tr('Contoh: 250000'))),
+        TextField(controller:titleCtrl,decoration:InputDecoration(labelText:tr('Nama transaksi'),hintText:tr('Contoh: Beli bahan baku'))),
+        TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:tr('Nominal (Rp)'),hintText:tr('Contoh: 250000'))),
         const SizedBox(height:8),
-        DropdownButtonFormField<String>(value:category,decoration:const InputDecoration(labelText:tr('Kategori')),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Persediaan','Produksi','Gaji','Operasional','Sewa','Transportasi','Pemasaran','Aset','Ekspansi','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
-        TextField(controller:noteCtrl,decoration:const InputDecoration(labelText:tr('Catatan (opsional)'))),
+        DropdownButtonFormField<String>(value:category,decoration:InputDecoration(labelText:tr('Kategori')),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Persediaan','Produksi','Gaji','Operasional','Sewa','Transportasi','Pemasaran','Aset','Ekspansi','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
+        TextField(controller:noteCtrl,decoration:InputDecoration(labelText:tr('Catatan (opsional)'))),
       ])),
       actions:[TextButton(onPressed:()=>Navigator.pop(dialogContext,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(dialogContext,true),child:Text(tr('Simpan')))],
     )));
     if(ok!=true)return;
     final title=titleCtrl.text.trim();
     final amount=double.tryParse(amountCtrl.text.replaceAll('.','').replaceAll(',','.').trim());
-    if(title.isEmpty||amount==null||amount<=0){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text(tr('Isi nama dan nominal yang valid.'))));return;}
-    if(!isIncome&&amount>DemoLedger.instance.balance){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text(tr('Saldo demo tidak mencukupi.'))));return;}
+    if(title.isEmpty||amount==null||amount<=0){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(tr('Isi nama dan nominal yang valid.'))));return;}
+    if(!isIncome&&amount>DemoLedger.instance.balance){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(tr('Saldo demo tidak mencukupi.'))));return;}
     DemoLedger.instance.add(DemoTransaction(id:DateTime.now().microsecondsSinceEpoch.toString(),title:title,category:category,amount:amount,isIncome:isIncome,date:DateTime.now(),note:noteCtrl.text.trim()));
   }
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
@@ -305,7 +305,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
         const SizedBox(height:12),Row(children:[Expanded(child:Text(tr('Modal awal')+'\n'+rupiah(ledger.openingBalance),style:const TextStyle(fontSize:11))),Expanded(child:Text(tr('Pendapatan')+'\n'+rupiah(ledger.income),style:const TextStyle(color:mint,fontSize:11))),Expanded(child:Text(tr('Pengeluaran')+'\n'+rupiah(ledger.expense),style:const TextStyle(color:Colors.orange,fontSize:11)))]),
       ]))),
       const SizedBox(height:12),SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:addTransaction,icon:const Icon(Icons.add),label:Text(tr('Tambah transaksi')))),
-      const SizedBox(height:16),Row(children:[const Expanded(child:Text(tr('Riwayat transaksi'),style:TextStyle(fontWeight:FontWeight.bold,fontSize:17))),TextButton.icon(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:Text(tr('Reset simulasi?')),content:const Text('Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text(tr('Batal'))),FilledButton(onPressed:(){DemoLedger.instance.reset();Navigator.pop(c);},child:Text(tr('Reset')))])),icon:const Icon(Icons.restart_alt),label:Text(tr('Reset')))]),
+      const SizedBox(height:16),Row(children:[Expanded(child:Text(tr('Riwayat transaksi'),style:TextStyle(fontWeight:FontWeight.bold,fontSize:17))),TextButton.icon(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:Text(tr('Reset simulasi?')),content:const Text('Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text(tr('Batal'))),FilledButton(onPressed:(){DemoLedger.instance.reset();Navigator.pop(c);},child:Text(tr('Reset')))])),icon:const Icon(Icons.restart_alt),label:Text(tr('Reset')))]),
       if(ledger.transactions.isEmpty) Card(child:Padding(padding:EdgeInsets.all(22),child:Center(child:Text(tr('Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.'),textAlign:TextAlign.center,style:TextStyle(color:Colors.grey)))))
       else ...ledger.transactions.map((t)=>Card(margin:const EdgeInsets.only(bottom:8),child:Padding(padding:const EdgeInsets.symmetric(horizontal:11,vertical:9),child:Row(children:[
 CircleAvatar(radius:17,backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange,size:17)),
@@ -365,7 +365,7 @@ class DashboardPage extends StatelessWidget {
               ]),
               SizedBox(height:compact?15:20),
               _DashboardPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),const Expanded(child:Text(tr('Performa Bisnis'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill(context,'30 Hari')]),
+                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),Expanded(child:Text(tr('Performa Bisnis'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill(context,'30 Hari')]),
                 const SizedBox(height:10),SizedBox(height:compact?142:180,child:CustomPaint(painter:FinvoraDashboardChart(),child:const SizedBox.expand())),
                 const SizedBox(height:4),const Row(mainAxisAlignment:MainAxisAlignment.center,children:[
                   _LegendDot(color:Color(0xFFD6AD70),label:'Pendapatan'),SizedBox(width:18),_LegendDot(color:Color(0xFF9B8B70),label:'Laba'),
@@ -382,7 +382,7 @@ class DashboardPage extends StatelessWidget {
                 _smallPill(context,'Aktif',green:true),
               ])),
               SizedBox(height:compact?15:20),
-              Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),const Expanded(child:Text(tr('Menu Cepat'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:Text(tr('Lihat Semua  ›'),style:TextStyle(color:Color(0xFFB9B4A9),fontSize:11)))]),
+              Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),Expanded(child:Text(tr('Menu Cepat'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:Text(tr('Lihat Semua  ›'),style:TextStyle(color:Color(0xFFB9B4A9),fontSize:11)))]),
               GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:4,mainAxisSpacing:8,crossAxisSpacing:8,childAspectRatio:compact ? .94 : 1.15,children:[
                 _QuickAction(icon:Icons.shopping_cart_outlined,label:'Beli Stok',onTap:()=>onGo(1)),
                 _QuickAction(icon:Icons.precision_manufacturing_outlined,label:'Produksi',onTap:()=>onGo(1)),
@@ -575,7 +575,7 @@ class PortfolioPage extends StatelessWidget {
     Allocation(name:'Persediaan',amount:rupiah(l.inventoryValue),percent:pct(l.inventoryValue),color:const Color(0xFF7FA8FF)),
     Allocation(name:'Aset / peralatan',amount:rupiah(l.assetValue),percent:pct(l.assetValue),color:const Color(0xFFFFB45C)),
    ]))),
-   const SizedBox(height:12),const InfoBox(title:tr('Sumber data'),body:'Nilai kas, persediaan, dan aset dihitung dari transaksi yang Anda catat. Utang dan penyusutan belum dimodelkan pada versi demo ini.'),const Disclaimer(),
+   const SizedBox(height:12),InfoBox(title:tr('Sumber data'),body:'Nilai kas, persediaan, dan aset dihitung dari transaksi yang Anda catat. Utang dan penyusutan belum dimodelkan pada versi demo ini.'),const Disclaimer(),
   ]));
  });
 }
@@ -624,7 +624,7 @@ class _AiPageState extends State<AiPage>{
    Expanded(child:Container(width:double.infinity,decoration:BoxDecoration(color:const Color(0xFF151B2E),borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFF68738C).withOpacity(.28))),child:Column(children:[
     Padding(padding:const EdgeInsets.fromLTRB(15,13,15,12),child:Row(children:[
      Container(width:42,height:42,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70))),
-     const SizedBox(width:10),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MERCIVA Assistant',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),Text(tr('Financial companion • Demo'),style:TextStyle(color:Colors.white54,fontSize:10))])),
+     const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MERCIVA Assistant',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),Text(tr('Financial companion • Demo'),style:TextStyle(color:Colors.white54,fontSize:10))])),
      const Chip(label:Text('DEMO',style:TextStyle(fontSize:10)),visualDensity:VisualDensity.compact),
     ])),
     const Divider(height:1,color:Color(0xFF30384D)),
@@ -665,18 +665,18 @@ class _BusinessPageState extends State<BusinessPage> {
   Future<void> _simpleEntry(String title,String category,{bool income=false}) async {
     final name=TextEditingController(text:title),amount=TextEditingController(),note=TextEditingController();
     final ok=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:Text(title),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
-      TextField(controller:name,decoration:const InputDecoration(labelText:tr('Keterangan'))),
-      TextField(controller:amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:tr('Nominal (Rp)'))),
-      TextField(controller:note,decoration:const InputDecoration(labelText:tr('Catatan'))),
+      TextField(controller:name,decoration:InputDecoration(labelText:tr('Keterangan'))),
+      TextField(controller:amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:tr('Nominal (Rp)'))),
+      TextField(controller:note,decoration:InputDecoration(labelText:tr('Catatan'))),
     ])),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(c,true),child:Text(tr('Simpan')))]));
-    if(ok==true){final n=double.tryParse(amount.text.replaceAll('.','').replaceAll(',','.').trim());if(n==null||n<=0||(!income&&n>DemoLedger.instance.balance)){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text(tr('Nominal tidak valid atau saldo tidak cukup.'))));}else{DemoLedger.instance.add(DemoTransaction(id:DateTime.now().microsecondsSinceEpoch.toString(),title:name.text.trim().isEmpty?title:name.text.trim(),category:category,amount:n,isIncome:income,date:DateTime.now(),note:note.text.trim()));}}
+    if(ok==true){final n=double.tryParse(amount.text.replaceAll('.','').replaceAll(',','.').trim());if(n==null||n<=0||(!income&&n>DemoLedger.instance.balance)){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(tr('Nominal tidak valid atau saldo tidak cukup.'))));}else{DemoLedger.instance.add(DemoTransaction(id:DateTime.now().microsecondsSinceEpoch.toString(),title:name.text.trim().isEmpty?title:name.text.trim(),category:category,amount:n,isIncome:income,date:DateTime.now(),note:note.text.trim()));}}
     name.dispose();amount.dispose();note.dispose();
   }
   Future<void> _stockEntry({required bool sale}) async {
     final item=TextEditingController(),qty=TextEditingController(),amount=TextEditingController();
     final ok=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:Text(sale?'Catat penjualan':'Pembelian bahan / stok'),content:Column(mainAxisSize:MainAxisSize.min,children:[
-      TextField(controller:item,decoration:const InputDecoration(labelText:tr('Nama barang / produk'))),
-      TextField(controller:qty,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:tr('Jumlah unit'))),
+      TextField(controller:item,decoration:InputDecoration(labelText:tr('Nama barang / produk'))),
+      TextField(controller:qty,keyboardType:TextInputType.number,decoration:InputDecoration(labelText:tr('Jumlah unit'))),
       TextField(controller:amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:sale?'Total penjualan (Rp)':'Total pembelian (Rp)')),
     ]),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(c,true),child:Text(tr('Simpan')))]));
     if(ok==true){final q=int.tryParse(qty.text.trim())??0;final a=double.tryParse(amount.text.replaceAll('.','').replaceAll(',','.').trim())??0;final ok=sale?DemoLedger.instance.sellStock(item.text.trim(),q,a):DemoLedger.instance.buyStock(item.text.trim(),q,a);if(!ok&&mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(sale?'Stok tidak cukup atau data penjualan tidak valid.':'Pembelian gagal. Periksa saldo dan jumlah.')));}
@@ -684,7 +684,7 @@ class _BusinessPageState extends State<BusinessPage> {
   }
   Future<void> _capital() async {
     final c=TextEditingController(text:DemoLedger.instance.openingBalance.round().toString());
-    final ok=await showDialog<bool>(context:context,builder:(x)=>AlertDialog(title:Text(tr('Atur modal awal')),content:TextField(controller:c,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:tr('Modal awal (Rp)'))),actions:[TextButton(onPressed:()=>Navigator.pop(x,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(x,true),child:Text(tr('Simpan')))]));
+    final ok=await showDialog<bool>(context:context,builder:(x)=>AlertDialog(title:Text(tr('Atur modal awal')),content:TextField(controller:c,keyboardType:TextInputType.number,decoration:InputDecoration(labelText:tr('Modal awal (Rp)'))),actions:[TextButton(onPressed:()=>Navigator.pop(x,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(x,true),child:Text(tr('Simpan')))]));
     if(ok==true){final n=double.tryParse(c.text.replaceAll('.','').replaceAll(',','.'));if(n!=null&&n>0)DemoLedger.instance.setOpeningBalance(n);}c.dispose();
   }
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
@@ -761,7 +761,7 @@ class _SimulatorPageState extends State<SimulatorPage> {
         Text(tr('Estimasi hasil setelah perubahan asumsi dan anggaran ekspansi.'),style:TextStyle(fontSize:11,color:Colors.grey)),
         const Divider(height:24),_resultRow('Proyeksi pendapatan',rupiah(projectedIncome)),_resultRow('Proyeksi biaya + HPP',rupiah(projectedCost)),_resultRow('Kas setelah anggaran ekspansi',rupiah(afterCash)),
       ]))),
-      if(l.transactions.isEmpty) const InfoBox(title:tr('Belum ada dasar transaksi'),body:'Catat pembelian, biaya, dan penjualan di menu Bisnis atau Keuangan agar simulasi memakai data usaha Anda.'),
+      if(l.transactions.isEmpty) InfoBox(title:tr('Belum ada dasar transaksi'),body:'Catat pembelian, biaya, dan penjualan di menu Bisnis atau Keuangan agar simulasi memakai data usaha Anda.'),
       const Disclaimer(),
     ]));
   });
