@@ -443,7 +443,7 @@ class MarketPage extends StatelessWidget {
  ]))),
  const SizedBox(height:18),const Text('Watchlist',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
  const _MarketWatchCard(icon:Icons.account_balance_rounded,tag:'IDX',name:'Indeks Saham',symbol:'IHSG • IDX Composite',price:'5.191,50',change:'+2,57%',positive:true),
- const _MarketWatchCard(icon:Icons.workspace_premium_rounded,tag:'GOLD',name:'Emas',symbol:'Gold Spot • USD / troy ounce',price:'US$ 3.714,20',change:'−0,55%',positive:false),
+ const _MarketWatchCard(icon:Icons.workspace_premium_rounded,tag:'GOLD',name:'Emas',symbol:'Gold Spot • USD / troy ounce',price:'US\$ 3.714,20',change:'−0,55%',positive:false),
  const _MarketWatchCard(icon:Icons.currency_exchange_rounded,tag:'USD',name:'Nilai Tukar',symbol:'USD / IDR',price:'Rp 18.428',change:'−0,16%',positive:true),
  const SizedBox(height:8),const Text('Acuan data: penutupan/perkiraan pasar terakhir 18 Desember 2026. Angka ditampilkan sebagai ilustrasi historis, bukan kuotasi live.',style:TextStyle(color:Colors.grey,fontSize:10,height:1.5)),const Disclaimer(),
  ]));
