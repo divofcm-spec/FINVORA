@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -417,149 +419,77 @@ class Feature extends StatelessWidget {
   ]))));
 }
 
-class MarketPage extends StatelessWidget {
+class MarketPage extends StatefulWidget {
   const MarketPage({super.key});
+  @override State<MarketPage> createState() => _MarketPageState();
+}
 
-  static const Color _muted = Color(0xFF8992A8);
-  static const List<Map<String, String>> _assets = [
-    {'name':'IHSG','symbol':'IDX Composite','market':'INDONESIA'},
-    {'name':'Emas','symbol':'Gold Spot','market':'COMMODITY'},
-    {'name':'BBCA','symbol':'Bank Central Asia','market':'IDX'},
-    {'name':'BBRI','symbol':'Bank Rakyat Indonesia','market':'IDX'},
-    {'name':'BMRI','symbol':'Bank Mandiri','market':'IDX'},
-    {'name':'BBNI','symbol':'Bank Negara Indonesia','market':'IDX'},
-    {'name':'AAPL','symbol':'Apple Inc.','market':'NASDAQ'},
-    {'name':'MSFT','symbol':'Microsoft Corp.','market':'NASDAQ'},
-    {'name':'NVDA','symbol':'NVIDIA Corp.','market':'NASDAQ'},
-    {'name':'AMZN','symbol':'Amazon.com Inc.','market':'NASDAQ'},
-  ];
-
-  @override
-  Widget build(BuildContext context) => Frame(
-    title: tr('Market Intelligence'),
-    subtitle: 'Pantau indikator ekonomi dan aset global dalam satu tampilan.',
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: mint.withOpacity(.28)),
-        ),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.cloud_off_outlined, color: mint, size: 23),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Market data belum terhubung', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 5),
-            const Text(
-              'Harga belum ditampilkan karena penyedia data pasar yang terverifikasi belum dikonfigurasi. MERCIVA tidak akan menampilkan angka perkiraan seolah-olah harga aktual.',
-              style: TextStyle(color: _muted, fontSize: 11, height: 1.5),
-            ),
-            const SizedBox(height: 10),
-            Wrap(spacing: 7, runSpacing: 6, children: const [
-              _MarketTag(label: 'FEED DISCONNECTED'),
-              _MarketTag(label: 'NO LIVE QUOTES'),
-            ]),
-          ])),
-        ]),
-      ),
-      const SizedBox(height: 20),
-      Row(children: [
-        const Expanded(child: Text('Market overview', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17))),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-          decoration: BoxDecoration(color: mint.withOpacity(.12), borderRadius: BorderRadius.circular(20)),
-          child: const Text('INFORMATION ONLY', style: TextStyle(color: mint, fontSize: 9, fontWeight: FontWeight.bold, letterSpacing: .5)),
-        ),
-      ]),
-      const SizedBox(height: 10),
-      Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Row(children: [
-          Icon(Icons.insights_outlined, color: mint, size: 19),
-          SizedBox(width: 8),
-          Text('Market chart', style: TextStyle(fontWeight: FontWeight.bold)),
-        ]),
-        const SizedBox(height: 12),
-        Container(
-          height: 150,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: darkBg.withOpacity(.45),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _muted.withOpacity(.14)),
-          ),
-          child: const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.show_chart_rounded, color: _muted, size: 30),
-            SizedBox(height: 8),
-            Text('Chart akan tersedia setelah feed aktif', style: TextStyle(color: _muted, fontSize: 11)),
-          ])),
-        ),
-        const SizedBox(height: 10),
-        const Text('Grafik, rentang waktu, dan volume akan ditampilkan setelah data OHLC/volume dari sumber resmi atau berlisensi tersedia.', style: TextStyle(color: _muted, fontSize: 10, height: 1.45)),
+class _MarketPageState extends State<MarketPage> {
+  static const _base = 'https://gpmuqkrsntscmfmumkke.supabase.co/rest/v1';
+  static const _key = 'sb_publishable_4TOW43UzJ_u7Nix2V5V7Rw_mZCnmGG5';
+  static const _muted = Color(0xFF8992A8);
+  List<Map<String,dynamic>> _quotes = [];
+  List<Map<String,dynamic>> _candles = [];
+  Map<String,dynamic> _feed = {};
+  String _symbol = 'BBCA', _interval = '1d';
+  bool _loading = true;
+  String? _error;
+  Timer? _timer;
+  @override void initState() { super.initState(); _refresh(); _timer = Timer.periodic(const Duration(seconds: 60), (_) => _refresh(silent: true)); }
+  @override void dispose() { _timer?.cancel(); super.dispose(); }
+  Future<List<Map<String,dynamic>>> _rows(String table, String query) async {
+    final response = await http.get(Uri.parse(_base + '/' + table + '?' + query), headers: {'apikey': _key, 'Accept': 'application/json'});
+    if (response.statusCode != 200) throw Exception('HTTP ' + response.statusCode.toString() + ' (' + table + ')');
+    return (jsonDecode(response.body) as List).cast<Map<String,dynamic>>();
+  }
+  Future<void> _refresh({bool silent = false}) async {
+    if (!silent && mounted) setState(() { _loading = true; _error = null; });
+    try {
+      final results = await Future.wait([_rows('market_quotes','select=*&order=symbol.asc'), _rows('market_feed_status','select=*&id=eq.1')]);
+      final quotes = results[0]; final feed = results[1].isEmpty ? <String,dynamic>{} : results[1].first;
+      final chosen = quotes.any((q) => q['symbol'] == _symbol) ? _symbol : (quotes.isEmpty ? _symbol : quotes.first['symbol'].toString());
+      final candles = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(chosen) + '&interval=eq.' + _interval + '&order=candle_time.asc&limit=120');
+      if (!mounted) return; setState(() { _quotes = quotes; _feed = feed; _candles = candles; _symbol = chosen; _loading = false; _error = null; });
+    } catch (e) { if (mounted) setState(() { _loading = false; _error = e.toString(); }); }
+  }
+  String _price(dynamic value, dynamic currency) { if (value == null) return '—'; final n = double.tryParse(value.toString()); return n == null ? '—' : (currency == null ? '' : currency.toString() + ' ') + n.toStringAsFixed(n.abs() >= 1000 ? 2 : 4); }
+  @override Widget build(BuildContext context) {
+    final feedOk = _feed['connection_status'] == 'connected';
+    final matches = _quotes.where((q) => q['symbol'] == _symbol).toList();
+    final q = matches.isEmpty ? <String,dynamic>{} : matches.first;
+    final pct = double.tryParse((q['change_percent'] ?? '').toString());
+    final status = (_feed['data_status'] ?? 'unavailable').toString().toUpperCase().replaceAll('_',' ');
+    return Frame(title: tr('Market Intelligence'), subtitle: 'Pantau aset dan indikator pasar dari sumber data terverifikasi.', child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Card(child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
+        Icon(feedOk ? Icons.cloud_done_outlined : Icons.cloud_off_outlined, color: feedOk ? mint : Colors.orangeAccent), const SizedBox(width: 10),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(feedOk ? 'Market feed terhubung' : 'Market data belum tersedia', style: const TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 5),
+          Text(feedOk ? 'Provider: ' + (_feed['provider'] ?? '—').toString() + ' • ' + status : 'Backend MERCIVA terhubung, tetapi penyedia data belum dikonfigurasi. Tidak ada harga simulasi.', style: const TextStyle(color: _muted,fontSize: 10)),
+          const SizedBox(height: 7), _MarketTag(label: feedOk ? status : 'FEED NOT CONFIGURED'),
+          if (_feed['last_success_at'] != null) Text('Provider update: ' + _feed['last_success_at'].toString(), style: const TextStyle(color: _muted,fontSize: 9)),
+        ])), IconButton(onPressed: _loading ? null : () => _refresh(), icon: const Icon(Icons.refresh)),
       ]))),
-      const SizedBox(height: 20),
-      const Text('Watchlist', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-      const SizedBox(height: 4),
-      const Text('Aset yang dipantau • harga menunggu koneksi data', style: TextStyle(color: _muted, fontSize: 10)),
-      const SizedBox(height: 8),
-      ..._assets.map((asset) => _MarketAssetRow(
-        name: asset['name']!,
-        symbol: asset['symbol']!,
-        market: asset['market']!,
-      )),
-      const SizedBox(height: 8),
-      const Text(
-        'MERCIVA Market Intelligence bersifat informasional. Tidak menyediakan transaksi, eksekusi order, atau layanan broker. Ketersediaan harga dan keterlambatan data akan diberi label setelah sumber data dikonfigurasi.',
-        style: TextStyle(fontSize: 10, color: _muted, height: 1.5),
-      ),
-    ]),
-  );
+      if (_error != null) Padding(padding: const EdgeInsets.all(6), child: Text('Gagal membaca backend: ' + _error!, style: const TextStyle(color: Colors.orangeAccent,fontSize: 10))),
+      const SizedBox(height: 14), const Text('Market overview',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 17)),
+      Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        DropdownButtonFormField<String>(value: _quotes.any((x) => x['symbol'] == _symbol) ? _symbol : null, hint: const Text('Pilih instrumen'), items: _quotes.map((x) => DropdownMenuItem(value: x['symbol'].toString(),child: Text(x['symbol'].toString() + ' • ' + x['display_name'].toString()))).toList(), onChanged: (v) async { if (v == null) return; setState(() { _symbol = v; _loading = true; }); try { final rows = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(v) + '&interval=eq.' + _interval + '&order=candle_time.asc&limit=120'); if (mounted) setState(() { _candles = rows; _loading = false; }); } catch (e) { if (mounted) setState(() { _candles = []; _loading = false; _error = e.toString(); }); } }, decoration: const InputDecoration(border: OutlineInputBorder(),isDense: true)),
+        const SizedBox(height: 12), Row(children: [Expanded(child: Text(_price(q['price'],q['currency']),style: const TextStyle(fontSize: 22,fontWeight: FontWeight.w800))), if (pct != null) Text((pct >= 0 ? '+' : '') + pct.toStringAsFixed(2) + '%',style: TextStyle(color: pct >= 0 ? mint : Colors.redAccent,fontWeight: FontWeight.bold))]),
+        Text('Source: ' + (q['source'] ?? '—').toString() + ' • ' + (q['data_status'] ?? 'unavailable').toString(),style: const TextStyle(color: _muted,fontSize: 9)),
+        const SizedBox(height: 12), Row(children: [const Expanded(child: Text('Price history',style: TextStyle(fontWeight: FontWeight.bold))), DropdownButton<String>(value: _interval, items: const ['1d','1w','1mo'].map((x) => DropdownMenuItem(value:x,child:Text(x))).toList(), onChanged: (v) async { if (v == null) return; setState(() { _interval = v; _loading = true; }); try { final rows = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(_symbol) + '&interval=eq.' + v + '&order=candle_time.asc&limit=120'); if (mounted) setState(() { _candles = rows; _loading = false; }); } catch (e) { if (mounted) setState(() { _candles = []; _loading = false; _error = e.toString(); }); } })]),
+        Container(height: 145,width: double.infinity,alignment: Alignment.center,decoration: BoxDecoration(color: darkBg.withOpacity(.35),borderRadius: BorderRadius.circular(10)),child: _candles.length > 1 ? CustomPaint(size: const Size(double.infinity,140),painter: _MarketLinePainter(_candles.map((x) => double.tryParse(x['close'].toString()) ?? 0).toList())) : const Text('Belum ada candle historis dari provider',style: TextStyle(color:_muted,fontSize:10))),
+        Text(_candles.length.toString() + ' candles • sumber: ' + (_candles.isEmpty ? '—' : _candles.first['source'].toString()),style: const TextStyle(color:_muted,fontSize:9)),
+      ]))),
+      const SizedBox(height: 14), const Text('Watchlist',style: TextStyle(fontWeight: FontWeight.bold,fontSize:17)),
+      Text(_quotes.length.toString() + ' instrumen • harga hanya dari feed backend',style: const TextStyle(color:_muted,fontSize:10)),
+      if (_loading && _quotes.isEmpty) const Center(child:CircularProgressIndicator()) else if (_quotes.isEmpty) const Card(child:Padding(padding:EdgeInsets.all(16),child:Text('Belum ada harga. Feed provider belum dikonfigurasi.',style:TextStyle(color:_muted,fontSize:11)))) else ..._quotes.map((x) { final p = double.tryParse((x['change_percent'] ?? '').toString()); return Card(child:ListTile(onTap:() { setState(() { _symbol = x['symbol'].toString(); }); _refresh(silent:true); },title:Text(x['symbol'].toString() + ' • ' + x['display_name'].toString(),style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold)),subtitle:Text((x['exchange_code'] ?? x['asset_class']).toString() + ' • ' + (x['data_status'] ?? 'unavailable').toString(),style:const TextStyle(color:_muted,fontSize:9)),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(_price(x['price'],x['currency']),style:const TextStyle(fontWeight:FontWeight.bold,fontSize:11)),Text(p == null ? '—' : ((p >= 0 ? '+' : '') + p.toStringAsFixed(2) + '%'),style:TextStyle(color:p == null ? _muted : (p >= 0 ? mint : Colors.redAccent),fontSize:10))]))); }),
+      const SizedBox(height:8), const Text('Data kosong atau provider terputus akan ditampilkan apa adanya; MERCIVA tidak membuat angka pasar perkiraan.',style:TextStyle(color:_muted,fontSize:10,height:1.4)),
+    ]));
+  }
 }
 
-class _MarketTag extends StatelessWidget {
-  final String label;
-  const _MarketTag({required this.label});
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-    decoration: BoxDecoration(color: Colors.white.withOpacity(.10), borderRadius: BorderRadius.circular(6)),
-    child: Text(label, style: const TextStyle(color: Colors.white70, fontSize: 8, fontWeight: FontWeight.bold, letterSpacing: .5)),
-  );
-}
-
-class _MarketAssetRow extends StatelessWidget {
-  final String name, symbol, market;
-  const _MarketAssetRow({required this.name, required this.symbol, required this.market});
-  @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 7),
-    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11), child: Row(children: [
-      Container(
-        width: 39, height: 39,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: mint.withOpacity(.12), borderRadius: BorderRadius.circular(11)),
-        child: Text(name.length > 4 ? name.substring(0, 3) : name, style: const TextStyle(color: mint, fontSize: 10, fontWeight: FontWeight.w800)),
-      ),
-      const SizedBox(width: 11),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-        const SizedBox(height: 2),
-        Text(symbol, style: const TextStyle(color: _MarketPageMuted.color, fontSize: 10)),
-      ])),
-      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        const Text('—', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: _MarketPageMuted.color)),
-        const SizedBox(height: 3),
-        Text(market, style: const TextStyle(fontSize: 8, color: _MarketPageMuted.color, letterSpacing: .6, fontWeight: FontWeight.bold)),
-      ]),
-    ])),
-  );
-}
-
-class _MarketPageMuted {
-  static const Color color = Color(0xFF8992A8);
-}
+class _MarketTag extends StatelessWidget { final String label; const _MarketTag({required this.label}); @override Widget build(BuildContext context) => Container(padding: const EdgeInsets.symmetric(horizontal:8,vertical:5),decoration:BoxDecoration(color:Colors.white.withOpacity(.10),borderRadius:BorderRadius.circular(6)),child:Text(label,style:const TextStyle(color:Colors.white70,fontSize:8,fontWeight:FontWeight.bold))); }
+class _MarketLinePainter extends CustomPainter { final List<double> values; _MarketLinePainter(this.values); @override void paint(Canvas canvas,Size size) { if (values.length < 2) return; final lo=values.reduce((a,b)=>a<b?a:b), hi=values.reduce((a,b)=>a>b?a:b), range=(hi-lo).abs()<0.000001?1.0:hi-lo; final path=Path(); for(var i=0;i<values.length;i++){final x=i*size.width/(values.length-1), y=size.height-8-((values[i]-lo)/range)*(size.height-16); if(i==0){path.moveTo(x,y);}else{path.lineTo(x,y);}} canvas.drawPath(path,Paint()..color=mint..style=PaintingStyle.stroke..strokeWidth=2.2..strokeCap=StrokeCap.round); } @override bool shouldRepaint(covariant _MarketLinePainter old)=>old.values!=values; }
 class MarketStat extends StatelessWidget {
   final String name,value,change;const MarketStat({super.key,required this.name,required this.value,required this.change});
   @override Widget build(BuildContext context)=>SizedBox(width:MediaQuery.sizeOf(context).width<600?double.infinity:215,child:Card(child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
