@@ -564,7 +564,7 @@ class PortfolioPage extends StatelessWidget {
    const SizedBox(height:18),Text(tr('Komposisi aset'),style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:12),
    Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
     SizedBox(width:210,height:210,child:CustomPaint(painter:PortfolioDonutPainter(values:[l.balance,l.inventoryValue,l.assetValue],total:total),child:Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
-     const Text(tr('TOTAL ASET'),style:TextStyle(color:Colors.grey,fontSize:9,letterSpacing:1)),const SizedBox(height:5),FittedBox(fit:BoxFit.scaleDown,child:Text(rupiah(total),style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900))),
+     Text(tr('TOTAL ASET'),style:TextStyle(color:Colors.grey,fontSize:9,letterSpacing:1)),const SizedBox(height:5),FittedBox(fit:BoxFit.scaleDown,child:Text(rupiah(total),style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900))),
     ])))),
     const SizedBox(height:16),
     Allocation(name:'Kas tersedia',amount:rupiah(l.balance),percent:pct(l.balance),color:const Color(0xFFD6AD70)),
@@ -633,7 +633,7 @@ class _AiPageState extends State<AiPage>{
      Container(width:62,height:62,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70),size:30)),
      const SizedBox(height:15),Text(tr('Halo! Saya MERCIVA AI.'),style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:18)),
      const SizedBox(height:7),Text(tr('Tanyakan hal seputar keuangan, anggaran, arus kas, dan pengelolaan bisnis Anda.'),textAlign:TextAlign.center,style:TextStyle(color:Colors.white70,fontSize:13,height:1.5)),
-     const SizedBox(height:22),const Text(tr('CONTOH PERTANYAAN'),style:TextStyle(color:Color(0xFFD6AD70),fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1)),const SizedBox(height:10),
+     const SizedBox(height:22),Text(tr('CONTOH PERTANYAAN'),style:TextStyle(color:Color(0xFFD6AD70),fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1)),const SizedBox(height:10),
      Wrap(alignment:WrapAlignment.center,spacing:8,runSpacing:8,children:[
       _AiSuggestion(label:'Cara membuat anggaran',onTap:()=>send('Cara membuat anggaran')),
       _AiSuggestion(label:'Apa itu arus kas?',onTap:()=>send('Apa itu arus kas?')),
@@ -691,7 +691,7 @@ class _BusinessPageState extends State<BusinessPage> {
         const SizedBox(height:8),Text(tr('Jenis usaha'),style:TextStyle(fontWeight:FontWeight.bold)),
         DropdownButtonFormField<String>(value:l.businessType,items:types.map((v)=>DropdownMenuItem(value:v,child:Row(children:[Icon(_businessTypeIcon(v),color:mint,size:20),const SizedBox(width:10),Text(v)]))).toList(),selectedItemBuilder:(context)=>types.map((v)=>Row(children:[Icon(_businessTypeIcon(v),color:mint,size:19),const SizedBox(width:9),Text(v)])).toList(),onChanged:(v){if(v!=null)l.setBusinessType(v);},decoration:const InputDecoration(border:OutlineInputBorder(),prefixIcon:Icon(Icons.storefront_outlined))),
         const SizedBox(height:12),Row(children:[Expanded(child:Text('Modal awal\n'+rupiah(l.openingBalance),style:const TextStyle(fontSize:12))),Expanded(child:Text('Kas tersedia\n'+rupiah(l.balance),style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold,color:mint))),IconButton(onPressed:l.transactions.isEmpty?_capital:null,icon:const Icon(Icons.edit_outlined),tooltip:'Ubah modal awal')]),
-        const Text(tr('Modal awal dapat diubah sebelum transaksi pertama.'),style:TextStyle(fontSize:10,color:Colors.grey)),
+        Text(tr('Modal awal dapat diubah sebelum transaksi pertama.'),style:TextStyle(fontSize:10,color:Colors.grey)),
       ]))),
       const SizedBox(height:14),Text(tr('Kelola aktivitas usaha'),style:TextStyle(fontSize:17,fontWeight:FontWeight.bold)),const SizedBox(height:8),
       GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:MediaQuery.sizeOf(context).width>650?3:2,childAspectRatio:1.7,crossAxisSpacing:9,mainAxisSpacing:9,children:[
@@ -754,7 +754,7 @@ class _SimulatorPageState extends State<SimulatorPage> {
       const SizedBox(height:12),Card(child:Padding(padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(tr('HASIL PROYEKSI'),style:TextStyle(fontSize:10,letterSpacing:1.2,color:mint,fontWeight:FontWeight.bold)),
         const SizedBox(height:8),Text(rupiah(projectedProfit),style:TextStyle(fontSize:29,fontWeight:FontWeight.w900,color:projectedProfit>=0?mint:Colors.orange)),
-        const Text(tr('Estimasi hasil setelah perubahan asumsi dan anggaran ekspansi.'),style:TextStyle(fontSize:11,color:Colors.grey)),
+        Text(tr('Estimasi hasil setelah perubahan asumsi dan anggaran ekspansi.'),style:TextStyle(fontSize:11,color:Colors.grey)),
         const Divider(height:24),_resultRow('Proyeksi pendapatan',rupiah(projectedIncome)),_resultRow('Proyeksi biaya + HPP',rupiah(projectedCost)),_resultRow('Kas setelah anggaran ekspansi',rupiah(afterCash)),
       ]))),
       if(l.transactions.isEmpty) const InfoBox(title:'Belum ada dasar transaksi',body:'Catat pembelian, biaya, dan penjualan di menu Bisnis atau Keuangan agar simulasi memakai data usaha Anda.'),
