@@ -79,8 +79,8 @@ String rupiah(double n) => 'Rp ' + n.round().toString();
 
 
 const mint = Color(0xFFD6AD70); // Champagne gold
-const darkBg = Color(0xFF0A0E1C); // Midnight navy
-const darkCard = Color(0xFF151B2E);
+const darkBg = Color(0xFF080808); // Deep black
+const darkCard = Color(0xFF151515);
 const ivory = Color(0xFFF2EEE7);
 const slateBlue = Color(0xFF68738C);
 
@@ -192,8 +192,8 @@ class _FinvoraShellState extends State<FinvoraShell> {
         if(wide) Container(
           width:248,
           decoration:BoxDecoration(
-            gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:widget.dark?[const Color(0xFF0B1222),const Color(0xFF10182A)]:[const Color(0xFFF8FAFD),const Color(0xFFE9EEF6)]),
-            border:Border(right:BorderSide(color:widget.dark?const Color(0xFF34415A):const Color(0xFFCFD7E4))),
+            gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:widget.dark?[const Color(0xFF101010),const Color(0xFF080808)]:[const Color(0xFFF8FAFD),const Color(0xFFE9EEF6)]),
+            border:Border(right:BorderSide(color:widget.dark?const Color(0xFF303030):const Color(0xFFCFD7E4))),
           ),
           child:Column(children:[
             Padding(padding:const EdgeInsets.fromLTRB(18,20,18,18),child:Row(children:[
@@ -213,7 +213,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
               children:List.generate(navNames.length,(i)=>Padding(
                 padding:const EdgeInsets.only(bottom:5),
                 child:Material(
-                  color:selected==i?(widget.dark?const Color(0xFF26334B):const Color(0xFFDCE6F3)):Colors.transparent,
+                  color:selected==i?(widget.dark?const Color(0xFF29231A):const Color(0xFFDCE6F3)):Colors.transparent,
                   borderRadius:BorderRadius.circular(13),
                   child:InkWell(
                     borderRadius:BorderRadius.circular(13),
@@ -388,7 +388,7 @@ class DashboardPage extends StatelessWidget {
       final primaryText=isDark?Colors.white:const Color(0xFF172033);
       final secondaryText=isDark?const Color(0xFFB9B4A9):const Color(0xFF586174);
       return Container(
-        decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:isDark?[const Color(0xFF10172D),const Color(0xFF151B2E),const Color(0xFF0A0E1C)]:[const Color(0xFFF7F8FC),const Color(0xFFF0F2F7),const Color(0xFFE8ECF4)])),
+        decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:isDark?[const Color(0xFF101010),const Color(0xFF171717),const Color(0xFF080808)]:[const Color(0xFFF7F8FC),const Color(0xFFF0F2F7),const Color(0xFFE8ECF4)])),
         child:Stack(children:[
           Positioned(top:0,left:0,right:0,height:compact?340:420,child:CustomPaint(painter:FinvoraSkylinePainter(dark:isDark))),
           SafeArea(bottom:false,child:SingleChildScrollView(
@@ -409,14 +409,12 @@ class DashboardPage extends StatelessWidget {
               Text(tr('Monitor your business performance at a glance.'),style:TextStyle(fontSize:compact?12:14,color:secondaryText)),
               SizedBox(height:compact?17:22),
               GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:2,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:compact?2.15:2.4,children:[
-                _GlowMetric(icon:Icons.account_balance_wallet_rounded,title:tr('Modal tersedia'),value:rupiah(l.balance),iconColor:const Color(0xFFD6AD70),colors:[Color(0xFF202B45),Color(0xFF10172D)]),
-                _GlowMetric(icon:Icons.trending_up_rounded,title:tr('Laba bersih'),value:rupiah(l.profit),iconColor:l.profit>=0?const Color(0xFF35C98A):const Color(0xFFEF626C),colors:[Color(0xFF252D3B),Color(0xFF151B2E)]),
-                _GlowMetric(icon:Icons.bar_chart_rounded,title:tr('Pendapatan'),value:rupiah(l.income),iconColor:const Color(0xFF35C98A),colors:[Color(0xFF1D3435),Color(0xFF101D26)]),
-                _GlowMetric(icon:Icons.south_east_rounded,title:tr('Pengeluaran'),value:rupiah(l.expense),iconColor:const Color(0xFFEF626C),colors:[Color(0xFF382630),Color(0xFF1D1726)]),
+                _GlowMetric(icon:Icons.account_balance_wallet_rounded,title:tr('Modal tersedia'),value:rupiah(l.balance),iconColor:const Color(0xFFD6AD70),colors:[Color(0xFF242424),Color(0xFF111111)]),
+                _GlowMetric(icon:Icons.trending_up_rounded,title:tr('Laba bersih'),value:rupiah(l.profit),iconColor:l.profit>=0?const Color(0xFF35C98A):const Color(0xFFEF626C),colors:[Color(0xFF242424),Color(0xFF111111)]),
+                _GlowMetric(icon:Icons.bar_chart_rounded,title:tr('Pendapatan'),value:rupiah(l.income),iconColor:const Color(0xFF35C98A),colors:[Color(0xFF242424),Color(0xFF111111)]),
+                _GlowMetric(icon:Icons.south_east_rounded,title:tr('Pengeluaran'),value:rupiah(l.expense),iconColor:const Color(0xFFEF626C),colors:[Color(0xFF242424),Color(0xFF111111)]),
               ]),
               SizedBox(height:compact?13:17),
-              _BusinessHealthCard(ledger:l),
-              SizedBox(height:compact?15:20),
               _DashboardPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                 Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),Expanded(child:Text(tr('Performa Bisnis'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill(context,'30 Hari')]),
                 const SizedBox(height:10),SizedBox(height:compact?142:180,child:CustomPaint(painter:FinvoraDashboardChart(),child:const SizedBox.expand())),
@@ -425,6 +423,8 @@ class DashboardPage extends StatelessWidget {
                 ]),
               ])),
               SizedBox(height:compact?13:18),
+              _BusinessHealthCard(ledger:l),
+              SizedBox(height:compact?15:20),
               _DashboardPanel(child:Row(children:[
                 Container(width:48,height:48,decoration:BoxDecoration(color:isDark?const Color(0xFF303B55):const Color(0xFFDCE2ED),borderRadius:BorderRadius.circular(14)),child:Icon(_businessTypeIcon(l.businessType),color:Colors.white,size:25)),
                 const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -482,7 +482,7 @@ class _BusinessHealthCard extends StatelessWidget {
   return Container(
    width:double.infinity,padding:const EdgeInsets.all(16),
    decoration:BoxDecoration(
-    gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),
+    gradient:LinearGradient(colors:dark?[const Color(0xE81A1A1A),const Color(0xE8101010)]:[Colors.white,const Color(0xFFF7F8FB)]),
     borderRadius:BorderRadius.circular(20),
     border:Border.all(color:tone.withOpacity(dark ? .55 : .35)),
     boxShadow:[BoxShadow(color:tone.withOpacity(.08),blurRadius:18,offset:const Offset(0,6))],
@@ -533,7 +533,7 @@ class _DashboardPanel extends StatelessWidget {
  final Widget child;const _DashboardPanel({required this.child});
  @override Widget build(BuildContext context){
   final dark=Theme.of(context).brightness==Brightness.dark;
-  return Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.48):const Color(0xFFCAD1DE)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(dark ? .18 : .06),blurRadius:12,offset:const Offset(0,5))]),child:child);
+  return Container(width:double.infinity,padding:const EdgeInsets.all(13),decoration:BoxDecoration(gradient:LinearGradient(colors:dark?[const Color(0xE81A1A1A),const Color(0xE8101010)]:[Colors.white,const Color(0xFFF7F8FB)]),borderRadius:BorderRadius.circular(20),border:Border.all(color:dark?const Color(0xFF68738C).withOpacity(.48):const Color(0xFFCAD1DE)),boxShadow:[BoxShadow(color:Colors.black.withOpacity(dark ? .18 : .06),blurRadius:12,offset:const Offset(0,5))]),child:child);
  }
 }
 class _LegendDot extends StatelessWidget {
