@@ -285,10 +285,16 @@ class _FinvoraShellState extends State<FinvoraShell> {
         Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:KeyedSubtree(key:ValueKey(selected),child:pages[selected]))),
       ]),
       bottomNavigationBar: wide ? null : NavigationBar(
-        selectedIndex: selected < 4 ? selected : 4,
+        selectedIndex: selected == 1 ? 0 : selected == 2 ? 1 : selected == 0 ? 2 : selected == 3 ? 3 : 4,
         onDestinationSelected: (i) {
-          if (i < 4) {
-            go(i);
+          if (i == 0) {
+            go(1);
+          } else if (i == 1) {
+            go(2);
+          } else if (i == 2) {
+            go(0);
+          } else if (i == 3) {
+            go(3);
           } else {
             showModalBottomSheet(
               context: context,
@@ -312,11 +318,30 @@ class _FinvoraShellState extends State<FinvoraShell> {
           }
         },
         destinations: [
-          NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: tr('Home')),
+          NavigationDestination(icon: Icon(Icons.storefront_outlined), label: tr('Bisnis')),
           NavigationDestination(icon: Icon(Icons.receipt_long), label: tr('Transaksi')),
-          NavigationDestination(icon: Icon(Icons.query_stats_rounded), label: tr('Market')),
+          NavigationDestination(
+            icon: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0x22D6AD70),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0x66D6AD70)),
+              ),
+              child: const Icon(Icons.home_rounded, size: 25, color: Color(0xFFD6AD70)),
+            ),
+            selectedIcon: Container(
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                color: const Color(0xFFD6AD70),
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: const [BoxShadow(color: Color(0x44D6AD70), blurRadius: 12, spreadRadius: 1)],
+              ),
+              child: const Icon(Icons.home_rounded, size: 26, color: Color(0xFF111827)),
+            ),
+            label: tr('Home'),
+          ),
           NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: tr('Portfolio')),
-          NavigationDestination(icon: Icon(Icons.auto_awesome), label: tr('AI')),
           NavigationDestination(icon: Icon(Icons.apps_rounded), label: tr('Lainnya')),
         ],
       ),
