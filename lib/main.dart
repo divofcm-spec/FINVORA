@@ -189,29 +189,63 @@ class _FinvoraShellState extends State<FinvoraShell> {
         const SizedBox(width:8),Text(tr('• Financial Intelligence'),style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:Text(tr('Notifikasi')),content:Text(tr('Belum ada notifikasi baru.')),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text(tr('Tutup')))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]) : null,
       body:Row(children:[
-        if(wide) Container(width:230,decoration:BoxDecoration(border:Border(right:BorderSide(color:Theme.of(context).dividerColor.withOpacity(.3)))),child:Column(children:[
-          Padding(padding:EdgeInsets.fromLTRB(18,20,18,12),child:Align(alignment:Alignment.centerLeft,child:Text(tr('WORKSPACE'),style:TextStyle(fontSize:10,letterSpacing:1.5,color:Colors.grey,fontWeight:FontWeight.bold)))),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 9),
-              children: List.generate(
-                navNames.length,
-                (i) => Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: ListTile(
-                    selected: selected == i,
-                    selectedTileColor: mint.withOpacity(.12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-                    leading: Icon(navIcons[i], color: selected == i ? mint : null, size: 20),
-                    title: Text(tr(navNames[i]), style: const TextStyle(fontSize: 12)),
-                    onTap: () => go(i),
+        if(wide) Container(
+          width:248,
+          decoration:BoxDecoration(
+            gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:widget.dark?[const Color(0xFF0B1222),const Color(0xFF10182A)]:[const Color(0xFFF8FAFD),const Color(0xFFE9EEF6)]),
+            border:Border(right:BorderSide(color:widget.dark?const Color(0xFF34415A):const Color(0xFFCFD7E4))),
+          ),
+          child:Column(children:[
+            Padding(padding:const EdgeInsets.fromLTRB(18,20,18,18),child:Row(children:[
+              const FinvoraLogoMark(size:39),const SizedBox(width:10),
+              Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                const Text('MERCIVA',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,letterSpacing:1.4)),
+                Text(tr('Financial Intelligence Platform'),style:const TextStyle(fontSize:8,color:Color(0xFF9AA8BE))),
+              ])),
+              Container(width:7,height:7,decoration:const BoxDecoration(color:Color(0xFF35C98A),shape:BoxShape.circle)),
+            ])),
+            Padding(padding:const EdgeInsets.fromLTRB(18,2,18,10),child:Row(children:[
+              Text(tr('WORKSPACE'),style:const TextStyle(fontSize:9,letterSpacing:1.7,color:Color(0xFF9AA8BE),fontWeight:FontWeight.w800)),
+              const Spacer(),Text('01 / 09',style:const TextStyle(fontSize:9,color:Color(0xFFD6AD70),fontWeight:FontWeight.bold)),
+            ])),
+            Expanded(child:ListView(
+              padding:const EdgeInsets.symmetric(horizontal:11,vertical:3),
+              children:List.generate(navNames.length,(i)=>Padding(
+                padding:const EdgeInsets.only(bottom:5),
+                child:Material(
+                  color:selected==i?(widget.dark?const Color(0xFF26334B):const Color(0xFFDCE6F3)):Colors.transparent,
+                  borderRadius:BorderRadius.circular(13),
+                  child:InkWell(
+                    borderRadius:BorderRadius.circular(13),
+                    onTap:()=>go(i),
+                    child:Container(
+                      padding:const EdgeInsets.symmetric(horizontal:12,vertical:12),
+                      decoration:BoxDecoration(borderRadius:BorderRadius.circular(13),border:Border.all(color:selected==i?const Color(0x66D6AD70):Colors.transparent)),
+                      child:Row(children:[
+                        Container(width:31,height:31,decoration:BoxDecoration(color:selected==i?const Color(0x22D6AD70):Colors.white.withOpacity(widget.dark?.045:.55),borderRadius:BorderRadius.circular(10)),child:Icon(navIcons[i],size:17,color:selected==i?const Color(0xFFD6AD70):(widget.dark?const Color(0xFF9AA8BE):const Color(0xFF64738A)))),
+                        const SizedBox(width:11),
+                        Expanded(child:Text(tr(navNames[i]),style:TextStyle(fontSize:11,fontWeight:selected==i?FontWeight.w800:FontWeight.w600,color:selected==i?(widget.dark?Colors.white:const Color(0xFF172033)):null))),
+                        if(selected==i)Container(width:4,height:19,decoration:BoxDecoration(color:const Color(0xFFD6AD70),borderRadius:BorderRadius.circular(5))),
+                      ]),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
-          Padding(padding:EdgeInsets.all(14),child:Text(tr('Demo workspace • Data simulasi'),style:TextStyle(fontSize:10,color:Colors.grey))),
-        ])),
+              )),
+            )),
+            Padding(padding:const EdgeInsets.fromLTRB(12,8,12,15),child:Container(
+              padding:const EdgeInsets.all(12),
+              decoration:BoxDecoration(color:widget.dark?const Color(0xFF18243A):const Color(0xFFDCE5F0),borderRadius:BorderRadius.circular(14),border:Border.all(color:const Color(0x44D6AD70))),
+              child:Row(children:[
+                const Icon(Icons.shield_moon_outlined,color:Color(0xFFD6AD70),size:20),const SizedBox(width:8),
+                Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                  Text(tr('Demo workspace • Data simulasi'),style:const TextStyle(fontSize:9,fontWeight:FontWeight.w700)),
+                  Text(tr('LOCAL DEMO ENVIRONMENT'),style:const TextStyle(fontSize:7,color:Color(0xFF9AA8BE),letterSpacing:.7)),
+                ])),
+                const Icon(Icons.circle,color:Color(0xFF35C98A),size:7),
+              ]),
+            )),
+          ]),
+        ),
         Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:KeyedSubtree(key:ValueKey(selected),child:pages[selected]))),
       ]),
       bottomNavigationBar: wide ? null : NavigationBar(
@@ -257,10 +291,28 @@ class _FinvoraShellState extends State<FinvoraShell> {
 class Frame extends StatelessWidget {
   final String title,subtitle; final Widget child;
   const Frame({super.key,required this.title,required this.subtitle,required this.child});
-  @override Widget build(BuildContext context)=>SingleChildScrollView(padding:EdgeInsets.all(MediaQuery.sizeOf(context).width<600?17:28),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1200),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w800)),const SizedBox(height:5),
-    Text(subtitle,style:TextStyle(color:Theme.of(context).colorScheme.onSurface.withOpacity(.58))),const SizedBox(height:22),child,
-  ]))));
+  @override Widget build(BuildContext context){
+    final dark=Theme.of(context).brightness==Brightness.dark;
+    return Container(
+      decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:dark?[const Color(0xFF0B1222),const Color(0xFF10172D),const Color(0xFF0A0E1C)]:[const Color(0xFFF4F7FB),const Color(0xFFEEF2F8),const Color(0xFFE7ECF4)])),
+      child:Stack(children:[
+        Positioned(top:-90,right:-55,child:Container(width:250,height:250,decoration:BoxDecoration(shape:BoxShape.circle,gradient:RadialGradient(colors:[const Color(0x22D6AD70),Colors.transparent])))),
+        SingleChildScrollView(padding:EdgeInsets.all(MediaQuery.sizeOf(context).width<600?17:28),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1200),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Row(children:[
+            Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+              Text(tr('MERCIVA WORKSPACE  /  FINANCIAL INTELLIGENCE'),style:const TextStyle(fontSize:9,letterSpacing:1.45,color:Color(0xFFD6AD70),fontWeight:FontWeight.w800)),
+              const SizedBox(height:7),Text(title,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900,letterSpacing:-.45)),
+              const SizedBox(height:5),Text(subtitle,style:TextStyle(color:Theme.of(context).colorScheme.onSurface.withOpacity(.62),fontSize:12)),
+            ])),
+            Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:7),decoration:BoxDecoration(color:dark?const Color(0xFF17283A):const Color(0xFFE0EAE8),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0x5535C98A))),child:Row(mainAxisSize:MainAxisSize.min,children:[
+              const Icon(Icons.circle,color:Color(0xFF35C98A),size:7),const SizedBox(width:6),Text(tr('DEMO LIVE'),style:const TextStyle(fontSize:8,letterSpacing:.8,fontWeight:FontWeight.w800,color:Color(0xFF35C98A))),
+            ])),
+          ]),
+          const SizedBox(height:22),child,
+        ])))),
+      ]),
+    );
+  }
 }
 class TransactionsPage extends StatefulWidget {
   const TransactionsPage({super.key});
