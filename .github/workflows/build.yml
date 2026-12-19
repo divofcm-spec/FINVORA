@@ -56,7 +56,7 @@ jobs:
         working-directory: merciva_build
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --verbose
 
       - name: Simpan hasil APK
         uses: actions/upload-artifact@v4
