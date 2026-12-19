@@ -222,7 +222,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
                       padding:const EdgeInsets.symmetric(horizontal:12,vertical:12),
                       decoration:BoxDecoration(borderRadius:BorderRadius.circular(13),border:Border.all(color:selected==i?const Color(0x66D6AD70):Colors.transparent)),
                       child:Row(children:[
-                        Container(width:31,height:31,decoration:BoxDecoration(color:selected==i?const Color(0x22D6AD70):Colors.white.withOpacity(widget.dark?.045:.55),borderRadius:BorderRadius.circular(10)),child:Icon(navIcons[i],size:17,color:selected==i?const Color(0xFFD6AD70):(widget.dark?const Color(0xFF9AA8BE):const Color(0xFF64738A)))),
+                        Container(width:31,height:31,decoration:BoxDecoration(color:selected==i?const Color(0x22D6AD70):Colors.white.withOpacity(widget.dark ? .045 : .55),borderRadius:BorderRadius.circular(10)),child:Icon(navIcons[i],size:17,color:selected==i?const Color(0xFFD6AD70):(widget.dark?const Color(0xFF9AA8BE):const Color(0xFF64738A)))),
                         const SizedBox(width:11),
                         Expanded(child:Text(tr(navNames[i]),style:TextStyle(fontSize:11,fontWeight:selected==i?FontWeight.w800:FontWeight.w600,color:selected==i?(widget.dark?Colors.white:const Color(0xFF172033)):null))),
                         if(selected==i)Container(width:4,height:19,decoration:BoxDecoration(color:const Color(0xFFD6AD70),borderRadius:BorderRadius.circular(5))),
