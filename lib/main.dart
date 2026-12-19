@@ -348,8 +348,8 @@ class DashboardPage extends StatelessWidget {
                   Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:primaryText)),
                   Text(tr('Build. Manage. Grow.'),style:TextStyle(fontSize:10,color:secondaryText)),
                 ])),
-                _roundHeaderButton(Icons.notifications_none_rounded),
-                const SizedBox(width:8),_roundHeaderButton(Icons.person_outline_rounded),
+                _roundHeaderButton(context,Icons.notifications_none_rounded),
+                const SizedBox(width:8),_roundHeaderButton(context,Icons.person_outline_rounded),
               ]),
               SizedBox(height:compact?22:30),
               Text(tr('Selamat datang,'),style:TextStyle(fontSize:compact?16:19,color:primaryText)),
@@ -373,7 +373,7 @@ class DashboardPage extends StatelessWidget {
               ])),
               SizedBox(height:compact?13:18),
               _DashboardPanel(child:Row(children:[
-                Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF303B55),borderRadius:BorderRadius.circular(14)),child:Icon(_businessTypeIcon(l.businessType),color:Colors.white,size:25)),
+                Container(width:48,height:48,decoration:BoxDecoration(color:isDark?const Color(0xFF303B55):const Color(0xFFDCE2ED),borderRadius:BorderRadius.circular(14)),child:Icon(_businessTypeIcon(l.businessType),color:Colors.white,size:25)),
                 const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Text(tr('JENIS USAHA AKTIF'),style:TextStyle(color:Color(0xFFD6AD70),fontSize:9,fontWeight:FontWeight.bold,letterSpacing:.8)),
                   const SizedBox(height:4),Text(l.businessType,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),
@@ -401,7 +401,11 @@ class DashboardPage extends StatelessWidget {
       );
     });
 }
-Widget _roundHeaderButton(IconData icon)=>Container(width:37,height:37,decoration:BoxDecoration(color:Colors.white.withOpacity(.08),shape:BoxShape.circle,border:Border.all(color:Colors.white.withOpacity(.16))),child:Icon(icon,color:Colors.white,size:20));
+Widget _roundHeaderButton(BuildContext context,IconData icon){
+ final dark=Theme.of(context).brightness==Brightness.dark;
+ final ink=dark?Colors.white:const Color(0xFF263149);
+ return Container(width:37,height:37,decoration:BoxDecoration(color:dark?Colors.white.withOpacity(.08):const Color(0xFFDCE2ED),shape:BoxShape.circle,border:Border.all(color:dark?Colors.white.withOpacity(.16):const Color(0xFFBFC8D8))),child:Icon(icon,color:ink,size:20));
+}
 Widget _smallPill(BuildContext context,String text,{bool green=false}) {
   final dark=Theme.of(context).brightness==Brightness.dark;
   final accent=green?const Color(0xFFD6AD70):const Color(0xFF68738C);
