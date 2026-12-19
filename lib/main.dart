@@ -419,23 +419,146 @@ class Feature extends StatelessWidget {
 
 class MarketPage extends StatelessWidget {
   const MarketPage({super.key});
-  @override Widget build(BuildContext context)=>Frame(title:tr('Market Intelligence'),subtitle:tr('Wawasan pasar dan indikator ekonomi.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Wrap(spacing:10,runSpacing:10,children:const[
-      MarketStat(name:'IHSG',value:'7.245,18',change:'+0,82%'),
-      MarketStat(name:'USD / IDR',value:'Rp 16.250',change:'+0,12%'),
-      MarketStat(name:'GOLD SPOT',value:'2.345,60',change:'+1,24%'),
+
+  static const Color _muted = Color(0xFF8992A8);
+  static const List<Map<String, String>> _assets = [
+    {'name':'IHSG','symbol':'IDX Composite','market':'INDONESIA'},
+    {'name':'Emas','symbol':'Gold Spot','market':'COMMODITY'},
+    {'name':'BBCA','symbol':'Bank Central Asia','market':'IDX'},
+    {'name':'BBRI','symbol':'Bank Rakyat Indonesia','market':'IDX'},
+    {'name':'BMRI','symbol':'Bank Mandiri','market':'IDX'},
+    {'name':'BBNI','symbol':'Bank Negara Indonesia','market':'IDX'},
+    {'name':'AAPL','symbol':'Apple Inc.','market':'NASDAQ'},
+    {'name':'MSFT','symbol':'Microsoft Corp.','market':'NASDAQ'},
+    {'name':'NVDA','symbol':'NVIDIA Corp.','market':'NASDAQ'},
+    {'name':'AMZN','symbol':'Amazon.com Inc.','market':'NASDAQ'},
+  ];
+
+  @override
+  Widget build(BuildContext context) => Frame(
+    title: tr('Market Intelligence'),
+    subtitle: 'Pantau indikator ekonomi dan aset global dalam satu tampilan.',
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: mint.withOpacity(.28)),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.cloud_off_outlined, color: mint, size: 23),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Market data belum terhubung', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 5),
+            const Text(
+              'Harga belum ditampilkan karena penyedia data pasar yang terverifikasi belum dikonfigurasi. MERCIVA tidak akan menampilkan angka perkiraan seolah-olah harga aktual.',
+              style: TextStyle(color: _muted, fontSize: 11, height: 1.5),
+            ),
+            const SizedBox(height: 10),
+            Wrap(spacing: 7, runSpacing: 6, children: const [
+              _MarketTag(label: 'FEED DISCONNECTED'),
+              _MarketTag(label: 'NO LIVE QUOTES'),
+            ]),
+          ])),
+        ]),
+      ),
+      const SizedBox(height: 20),
+      Row(children: [
+        const Expanded(child: Text('Market overview', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17))),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          decoration: BoxDecoration(color: mint.withOpacity(.12), borderRadius: BorderRadius.circular(20)),
+          child: const Text('INFORMATION ONLY', style: TextStyle(color: mint, fontSize: 9, fontWeight: FontWeight.bold, letterSpacing: .5)),
+        ),
+      ]),
+      const SizedBox(height: 10),
+      Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Row(children: [
+          Icon(Icons.insights_outlined, color: mint, size: 19),
+          SizedBox(width: 8),
+          Text('Market chart', style: TextStyle(fontWeight: FontWeight.bold)),
+        ]),
+        const SizedBox(height: 12),
+        Container(
+          height: 150,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: darkBg.withOpacity(.45),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: _muted.withOpacity(.14)),
+          ),
+          child: const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.show_chart_rounded, color: _muted, size: 30),
+            SizedBox(height: 8),
+            Text('Chart akan tersedia setelah feed aktif', style: TextStyle(color: _muted, fontSize: 11)),
+          ])),
+        ),
+        const SizedBox(height: 10),
+        const Text('Grafik, rentang waktu, dan volume akan ditampilkan setelah data OHLC/volume dari sumber resmi atau berlisensi tersedia.', style: TextStyle(color: _muted, fontSize: 10, height: 1.45)),
+      ]))),
+      const SizedBox(height: 20),
+      const Text('Watchlist', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+      const SizedBox(height: 4),
+      const Text('Aset yang dipantau • harga menunggu koneksi data', style: TextStyle(color: _muted, fontSize: 10)),
+      const SizedBox(height: 8),
+      ..._assets.map((asset) => _MarketAssetRow(
+        name: asset['name']!,
+        symbol: asset['symbol']!,
+        market: asset['market']!,
+      )),
+      const SizedBox(height: 8),
+      const Text(
+        'MERCIVA Market Intelligence bersifat informasional. Tidak menyediakan transaksi, eksekusi order, atau layanan broker. Ketersediaan harga dan keterlambatan data akan diberi label setelah sumber data dikonfigurasi.',
+        style: TextStyle(fontSize: 10, color: _muted, height: 1.5),
+      ),
     ]),
-    const SizedBox(height:20),const Text('Market overview',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
-    Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('Indeks pasar • ilustrasi',style:TextStyle(fontWeight:FontWeight.w600)),const SizedBox(height:15),
-      SizedBox(height:145,child:CustomPaint(painter:LinePainter(),child:const SizedBox.expand())),
-      const Text('Grafik dan angka adalah data contoh, bukan harga real-time.',style:TextStyle(fontSize:10,color:Colors.grey)),
-    ]))),
-    const SizedBox(height:20),const Text('Watchlist',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
-    const Watch(name:'Indeks Saham',symbol:'IDX Composite',price:'7.245,18',change:'+0,82%'),
-    const Watch(name:'Emas',symbol:'Gold Spot',price:'2.345,60',change:'+1,24%'),
-    const Watch(name:'Nilai Tukar',symbol:'USD / IDR',price:'16.250',change:'−0,12%'),const Disclaimer(),
-  ]));
+  );
+}
+
+class _MarketTag extends StatelessWidget {
+  final String label;
+  const _MarketTag({required this.label});
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+    decoration: BoxDecoration(color: _muted.withOpacity(.10), borderRadius: BorderRadius.circular(6)),
+    child: Text(label, style: const TextStyle(color: _muted, fontSize: 8, fontWeight: FontWeight.bold, letterSpacing: .5)),
+  );
+}
+
+class _MarketAssetRow extends StatelessWidget {
+  final String name, symbol, market;
+  const _MarketAssetRow({required this.name, required this.symbol, required this.market});
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(bottom: 7),
+    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11), child: Row(children: [
+      Container(
+        width: 39, height: 39,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: mint.withOpacity(.12), borderRadius: BorderRadius.circular(11)),
+        child: Text(name.length > 4 ? name.substring(0, 3) : name, style: const TextStyle(color: mint, fontSize: 10, fontWeight: FontWeight.w800)),
+      ),
+      const SizedBox(width: 11),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+        const SizedBox(height: 2),
+        Text(symbol, style: const TextStyle(color: _MarketPageMuted.color, fontSize: 10)),
+      ])),
+      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        const Text('—', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: _MarketPageMuted.color)),
+        const SizedBox(height: 3),
+        Text(market, style: const TextStyle(fontSize: 8, color: _MarketPageMuted.color, letterSpacing: .6, fontWeight: FontWeight.bold)),
+      ]),
+    ])),
+  );
+}
+
+class _MarketPageMuted {
+  static const Color color = Color(0xFF8992A8);
 }
 class MarketStat extends StatelessWidget {
   final String name,value,change;const MarketStat({super.key,required this.name,required this.value,required this.change});
