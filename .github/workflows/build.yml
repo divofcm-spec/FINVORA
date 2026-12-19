@@ -21,7 +21,7 @@ jobs:
       - name: Pasang Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: 3.35.7
 
       - name: Buat proyek Android
         run: flutter create --platforms=android --project-name merciva merciva_build
