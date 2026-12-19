@@ -284,7 +284,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
         ),
         Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:KeyedSubtree(key:ValueKey(selected),child:pages[selected]))),
       ]),
-      bottomNavigationBar: wide ? null : NavigationBar(
+      bottomNavigationBar: (wide || selected == 0) ? null : NavigationBar(
         selectedIndex: selected == 1 ? 0 : selected == 2 ? 1 : selected == 0 ? 2 : selected == 3 ? 3 : 4,
         onDestinationSelected: (i) {
           if (i == 0) {
@@ -777,35 +777,41 @@ class _AiPageState extends State<AiPage>{
  }
  @override Widget build(BuildContext context){
   final started=messages.isNotEmpty;
+  final dark=Theme.of(context).brightness==Brightness.dark;
+  final panel=dark?const Color(0xFF151B2E):const Color(0xFFFFFFFF);
+  final panelBorder=dark?const Color(0xFF68738C).withOpacity(.28):const Color(0xFFD5DCE7);
+  final assistantInk=dark?Colors.white:const Color(0xFF172033);
+  final mutedInk=dark?Colors.white70:const Color(0xFF596579);
+  final inputFill=dark?const Color(0xFF0C1222):const Color(0xFFF0F3F8);
   return Padding(padding:EdgeInsets.all(MediaQuery.sizeOf(context).width<600?16:26),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1050),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
    Text(tr('MERCIVA AI'),style:const TextStyle(fontSize:25,fontWeight:FontWeight.w800)),const SizedBox(height:5),
    Text(tr('Asisten untuk memahami konsep dan keputusan finansial.'),style:TextStyle(color:Theme.of(context).colorScheme.onSurface.withOpacity(.58))),
    const SizedBox(height:14),
-   Expanded(child:Container(width:double.infinity,decoration:BoxDecoration(color:const Color(0xFF151B2E),borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFF68738C).withOpacity(.28))),child:Column(children:[
+   Expanded(child:Container(width:double.infinity,decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(22),border:Border.all(color:panelBorder)),child:Column(children:[
     Padding(padding:const EdgeInsets.fromLTRB(15,13,15,12),child:Row(children:[
      Container(width:42,height:42,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70))),
-     const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MERCIVA Assistant',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),Text(tr('Financial companion • Demo'),style:TextStyle(color:Colors.white54,fontSize:10))])),
+     const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MERCIVA Assistant',style:TextStyle(color:assistantInk,fontWeight:FontWeight.w800,fontSize:14)),Text(tr('Financial companion • Demo'),style:TextStyle(color:mutedInk,fontSize:10))])),
      const Chip(label:Text('DEMO',style:TextStyle(fontSize:10)),visualDensity:VisualDensity.compact),
     ])),
-    const Divider(height:1,color:Color(0xFF30384D)),
+    Divider(height:1,color:panelBorder),
     Expanded(child:started?ListView.builder(controller:scroll,padding:const EdgeInsets.all(14),itemCount:messages.length,itemBuilder:(context,index){
      final m=messages[index],user=m['role']=='user';
-     return Align(alignment:user?Alignment.centerRight:Alignment.centerLeft,child:Container(constraints:BoxConstraints(maxWidth:MediaQuery.sizeOf(context).width*.82),margin:const EdgeInsets.only(bottom:11),padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),decoration:BoxDecoration(color:user?const Color(0xFF293750):const Color(0xFF0C1222),borderRadius:BorderRadius.circular(16),border:Border.all(color:user?const Color(0xFF46516A):const Color(0xFF29334A))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Text(user?'ANDA':'MERCIVA AI',style:TextStyle(color:user?const Color(0xFFC5CDD9):const Color(0xFFD6AD70),fontSize:9,fontWeight:FontWeight.w900,letterSpacing:.7)),const SizedBox(height:5),Text(m['text']??'',style:const TextStyle(color:Colors.white,fontSize:13,height:1.5)),
+     return Align(alignment:user?Alignment.centerRight:Alignment.centerLeft,child:Container(constraints:BoxConstraints(maxWidth:MediaQuery.sizeOf(context).width*.82),margin:const EdgeInsets.only(bottom:11),padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),decoration:BoxDecoration(color:user?(dark?const Color(0xFF293750):const Color(0xFFE5ECF6)):(dark?const Color(0xFF0C1222):const Color(0xFFF2F5F9)),borderRadius:BorderRadius.circular(16),border:Border.all(color:user?(dark?const Color(0xFF46516A):const Color(0xFFC8D3E2)):(dark?const Color(0xFF29334A):const Color(0xFFDCE3EC)))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Text(user?'ANDA':'MERCIVA AI',style:TextStyle(color:user?const Color(0xFFC5CDD9):const Color(0xFFD6AD70),fontSize:9,fontWeight:FontWeight.w900,letterSpacing:.7)),const SizedBox(height:5),Text(m['text']??'',style:TextStyle(color:dark?Colors.white:const Color(0xFF172033),fontSize:13,height:1.5)),
      ])));
     }):Center(child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
      Container(width:62,height:62,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70),size:30)),
-     const SizedBox(height:15),Text(tr('Halo! Saya MERCIVA AI.'),style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:18)),
-     const SizedBox(height:7),Text(tr('Tanyakan hal seputar keuangan, anggaran, arus kas, dan pengelolaan bisnis Anda.'),textAlign:TextAlign.center,style:TextStyle(color:Colors.white70,fontSize:13,height:1.5)),
+     const SizedBox(height:15),Text(tr('Halo! Saya MERCIVA AI.'),style:TextStyle(color:assistantInk,fontWeight:FontWeight.w800,fontSize:18)),
+     const SizedBox(height:7),Text(tr('Tanyakan hal seputar keuangan, anggaran, arus kas, dan pengelolaan bisnis Anda.'),textAlign:TextAlign.center,style:TextStyle(color:mutedInk,fontSize:13,height:1.5)),
      const SizedBox(height:22),Text(tr('CONTOH PERTANYAAN'),style:TextStyle(color:Color(0xFFD6AD70),fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1)),const SizedBox(height:10),
      Wrap(alignment:WrapAlignment.center,spacing:8,runSpacing:8,children:[
-      _AiSuggestion(label:'Cara membuat anggaran',onTap:()=>send('Cara membuat anggaran')),
-      _AiSuggestion(label:'Apa itu arus kas?',onTap:()=>send('Apa itu arus kas?')),
-      _AiSuggestion(label:'Jelaskan diversifikasi',onTap:()=>send('Jelaskan diversifikasi')),
+      _AiSuggestion(label:'Cara membuat anggaran',dark:dark,onTap:()=>send('Cara membuat anggaran')),
+      _AiSuggestion(label:'Apa itu arus kas?',dark:dark,onTap:()=>send('Apa itu arus kas?')),
+      _AiSuggestion(label:'Jelaskan diversifikasi',dark:dark,onTap:()=>send('Jelaskan diversifikasi')),
      ]),
     ])))),
     Padding(padding:const EdgeInsets.fromLTRB(12,10,12,12),child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
-     Expanded(child:TextField(controller:input,minLines:1,maxLines:4,onSubmitted:(_)=>send(),style:const TextStyle(color:Colors.white,fontSize:13),decoration:InputDecoration(hintText:tr('Tanyakan sesuatu kepada MERCIVA...'),hintStyle:const TextStyle(color:Colors.white54,fontSize:12),filled:true,fillColor:const Color(0xFF0C1222),contentPadding:const EdgeInsets.symmetric(horizontal:14,vertical:13),border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:BorderSide.none)))),
+     Expanded(child:TextField(controller:input,minLines:1,maxLines:4,onSubmitted:(_)=>send(),style:TextStyle(color:assistantInk,fontSize:13),decoration:InputDecoration(hintText:tr('Tanyakan sesuatu kepada MERCIVA...'),hintStyle:TextStyle(color:mutedInk,fontSize:12),filled:true,fillColor:inputFill,contentPadding:const EdgeInsets.symmetric(horizontal:14,vertical:13),border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:BorderSide.none)))),
      const SizedBox(width:8),SizedBox(width:46,height:46,child:FilledButton(onPressed:()=>send(),style:FilledButton.styleFrom(backgroundColor:const Color(0xFFD6AD70),foregroundColor:const Color(0xFF101522),padding:EdgeInsets.zero,shape:const CircleBorder()),child:const Icon(Icons.arrow_upward_rounded))),
     ])),
    ]))),
@@ -813,9 +819,9 @@ class _AiPageState extends State<AiPage>{
  }
 }
 class _AiSuggestion extends StatelessWidget {
- final String label;final VoidCallback onTap;
- const _AiSuggestion({required this.label,required this.onTap});
- @override Widget build(BuildContext context)=>ActionChip(label:Text(label,style:const TextStyle(fontSize:11)),onPressed:onTap,backgroundColor:const Color(0xFF202B42),side:BorderSide(color:const Color(0xFFD6AD70).withOpacity(.35)),labelStyle:const TextStyle(color:Colors.white));
+ final String label;final bool dark;final VoidCallback onTap;
+ const _AiSuggestion({required this.label,required this.dark,required this.onTap});
+ @override Widget build(BuildContext context)=>ActionChip(label:Text(label,style:TextStyle(fontSize:11,color:dark?Colors.white:const Color(0xFF172033))),onPressed:onTap,backgroundColor:dark?const Color(0xFF202B42):const Color(0xFFE9EEF6),side:BorderSide(color:const Color(0xFFD6AD70).withOpacity(.45)),labelStyle:TextStyle(color:dark?Colors.white:const Color(0xFF172033)));
 }
 
 IconData _businessTypeIcon(String v){switch(v){case 'Kuliner':return Icons.restaurant_rounded;case 'Retail / Toko':return Icons.storefront_rounded;case 'Kafe / Restoran':return Icons.local_cafe_rounded;case 'Fashion':return Icons.checkroom_rounded;case 'Manufaktur':return Icons.precision_manufacturing_rounded;case 'Pertanian':return Icons.agriculture_rounded;case 'Jasa / Konsultan':return Icons.support_agent_rounded;case 'E-commerce':return Icons.shopping_cart_checkout_rounded;case 'Teknologi':return Icons.devices_rounded;case 'Konstruksi':return Icons.construction_rounded;case 'Pendidikan':return Icons.school_rounded;default:return Icons.business_center_rounded;}}
