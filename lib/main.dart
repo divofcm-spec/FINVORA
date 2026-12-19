@@ -284,7 +284,8 @@ class _FinvoraShellState extends State<FinvoraShell> {
         ),
         Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:KeyedSubtree(key:ValueKey(selected),child:pages[selected]))),
       ]),
-      bottomNavigationBar: (wide || selected == 0) ? null : NavigationBar(
+      bottomNavigationBar: wide ? null : NavigationBar(
+        indicatorColor: selected == 0 ? Colors.transparent : null,
         selectedIndex: selected == 1 ? 0 : selected == 2 ? 1 : selected == 0 ? 2 : selected == 3 ? 3 : 4,
         onDestinationSelected: (i) {
           if (i == 0) {
