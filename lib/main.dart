@@ -524,8 +524,8 @@ class _MarketTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-    decoration: BoxDecoration(color: _muted.withOpacity(.10), borderRadius: BorderRadius.circular(6)),
-    child: Text(label, style: const TextStyle(color: _muted, fontSize: 8, fontWeight: FontWeight.bold, letterSpacing: .5)),
+    decoration: BoxDecoration(color: Colors.white.withOpacity(.10), borderRadius: BorderRadius.circular(6)),
+    child: Text(label, style: const TextStyle(color: Colors.white70, fontSize: 8, fontWeight: FontWeight.bold, letterSpacing: .5)),
   );
 }
 
