@@ -422,7 +422,7 @@ class _BusinessHealthCard extends StatelessWidget {
  @override Widget build(BuildContext context) {
   final denominator=(ledger.openingBalance+ledger.income).clamp(1.0,double.infinity);
   final liquidity=(ledger.balance/denominator).clamp(0.0,1.0);
-  final margin=ledger.income<=0?.62:(.55+(ledger.profit/ledger.income).clamp(-.5,.5)).clamp(.1,1.0);
+  final margin=ledger.income<=0 ? .62 : (.55+(ledger.profit/ledger.income).clamp(-.5,.5)).clamp(.1,1.0);
   final score=((liquidity*.45+margin*.55)*100).round().clamp(0,100).toInt();
   final tone=score>=70?const Color(0xFF35C98A):(score>=45?const Color(0xFFE6B45C):const Color(0xFFEF626C));
   final status=score>=70?'Baik':(score>=45?'Perlu dipantau':'Perlu ditinjau');
@@ -457,7 +457,7 @@ class _BusinessHealthRingPainter extends CustomPainter {
  const _BusinessHealthRingPainter({required this.score,required this.color});
  @override void paint(Canvas canvas,Size size) {
   final rect=Offset(8,8)&Size(size.width-16,size.height-16);
-  canvas.drawArc(rect,-math.pi/2,math.pi*2,false,Paint()..color=const Color(0xFF68738C).withOpacity(.22)..style=PaintingStyle.stroke..strokeWidth:9..strokeCap=StrokeCap.round);
+  canvas.drawArc(rect,-math.pi/2,math.pi*2,false,Paint()..color=const Color(0xFF68738C).withOpacity(.22)..style=PaintingStyle.stroke..strokeWidth=9..strokeCap=StrokeCap.round);
   canvas.drawArc(rect,-math.pi/2,math.pi*2*score/100,false,Paint()..color=color..style=PaintingStyle.stroke..strokeWidth=9..strokeCap=StrokeCap.round);
  }
  @override bool shouldRepaint(covariant _BusinessHealthRingPainter old)=>old.score!=score||old.color!=color;
