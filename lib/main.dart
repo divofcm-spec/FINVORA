@@ -432,7 +432,7 @@ class _BusinessHealthCard extends StatelessWidget {
    decoration:BoxDecoration(
     gradient:LinearGradient(colors:dark?[const Color(0xE8151B2E),const Color(0xE810172D)]:[Colors.white,const Color(0xFFF7F8FB)]),
     borderRadius:BorderRadius.circular(20),
-    border:Border.all(color:tone.withOpacity(dark?.55:.35)),
+    border:Border.all(color:tone.withOpacity(dark ? .55 : .35)),
     boxShadow:[BoxShadow(color:tone.withOpacity(.08),blurRadius:18,offset:const Offset(0,6))],
    ),
    child:Row(children:[
