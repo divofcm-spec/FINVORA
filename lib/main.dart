@@ -126,8 +126,8 @@ class _FinvoraAppState extends State<FinvoraApp> {
   @override Widget build(BuildContext context) => MaterialApp(
     title: 'MERCIVA', debugShowCheckedModeBanner: false,
     themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: mint, brightness: Brightness.light), scaffoldBackgroundColor: const Color(0xFFF4F5F8), cardTheme: const CardThemeData(color: Colors.white, elevation: 1), appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFF4F5F8), foregroundColor: Color(0xFF182033))),
-    darkTheme: ThemeData(useMaterial3: true, colorScheme: const ColorScheme.dark(primary: mint, secondary: Color(0xFFC9CDD6), surface: darkCard), scaffoldBackgroundColor: darkBg, cardTheme: const CardThemeData(color: darkCard, elevation: 0), appBarTheme: const AppBarTheme(backgroundColor: darkBg, foregroundColor: Colors.white)),
+    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: mint, brightness: Brightness.light), scaffoldBackgroundColor: const Color(0xFFF4F5F8), cardTheme: const CardThemeData(color: Colors.white, elevation: 0, margin: EdgeInsets.symmetric(vertical: 6), shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(18)), side: BorderSide(color: Color(0xFFCBD2DF)))), appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFF4F5F8), foregroundColor: Color(0xFF182033))),
+    darkTheme: ThemeData(useMaterial3: true, colorScheme: const ColorScheme.dark(primary: mint, secondary: Color(0xFFC9CDD6), surface: darkCard), scaffoldBackgroundColor: darkBg, cardTheme: const CardThemeData(color: darkCard, elevation: 0, margin: EdgeInsets.symmetric(vertical: 6), shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(18)), side: BorderSide(color: Color(0x5568738C)))), appBarTheme: const AppBarTheme(backgroundColor: darkBg, foregroundColor: Colors.white)),
     home: MercivaSplash(child: FinvoraShell(dark: dark, language: language, onTheme: _toggleTheme, onLanguage: _changeLanguage)),
   );
 }
@@ -302,13 +302,13 @@ class _TransactionsPageState extends State<TransactionsPage> {
         Row(children:[Icon(Icons.science_outlined,color:mint),SizedBox(width:8),Text(tr('MODE DEMO • UANG VIRTUAL'),style:TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:11))]),
         const SizedBox(height:12),Text(tr('Saldo tersedia'),style:TextStyle(color:Colors.grey,fontSize:12)),
         Text(rupiah(ledger.balance),style:const TextStyle(fontSize:27,fontWeight:FontWeight.w900)),
-        const SizedBox(height:12),Row(children:[Expanded(child:Text(tr('Modal awal')+'\n'+rupiah(ledger.openingBalance),style:const TextStyle(fontSize:11))),Expanded(child:Text(tr('Pendapatan')+'\n'+rupiah(ledger.income),style:const TextStyle(color:mint,fontSize:11))),Expanded(child:Text(tr('Pengeluaran')+'\n'+rupiah(ledger.expense),style:const TextStyle(color:Colors.orange,fontSize:11)))]),
+        const SizedBox(height:12),Row(children:[Expanded(child:Text(tr('Modal awal')+'\n'+rupiah(ledger.openingBalance),style:const TextStyle(fontSize:11))),Expanded(child:Text(tr('Pendapatan')+'\n'+rupiah(ledger.income),style:const TextStyle(color:Color(0xFF35C98A),fontSize:11))),Expanded(child:Text(tr('Pengeluaran')+'\n'+rupiah(ledger.expense),style:const TextStyle(color:Color(0xFFEF626C),fontSize:11)))]),
       ]))),
       const SizedBox(height:12),SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:addTransaction,icon:const Icon(Icons.add),label:Text(tr('Tambah transaksi')))),
       const SizedBox(height:16),Row(children:[Expanded(child:Text(tr('Riwayat transaksi'),style:TextStyle(fontWeight:FontWeight.bold,fontSize:17))),TextButton.icon(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:Text(tr('Reset simulasi?')),content:const Text('Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text(tr('Batal'))),FilledButton(onPressed:(){DemoLedger.instance.reset();Navigator.pop(c);},child:Text(tr('Reset')))])),icon:const Icon(Icons.restart_alt),label:Text(tr('Reset')))]),
       if(ledger.transactions.isEmpty) Card(child:Padding(padding:EdgeInsets.all(22),child:Center(child:Text(tr('Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.'),textAlign:TextAlign.center,style:TextStyle(color:Colors.grey)))))
       else ...ledger.transactions.map((t)=>Card(margin:const EdgeInsets.only(bottom:8),child:Padding(padding:const EdgeInsets.symmetric(horizontal:11,vertical:9),child:Row(children:[
-CircleAvatar(radius:17,backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange,size:17)),
+CircleAvatar(radius:17,backgroundColor:(t.isIncome?const Color(0xFF35C98A):const Color(0xFFEF626C)).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?const Color(0xFF35C98A):const Color(0xFFEF626C),size:17)),
 const SizedBox(width:10),
 Expanded(flex:5,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
 Text(t.title,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:12)),
@@ -594,10 +594,10 @@ class MarketTrendPainter extends CustomPainter {
     final p=Path()..moveTo(pts.first.dx,pts.first.dy);
     for(var i=1;i<pts.length;i++){p.lineTo(pts[i].dx,pts[i].dy);}
     final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();
-    c.drawPath(a,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x55D6AD70),Color(0x12D6AD70)]).createShader(Offset.zero&s));
-    c.drawPath(p,Paint()..color=const Color(0x66D6AD70)..style=PaintingStyle.stroke..strokeWidth=8..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
-    c.drawPath(p,Paint()..color=const Color(0xFFD6AD70)..style=PaintingStyle.stroke..strokeWidth=2.9..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
-    for(final q in pts){c.drawCircle(q,4,Paint()..color=const Color(0x44D6AD70));c.drawCircle(q,2.7,Paint()..color=const Color(0xFFD6AD70));}
+    c.drawPath(a,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x5535C98A),Color(0x1235C98A)]).createShader(Offset.zero&s));
+    c.drawPath(p,Paint()..color=const Color(0x6635C98A)..style=PaintingStyle.stroke..strokeWidth=8..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+    c.drawPath(p,Paint()..color=const Color(0xFF35C98A)..style=PaintingStyle.stroke..strokeWidth=2.9..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+    for(final q in pts){c.drawCircle(q,4,Paint()..color=const Color(0x44D6AD70));c.drawCircle(q,2.7,Paint()..color=const Color(0xFF35C98A));}
   }
   @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
@@ -761,7 +761,7 @@ class _BusinessPageState extends State<BusinessPage> {
       else ...l.stock.entries.map((e)=>Card(child:ListTile(leading:const Icon(Icons.inventory_2_outlined,color:mint),title:Text(e.key),subtitle:Text(tr('Nilai perkiraan: ')+rupiah(e.value*(l.stockUnitCost[e.key]??0))),trailing:Text('${e.value} unit',style:const TextStyle(fontWeight:FontWeight.bold))))),
       Card(child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(tr('Ringkasan usaha'),style:TextStyle(fontWeight:FontWeight.bold)),const SizedBox(height:10),
-        _summary('Total pemasukan',rupiah(l.income),mint),_summary('Total pengeluaran',rupiah(l.expense),Colors.orange),_summary('Laba / rugi simulasi',rupiah(l.profit),l.profit>=0?mint:Colors.orange),_summary('Nilai persediaan',rupiah(l.inventoryValue),Colors.blueAccent),
+        _summary('Total pemasukan',rupiah(l.income),const Color(0xFF35C98A)),_summary('Total pengeluaran',rupiah(l.expense),const Color(0xFFEF626C)),_summary('Laba / rugi simulasi',rupiah(l.profit),l.profit>=0?mint:Colors.orange),_summary('Nilai persediaan',rupiah(l.inventoryValue),Colors.blueAccent),
       ]))),const Disclaimer(),
     ]));
   });
