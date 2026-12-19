@@ -1,6 +1,5 @@
-import 'dart:async';
 import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -255,7 +254,17 @@ class _TransactionsPageState extends State<TransactionsPage> {
       const SizedBox(height:12),SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:addTransaction,icon:const Icon(Icons.add),label:const Text('Tambah transaksi'))),
       const SizedBox(height:16),Row(children:[const Expanded(child:Text('Riwayat transaksi',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17))),TextButton.icon(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:const Text('Reset simulasi?'),content:const Text('Semua transaksi demo akan dihapus dan saldo kembali ke modal awal.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Batal')),FilledButton(onPressed:(){DemoLedger.instance.reset();Navigator.pop(c);},child:const Text('Reset'))])),icon:const Icon(Icons.restart_alt),label:const Text('Reset'))]),
       if(ledger.transactions.isEmpty) const Card(child:Padding(padding:EdgeInsets.all(22),child:Center(child:Text('Belum ada transaksi. Coba catat pembelian atau penjualan pertama Anda.',textAlign:TextAlign.center,style:TextStyle(color:Colors.grey)))))
-      else ...ledger.transactions.map((t)=>Card(child:ListTile(leading:CircleAvatar(backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange)),title:Text(t.title,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(t.category+' • '+t.date.day.toString()+'/'+t.date.month.toString()),trailing:Row(mainAxisSize:MainAxisSize.min,children:[Text((t.isIncome?'+ ':'− ')+rupiah(t.amount),style:TextStyle(fontWeight:FontWeight.bold,color:t.isIncome?mint:Colors.orange)),if(t.category!='Persediaan' && t.category!='Penjualan') IconButton(tooltip:'Hapus',onPressed:()=>DemoLedger.instance.remove(t.id),icon:const Icon(Icons.delete_outline,size:19)) else const SizedBox(width:48)])))),
+      else ...ledger.transactions.map((t)=>Card(margin:const EdgeInsets.only(bottom:8),child:Padding(padding:const EdgeInsets.symmetric(horizontal:11,vertical:9),child:Row(children:[
+CircleAvatar(radius:17,backgroundColor:(t.isIncome?mint:Colors.orange).withOpacity(.14),child:Icon(t.isIncome?Icons.south_west:Icons.north_east,color:t.isIncome?mint:Colors.orange,size:17)),
+const SizedBox(width:10),
+Expanded(flex:5,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+Text(t.title,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:12)),
+const SizedBox(height:3),Text(t.category+' • '+t.date.day.toString()+'/'+t.date.month.toString(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.grey,fontSize:10)),
+])),
+const SizedBox(width:6),
+Expanded(flex:3,child:Text((t.isIncome?'+ ':'− ')+rupiah(t.amount),maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.end,style:TextStyle(fontWeight:FontWeight.w800,fontSize:11,color:t.isIncome?mint:Colors.orange))),
+if(t.category!='Persediaan' && t.category!='Penjualan') SizedBox(width:34,height:34,child:IconButton(padding:EdgeInsets.zero,tooltip:'Hapus',onPressed:()=>DemoLedger.instance.remove(t.id),icon:const Icon(Icons.delete_outline,size:18))) else const SizedBox(width:8),
+])))),
       const Disclaimer(),
     ]));
   });
@@ -288,7 +297,7 @@ class DashboardPage extends StatelessWidget {
               ]),
               SizedBox(height:compact?22:30),
               Text('Selamat datang,',style:TextStyle(fontSize:compact?16:19,color:Color(0xFFF2EEE7))),
-              Text('Pengusaha Muda! 👑',style:TextStyle(fontSize:compact?22:28,fontWeight:FontWeight.w900,color:Colors.white)),
+              Text('Pengusaha! 👑',style:TextStyle(fontSize:compact?22:28,fontWeight:FontWeight.w900,color:Colors.white)),
               const SizedBox(height:5),
               Text('Terus kembangkan bisnismu menuju kesuksesan!',style:TextStyle(fontSize:compact?12:14,color:Color(0xFFB9B4A9))),
               SizedBox(height:compact?17:22),
@@ -379,18 +388,22 @@ class FinvoraSkylinePainter extends CustomPainter {
   @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class FinvoraDashboardChart extends CustomPainter {
-  @override void paint(Canvas canvas,Size size){
-    final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.18)..strokeWidth=1;
-    for(var i=0;i<4;i++){final y=size.height*i/3;canvas.drawLine(Offset(0,y),Offset(size.width,y),grid);}
-    const a=[.78,.57,.62,.35,.46,.58,.42,.43,.22],b=[.91,.75,.72,.59,.57,.75,.63,.55,.39];
-    void draw(List<double> values,Color color){
-      final path=Path();for(var i=0;i<values.length;i++){final p=Offset(size.width*i/(values.length-1),size.height*values[i]);if(i==0){path.moveTo(p.dx,p.dy);}else{path.lineTo(p.dx,p.dy);}}
-      canvas.drawPath(path,Paint()..color=color..strokeWidth=2.8..style=PaintingStyle.stroke..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
-      for(var i=0;i<values.length;i++){canvas.drawCircle(Offset(size.width*i/(values.length-1),size.height*values[i]),3,Paint()..color=color);}
-    }
-    draw(a,const Color(0xFFD6AD70));draw(b,const Color(0xFF9B8B70));
-  }
-  @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
+ void series(Canvas c,Size s,List<double> v,Color color,{bool fill=false}){
+  final pts=[for(var i=0;i<v.length;i++) Offset(s.width*i/(v.length-1),s.height*v[i])];
+  final p=Path()..moveTo(pts.first.dx,pts.first.dy);
+  for(var i=1;i<pts.length;i++){final m=(pts[i-1].dx+pts[i].dx)/2;p.quadraticBezierTo(m,pts[i-1].dy,pts[i].dx,pts[i].dy);}
+  if(fill){final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();c.drawPath(a,Paint()..shader=LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[color.withOpacity(.22),color.withOpacity(0)]).createShader(Offset.zero&s));}
+  c.drawPath(p,Paint()..color=color.withOpacity(.2)..style=PaintingStyle.stroke..strokeWidth=7..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+  c.drawPath(p,Paint()..color=color..style=PaintingStyle.stroke..strokeWidth=2.8..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+  for(final q in pts){c.drawCircle(q,4,Paint()..color=color.withOpacity(.16));c.drawCircle(q,2.5,Paint()..color=color);}
+ }
+ @override void paint(Canvas c,Size s){
+  final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.16)..strokeWidth=1;
+  for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
+  series(c,s,const [.78,.57,.62,.35,.46,.58,.42,.43,.22],const Color(0xFFD6AD70),fill:true);
+  series(c,s,const [.91,.75,.72,.59,.57,.75,.63,.55,.39],const Color(0xFFB6A58B));
+ }
+ @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
 class Metric extends StatelessWidget {
   final String title,value,note;final IconData icon;final Color color;
@@ -419,145 +432,149 @@ class Feature extends StatelessWidget {
   ]))));
 }
 
-class MarketPage extends StatefulWidget {
-  const MarketPage({super.key});
-  @override State<MarketPage> createState() => _MarketPageState();
+class MarketPage extends StatelessWidget {
+ const MarketPage({super.key});
+ @override Widget build(BuildContext context)=>Frame(title:tr('Market Intelligence'),subtitle:'Ringkasan IHSG, emas, dan kurs berdasarkan acuan pasar terbaru.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+ const Text('Market overview',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:12),
+ Card(child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+ const Text('Indeks pasar • ilustrasi',style:TextStyle(fontWeight:FontWeight.w700,fontSize:15)),const SizedBox(height:16),
+ SizedBox(height:190,width:double.infinity,child:CustomPaint(painter:MarketTrendPainter(),child:const SizedBox.expand())),
+ const SizedBox(height:6),const Text('Grafik ilustratif berdasarkan pergerakan pasar terbaru, bukan data real-time.',style:TextStyle(color:Colors.grey,fontSize:10)),
+ ]))),
+ const SizedBox(height:18),const Text('Watchlist',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
+ const _MarketWatchCard(icon:Icons.account_balance_rounded,tag:'IDX',name:'Indeks Saham',symbol:'IHSG • IDX Composite',price:'5.191,50',change:'+2,57%',positive:true),
+ const _MarketWatchCard(icon:Icons.workspace_premium_rounded,tag:'GOLD',name:'Emas',symbol:'Gold Spot • USD / troy ounce',price:'US$ 3.714,20',change:'−0,55%',positive:false),
+ const _MarketWatchCard(icon:Icons.currency_exchange_rounded,tag:'USD',name:'Nilai Tukar',symbol:'USD / IDR',price:'Rp 18.428',change:'−0,16%',positive:true),
+ const SizedBox(height:8),const Text('Acuan data: penutupan/perkiraan pasar terakhir 18 Desember 2026. Angka ditampilkan sebagai ilustrasi historis, bukan kuotasi live.',style:TextStyle(color:Colors.grey,fontSize:10,height:1.5)),const Disclaimer(),
+ ]));
 }
-
-class _MarketPageState extends State<MarketPage> {
-  static const _base = 'https://gpmuqkrsntscmfmumkke.supabase.co/rest/v1';
-  static const _key = 'sb_publishable_4TOW43UzJ_u7Nix2V5V7Rw_mZCnmGG5';
-  static const _muted = Color(0xFF8992A8);
-  List<Map<String,dynamic>> _quotes = [];
-  List<Map<String,dynamic>> _candles = [];
-  Map<String,dynamic> _feed = {};
-  String _symbol = 'BBCA', _interval = '1d';
-  bool _loading = true;
-  String? _error;
-  Timer? _timer;
-  @override void initState() { super.initState(); _refresh(); _timer = Timer.periodic(const Duration(seconds: 60), (_) => _refresh(silent: true)); }
-  @override void dispose() { _timer?.cancel(); super.dispose(); }
-  Future<List<Map<String,dynamic>>> _rows(String table, String query) async {
-    final response = await http.get(Uri.parse(_base + '/' + table + '?' + query), headers: {'apikey': _key, 'Accept': 'application/json'});
-    if (response.statusCode != 200) throw Exception('HTTP ' + response.statusCode.toString() + ' (' + table + ')');
-    return (jsonDecode(response.body) as List).cast<Map<String,dynamic>>();
-  }
-  Future<void> _refresh({bool silent = false}) async {
-    if (!silent && mounted) setState(() { _loading = true; _error = null; });
-    try {
-      final results = await Future.wait([_rows('market_quotes','select=*&order=symbol.asc'), _rows('market_feed_status','select=*&id=eq.1')]);
-      final quotes = results[0]; final feed = results[1].isEmpty ? <String,dynamic>{} : results[1].first;
-      final chosen = quotes.any((q) => q['symbol'] == _symbol) ? _symbol : (quotes.isEmpty ? _symbol : quotes.first['symbol'].toString());
-      final candles = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(chosen) + '&interval=eq.' + _interval + '&order=candle_time.asc&limit=120');
-      if (!mounted) return; setState(() { _quotes = quotes; _feed = feed; _candles = candles; _symbol = chosen; _loading = false; _error = null; });
-    } catch (e) { if (mounted) setState(() { _loading = false; _error = e.toString(); }); }
-  }
-  String _price(dynamic value, dynamic currency) { if (value == null) return '—'; final n = double.tryParse(value.toString()); return n == null ? '—' : (currency == null ? '' : currency.toString() + ' ') + n.toStringAsFixed(n.abs() >= 1000 ? 2 : 4); }
-  @override Widget build(BuildContext context) {
-    final feedOk = _feed['connection_status'] == 'connected';
-    final matches = _quotes.where((q) => q['symbol'] == _symbol).toList();
-    final q = matches.isEmpty ? <String,dynamic>{} : matches.first;
-    final pct = double.tryParse((q['change_percent'] ?? '').toString());
-    final status = (_feed['data_status'] ?? 'unavailable').toString().toUpperCase().replaceAll('_',' ');
-    return Frame(title: tr('Market Intelligence'), subtitle: 'Pantau aset dan indikator pasar dari sumber data terverifikasi.', child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Card(child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
-        Icon(feedOk ? Icons.cloud_done_outlined : Icons.cloud_off_outlined, color: feedOk ? mint : Colors.orangeAccent), const SizedBox(width: 10),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(feedOk ? 'Market feed terhubung' : 'Market data belum tersedia', style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 5),
-          Text(feedOk ? 'Provider: ' + (_feed['provider'] ?? '—').toString() + ' • ' + status : 'Backend MERCIVA terhubung, tetapi penyedia data belum dikonfigurasi. Tidak ada harga simulasi.', style: const TextStyle(color: _muted,fontSize: 10)),
-          const SizedBox(height: 7), _MarketTag(label: feedOk ? status : 'FEED NOT CONFIGURED'),
-          if (_feed['last_success_at'] != null) Text('Provider update: ' + _feed['last_success_at'].toString(), style: const TextStyle(color: _muted,fontSize: 9)),
-        ])), IconButton(onPressed: _loading ? null : () => _refresh(), icon: const Icon(Icons.refresh)),
-      ]))),
-      if (_error != null) Padding(padding: const EdgeInsets.all(6), child: Text('Gagal membaca backend: ' + _error!, style: const TextStyle(color: Colors.orangeAccent,fontSize: 10))),
-      const SizedBox(height: 14), const Text('Market overview',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 17)),
-      Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        DropdownButtonFormField<String>(value: _quotes.any((x) => x['symbol'] == _symbol) ? _symbol : null, hint: const Text('Pilih instrumen'), items: _quotes.map((x) => DropdownMenuItem(value: x['symbol'].toString(),child: Text(x['symbol'].toString() + ' • ' + x['display_name'].toString()))).toList(), onChanged: (v) async { if (v == null) return; setState(() { _symbol = v; _loading = true; }); try { final rows = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(v) + '&interval=eq.' + _interval + '&order=candle_time.asc&limit=120'); if (mounted) setState(() { _candles = rows; _loading = false; }); } catch (e) { if (mounted) setState(() { _candles = []; _loading = false; _error = e.toString(); }); } }, decoration: const InputDecoration(border: OutlineInputBorder(),isDense: true)),
-        const SizedBox(height: 12), Row(children: [Expanded(child: Text(_price(q['price'],q['currency']),style: const TextStyle(fontSize: 22,fontWeight: FontWeight.w800))), if (pct != null) Text((pct >= 0 ? '+' : '') + pct.toStringAsFixed(2) + '%',style: TextStyle(color: pct >= 0 ? mint : Colors.redAccent,fontWeight: FontWeight.bold))]),
-        Text('Source: ' + (q['source'] ?? '—').toString() + ' • ' + (q['data_status'] ?? 'unavailable').toString(),style: const TextStyle(color: _muted,fontSize: 9)),
-        const SizedBox(height: 12), Row(children: [const Expanded(child: Text('Price history',style: TextStyle(fontWeight: FontWeight.bold))), DropdownButton<String>(value: _interval, items: const ['1d','1w','1mo'].map((x) => DropdownMenuItem(value:x,child:Text(x))).toList(), onChanged: (v) async { if (v == null) return; setState(() { _interval = v; _loading = true; }); try { final rows = await _rows('market_candles','select=*&symbol=eq.' + Uri.encodeQueryComponent(_symbol) + '&interval=eq.' + v + '&order=candle_time.asc&limit=120'); if (mounted) setState(() { _candles = rows; _loading = false; }); } catch (e) { if (mounted) setState(() { _candles = []; _loading = false; _error = e.toString(); }); } })]),
-        Container(height: 145,width: double.infinity,alignment: Alignment.center,decoration: BoxDecoration(color: darkBg.withOpacity(.35),borderRadius: BorderRadius.circular(10)),child: _candles.length > 1 ? CustomPaint(size: const Size(double.infinity,140),painter: _MarketLinePainter(_candles.map((x) => double.tryParse(x['close'].toString()) ?? 0).toList())) : const Text('Belum ada candle historis dari provider',style: TextStyle(color:_muted,fontSize:10))),
-        Text(_candles.length.toString() + ' candles • sumber: ' + (_candles.isEmpty ? '—' : _candles.first['source'].toString()),style: const TextStyle(color:_muted,fontSize:9)),
-      ]))),
-      const SizedBox(height: 14), const Text('Watchlist',style: TextStyle(fontWeight: FontWeight.bold,fontSize:17)),
-      Text(_quotes.length.toString() + ' instrumen • harga hanya dari feed backend',style: const TextStyle(color:_muted,fontSize:10)),
-      if (_loading && _quotes.isEmpty) const Center(child:CircularProgressIndicator()) else if (_quotes.isEmpty) const Card(child:Padding(padding:EdgeInsets.all(16),child:Text('Belum ada harga. Feed provider belum dikonfigurasi.',style:TextStyle(color:_muted,fontSize:11)))) else ..._quotes.map((x) { final p = double.tryParse((x['change_percent'] ?? '').toString()); return Card(child:ListTile(onTap:() { setState(() { _symbol = x['symbol'].toString(); }); _refresh(silent:true); },title:Text(x['symbol'].toString() + ' • ' + x['display_name'].toString(),style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold)),subtitle:Text((x['exchange_code'] ?? x['asset_class']).toString() + ' • ' + (x['data_status'] ?? 'unavailable').toString(),style:const TextStyle(color:_muted,fontSize:9)),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(_price(x['price'],x['currency']),style:const TextStyle(fontWeight:FontWeight.bold,fontSize:11)),Text(p == null ? '—' : ((p >= 0 ? '+' : '') + p.toStringAsFixed(2) + '%'),style:TextStyle(color:p == null ? _muted : (p >= 0 ? mint : Colors.redAccent),fontSize:10))]))); }),
-      const SizedBox(height:8), const Text('Data kosong atau provider terputus akan ditampilkan apa adanya; MERCIVA tidak membuat angka pasar perkiraan.',style:TextStyle(color:_muted,fontSize:10,height:1.4)),
-    ]));
-  }
+class _MarketWatchCard extends StatelessWidget {
+ final IconData icon;final String tag,name,symbol,price,change;final bool positive;
+ const _MarketWatchCard({required this.icon,required this.tag,required this.name,required this.symbol,required this.price,required this.change,required this.positive});
+ @override Widget build(BuildContext context)=>Card(child:Padding(padding:const EdgeInsets.symmetric(horizontal:13,vertical:14),child:Row(children:[
+ Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFF19363C),borderRadius:BorderRadius.circular(15)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(icon,color:const Color(0xFFD6AD70),size:20),Text(tag,style:const TextStyle(color:Color(0xFFD6AD70),fontSize:7,fontWeight:FontWeight.w900,letterSpacing:.5))])),
+ const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(name,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:14)),const SizedBox(height:3),Text(symbol,style:const TextStyle(color:Colors.grey,fontSize:11))])),
+ const SizedBox(width:6),Column(crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:13)),const SizedBox(height:3),Text(change,style:TextStyle(color:positive?const Color(0xFFD6AD70):Colors.orangeAccent,fontSize:11,fontWeight:FontWeight.w700))]),
+ ])));
 }
-
-class _MarketTag extends StatelessWidget { final String label; const _MarketTag({required this.label}); @override Widget build(BuildContext context) => Container(padding: const EdgeInsets.symmetric(horizontal:8,vertical:5),decoration:BoxDecoration(color:Colors.white.withOpacity(.10),borderRadius:BorderRadius.circular(6)),child:Text(label,style:const TextStyle(color:Colors.white70,fontSize:8,fontWeight:FontWeight.bold))); }
-class _MarketLinePainter extends CustomPainter { final List<double> values; _MarketLinePainter(this.values); @override void paint(Canvas canvas,Size size) { if (values.length < 2) return; final lo=values.reduce((a,b)=>a<b?a:b), hi=values.reduce((a,b)=>a>b?a:b), range=(hi-lo).abs()<0.000001?1.0:hi-lo; final path=Path(); for(var i=0;i<values.length;i++){final x=i*size.width/(values.length-1), y=size.height-8-((values[i]-lo)/range)*(size.height-16); if(i==0){path.moveTo(x,y);}else{path.lineTo(x,y);}} canvas.drawPath(path,Paint()..color=mint..style=PaintingStyle.stroke..strokeWidth=2.2..strokeCap=StrokeCap.round); } @override bool shouldRepaint(covariant _MarketLinePainter old)=>old.values!=values; }
-class MarketStat extends StatelessWidget {
-  final String name,value,change;const MarketStat({super.key,required this.name,required this.value,required this.change});
-  @override Widget build(BuildContext context)=>SizedBox(width:MediaQuery.sizeOf(context).width<600?double.infinity:215,child:Card(child:Padding(padding:const EdgeInsets.all(15),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(name,style:const TextStyle(color:Colors.grey,fontSize:11)),const SizedBox(height:7),Text(value,style:const TextStyle(fontSize:21,fontWeight:FontWeight.w800)),Text(change,style:const TextStyle(color:mint,fontWeight:FontWeight.bold,fontSize:11)),
-  ]))));
+class MarketTrendPainter extends CustomPainter {
+ @override void paint(Canvas c,Size s){
+  final grid=Paint()..color=const Color(0xFF68738C).withOpacity(.16)..strokeWidth=1;
+  for(var i=0;i<4;i++){final y=s.height*i/3;c.drawLine(Offset(0,y),Offset(s.width,y),grid);}
+  const v=[.78,.67,.70,.43,.49,.34,.42,.23,.28,.12,.19,.08];
+  final pts=[for(var i=0;i<v.length;i++)Offset(s.width*i/(v.length-1),s.height*v[i])];
+  final p=Path()..moveTo(pts.first.dx,pts.first.dy);
+  for(var i=1;i<pts.length;i++){final m=(pts[i-1].dx+pts[i].dx)/2;p.quadraticBezierTo(m,pts[i-1].dy,pts[i].dx,pts[i].dy);}
+  final a=Path.from(p)..lineTo(s.width,s.height)..lineTo(0,s.height)..close();
+  c.drawPath(a,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x44D6AD70),Color(0x00D6AD70)]).createShader(Offset.zero&s));
+  c.drawPath(p,Paint()..color=const Color(0x33D6AD70)..style=PaintingStyle.stroke..strokeWidth=8..strokeCap=StrokeCap.round..maskFilter=const MaskFilter.blur(BlurStyle.normal,5));
+  c.drawPath(p,Paint()..color=const Color(0xFFD6AD70)..style=PaintingStyle.stroke..strokeWidth=2.8..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+  for(final q in pts){c.drawCircle(q,4,Paint()..color=const Color(0x33D6AD70));c.drawCircle(q,2.5,Paint()..color=const Color(0xFFD6AD70));}
+ }
+ @override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;
 }
-class Watch extends StatelessWidget {
-  final String name,symbol,price,change;const Watch({super.key,required this.name,required this.symbol,required this.price,required this.change});
-  @override Widget build(BuildContext context)=>Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.show_chart,color:mint)),title:Text(tr(name),style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(symbol),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(price,style:const TextStyle(fontWeight:FontWeight.bold)),Text(change,style:const TextStyle(color:mint,fontSize:11))])));
-}
-class LinePainter extends CustomPainter {
-  @override void paint(Canvas canvas,Size size){
-    final grid=Paint()..color=Colors.grey.withOpacity(.2)..strokeWidth=1;
-    for(var i=0;i<4;i++){final y=size.height*i/3;canvas.drawLine(Offset(0,y),Offset(size.width,y),grid);}
-    const v=[.75,.63,.68,.44,.5,.34,.48,.26,.33,.14,.21,.08,.18];final path=Path();
-    for(var i=0;i<v.length;i++){final p=Offset(size.width*i/(v.length-1),size.height*v[i]);if(i==0){path.moveTo(p.dx,p.dy);}else{path.lineTo(p.dx,p.dy);}}
-    canvas.drawPath(path,Paint()..color=mint..strokeWidth=3..style=PaintingStyle.stroke..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
-  }
-  @override bool shouldRepaint(covariant CustomPainter old)=>false;
-}
-
 class PortfolioPage extends StatelessWidget {
-  const PortfolioPage({super.key});
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
-    final l=DemoLedger.instance;
-    final total=l.netWorth;
-    int pct(double v)=>total<=0?0:((v/total)*100).round().clamp(0,100);
-    return Frame(title:tr('Portfolio'),subtitle:'Ringkasan kas dan aset usaha berdasarkan transaksi demo.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        const Text('TOTAL ASET BERSIH (DEMO)',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),
-        const SizedBox(height:8),Text(rupiah(total),style:const TextStyle(fontSize:29,fontWeight:FontWeight.w900)),
-        Text('Laba / rugi operasional: '+rupiah(l.profit),style:TextStyle(color:l.profit>=0?mint:Colors.orange,fontWeight:FontWeight.bold,fontSize:12)),
-      ]))),
-      const SizedBox(height:18),const Text('Komposisi aset',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:10),
-      Allocation(name:'Kas tersedia',amount:rupiah(l.balance),percent:pct(l.balance),color:mint),
-      Allocation(name:'Persediaan',amount:rupiah(l.inventoryValue),percent:pct(l.inventoryValue),color:const Color(0xFF7FA8FF)),
-      Allocation(name:'Aset / peralatan',amount:rupiah(l.assetValue),percent:pct(l.assetValue),color:const Color(0xFFFFB45C)),
-      const SizedBox(height:12),const InfoBox(title:'Sumber data',body:'Nilai kas, persediaan, dan aset dihitung dari transaksi yang Anda catat. Utang dan penyusutan belum dimodelkan pada versi demo ini.'),
-      const Disclaimer(),
-    ]));
-  });
+ const PortfolioPage({super.key});
+ @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
+  final l=DemoLedger.instance,total=l.netWorth;
+  int pct(double v)=>total<=0?0:((v/total)*100).round().clamp(0,100);
+  return Frame(title:tr('Portfolio'),subtitle:'Ringkasan kas dan aset usaha berdasarkan transaksi demo.',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    const Text('TOTAL ASET BERSIH (DEMO)',style:TextStyle(fontSize:10,color:Colors.grey,letterSpacing:1)),const SizedBox(height:8),
+    Text(rupiah(total),style:const TextStyle(fontSize:29,fontWeight:FontWeight.w900)),
+    Text('Laba / rugi operasional: '+rupiah(l.profit),style:TextStyle(color:l.profit>=0?mint:Colors.orange,fontWeight:FontWeight.bold,fontSize:12)),
+   ]))),
+   const SizedBox(height:18),const Text('Komposisi aset',style:TextStyle(fontWeight:FontWeight.bold,fontSize:17)),const SizedBox(height:12),
+   Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(children:[
+    SizedBox(width:210,height:210,child:CustomPaint(painter:PortfolioDonutPainter(values:[l.balance,l.inventoryValue,l.assetValue],total:total),child:Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
+     const Text('TOTAL ASET',style:TextStyle(color:Colors.grey,fontSize:9,letterSpacing:1)),const SizedBox(height:5),FittedBox(fit:BoxFit.scaleDown,child:Text(rupiah(total),style:const TextStyle(fontSize:17,fontWeight:FontWeight.w900))),
+    ])))),
+    const SizedBox(height:16),
+    Allocation(name:'Kas tersedia',amount:rupiah(l.balance),percent:pct(l.balance),color:const Color(0xFFD6AD70)),
+    Allocation(name:'Persediaan',amount:rupiah(l.inventoryValue),percent:pct(l.inventoryValue),color:const Color(0xFF7FA8FF)),
+    Allocation(name:'Aset / peralatan',amount:rupiah(l.assetValue),percent:pct(l.assetValue),color:const Color(0xFFFFB45C)),
+   ]))),
+   const SizedBox(height:12),const InfoBox(title:'Sumber data',body:'Nilai kas, persediaan, dan aset dihitung dari transaksi yang Anda catat. Utang dan penyusutan belum dimodelkan pada versi demo ini.'),const Disclaimer(),
+  ]));
+ });
+}
+class PortfolioDonutPainter extends CustomPainter {
+ final List<double> values;final double total;
+ PortfolioDonutPainter({required this.values,required this.total});
+ @override void paint(Canvas c,Size s){
+  const colors=[Color(0xFFD6AD70),Color(0xFF7FA8FF),Color(0xFFFFB45C)];
+  final rect=Rect.fromLTWH(8,8,s.width-16,s.height-16);
+  c.drawArc(rect,0,math.pi*2,false,Paint()..color=const Color(0xFF293044)..style=PaintingStyle.stroke..strokeWidth=22);
+  if(total<=0)return;
+  var start=-math.pi/2;
+  for(var i=0;i<values.length;i++){final sweep=(values[i].clamp(0,total)/total)*math.pi*2;if(sweep>0)c.drawArc(rect,start,sweep,false,Paint()..color=colors[i]..style=PaintingStyle.stroke..strokeWidth=22);start+=sweep;}
+ }
+ @override bool shouldRepaint(covariant PortfolioDonutPainter old)=>old.values!=values||old.total!=total;
 }
 class Allocation extends StatelessWidget {
-  final String name,amount;final int percent;final Color color;
-  const Allocation({super.key,required this.name,required this.amount,required this.percent,required this.color});
-  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:15),child:Column(children:[
-    Row(children:[Expanded(child:Text(name,style:const TextStyle(fontWeight:FontWeight.w600))),Text(amount,style:const TextStyle(fontWeight:FontWeight.bold)),const SizedBox(width:8),Text('$percent%',style:const TextStyle(color:Colors.grey,fontSize:11))]),
-    const SizedBox(height:7),ClipRRect(borderRadius:BorderRadius.circular(20),child:LinearProgressIndicator(value:percent/100,minHeight:8,color:color,backgroundColor:Colors.grey.withOpacity(.15))),
-  ]));
+ final String name,amount;final int percent;final Color color;
+ const Allocation({super.key,required this.name,required this.amount,required this.percent,required this.color});
+ @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.symmetric(vertical:7),child:Row(children:[
+  Container(width:10,height:10,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:9),
+  Expanded(child:Text(name,style:const TextStyle(fontWeight:FontWeight.w600,fontSize:12))),Text(amount,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:12)),
+  const SizedBox(width:8),SizedBox(width:34,child:Text('$percent%',textAlign:TextAlign.end,style:const TextStyle(color:Colors.grey,fontSize:11))),
+ ]));
 }
-
 class AiPage extends StatefulWidget {
-  const AiPage({super.key});@override State<AiPage> createState()=>_AiPageState();
+ const AiPage({super.key});@override State<AiPage> createState()=>_AiPageState();
 }
 class _AiPageState extends State<AiPage>{
-  final input=TextEditingController();final messages=<String>['Halo! Saya MERCIVA AI. Saya dapat membantu menjelaskan konsep keuangan, anggaran, dan skenario bisnis.'];
-  @override void dispose(){input.dispose();super.dispose();}
-  void send(){final s=input.text.trim();if(s.isEmpty)return;setState((){messages.add('Anda: '+s);messages.add('MERCIVA AI • ANALISIS DEMO: Saldo tersedia '+rupiah(DemoLedger.instance.balance)+'. Total pendapatan '+rupiah(DemoLedger.instance.income)+', pengeluaran '+rupiah(DemoLedger.instance.expense)+', dan laba/rugi '+rupiah(DemoLedger.instance.profit)+'. '+(DemoLedger.instance.profit>=0?'Saat ini simulasi mencatat surplus. Pantau biaya dan pertahankan arus kas positif.':'Saat ini simulasi mencatat defisit. Evaluasi pengeluaran dan tingkatkan pendapatan.')+' Analisis ini memakai perhitungan lokal, bukan AI online.' );input.clear();});}
-  @override Widget build(BuildContext context)=>Frame(title:tr('MERCIVA AI'),subtitle:tr('Asisten untuk memahami konsep dan keputusan finansial.'),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Card(child:Padding(padding:const EdgeInsets.all(17),child:Column(children:[
-      const Row(children:[CircleAvatar(backgroundColor:Color(0x2242D6A0),child:Icon(Icons.auto_awesome,color:mint)),SizedBox(width:10),Text('MERCIVA Assistant',style:TextStyle(fontWeight:FontWeight.bold)),Spacer(),Chip(label:Text('DEMO'))]),
-      const SizedBox(height:12),for(final m in messages)Container(width:double.infinity,margin:const EdgeInsets.only(bottom:8),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Theme.of(context).scaffoldBackgroundColor,borderRadius:BorderRadius.circular(13)),child:Text(m,style:const TextStyle(fontSize:13))),
-      Row(children:[Expanded(child:TextField(controller:input,onSubmitted:(_)=>send(),decoration:const InputDecoration(hintText:'Tanyakan tentang keuangan...',border:OutlineInputBorder(),isDense:true))),const SizedBox(width:8),IconButton.filled(onPressed:send,icon:const Icon(Icons.send))]),
-    ]))),
-    const SizedBox(height:14),const Text('Contoh pertanyaan',style:TextStyle(fontWeight:FontWeight.bold)),
-    Wrap(spacing:8,children:['Cara membuat anggaran','Apa itu arus kas?','Jelaskan diversifikasi'].map((s)=>ActionChip(label:Text(s),onPressed:()=>setState(()=>input.text=s))).toList()),
-    const Disclaimer(),
-  ]));
+ final input=TextEditingController();final scroll=ScrollController();final messages=<Map<String,String>>[];
+ @override void dispose(){input.dispose();scroll.dispose();super.dispose();}
+ void send([String? suggestion]){
+  final question=(suggestion??input.text).trim();if(question.isEmpty)return;
+  final l=DemoLedger.instance;
+  final answer='Berdasarkan simulasi usaha Anda, saldo tersedia '+rupiah(l.balance)+', pendapatan '+rupiah(l.income)+', pengeluaran '+rupiah(l.expense)+', dan laba/rugi '+rupiah(l.profit)+'. '+(l.profit>=0?'Simulasi saat ini menunjukkan surplus. Pantau arus kas dan biaya secara berkala.':'Simulasi saat ini menunjukkan defisit. Tinjau kembali pengeluaran dan sumber pendapatan.')+'\n\nJawaban ini merupakan analisis demo lokal, bukan AI online.';
+  setState(()=>messages.addAll([{'role':'user','text':question},{'role':'assistant','text':answer}]));
+  input.clear();
+  WidgetsBinding.instance.addPostFrameCallback((_){if(scroll.hasClients)scroll.animateTo(scroll.position.maxScrollExtent,duration:const Duration(milliseconds:260),curve:Curves.easeOut);});
+ }
+ @override Widget build(BuildContext context){
+  final started=messages.isNotEmpty;
+  return Padding(padding:EdgeInsets.all(MediaQuery.sizeOf(context).width<600?16:26),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1050),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   Text(tr('MERCIVA AI'),style:const TextStyle(fontSize:25,fontWeight:FontWeight.w800)),const SizedBox(height:5),
+   Text(tr('Asisten untuk memahami konsep dan keputusan finansial.'),style:TextStyle(color:Theme.of(context).colorScheme.onSurface.withOpacity(.58))),
+   const SizedBox(height:14),
+   Expanded(child:Container(width:double.infinity,decoration:BoxDecoration(color:const Color(0xFF151B2E),borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFF68738C).withOpacity(.28))),child:Column(children:[
+    Padding(padding:const EdgeInsets.fromLTRB(15,13,15,12),child:Row(children:[
+     Container(width:42,height:42,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70))),
+     const SizedBox(width:10),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MERCIVA Assistant',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),Text('Financial companion • Demo',style:TextStyle(color:Colors.white54,fontSize:10))])),
+     const Chip(label:Text('DEMO',style:TextStyle(fontSize:10)),visualDensity:VisualDensity.compact),
+    ])),
+    const Divider(height:1,color:Color(0xFF30384D)),
+    Expanded(child:started?ListView.builder(controller:scroll,padding:const EdgeInsets.all(14),itemCount:messages.length,itemBuilder:(context,index){
+     final m=messages[index],user=m['role']=='user';
+     return Align(alignment:user?Alignment.centerRight:Alignment.centerLeft,child:Container(constraints:BoxConstraints(maxWidth:MediaQuery.sizeOf(context).width*.82),margin:const EdgeInsets.only(bottom:11),padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),decoration:BoxDecoration(color:user?const Color(0xFF293750):const Color(0xFF0C1222),borderRadius:BorderRadius.circular(16),border:Border.all(color:user?const Color(0xFF46516A):const Color(0xFF29334A))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Text(user?'ANDA':'MERCIVA AI',style:TextStyle(color:user?const Color(0xFFC5CDD9):const Color(0xFFD6AD70),fontSize:9,fontWeight:FontWeight.w900,letterSpacing:.7)),const SizedBox(height:5),Text(m['text']??'',style:const TextStyle(color:Colors.white,fontSize:13,height:1.5)),
+     ])));
+    }):Center(child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+     Container(width:62,height:62,decoration:const BoxDecoration(color:Color(0xFF19363C),shape:BoxShape.circle),child:const Icon(Icons.auto_awesome,color:Color(0xFFD6AD70),size:30)),
+     const SizedBox(height:15),const Text('Halo! Saya MERCIVA AI.',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:18)),
+     const SizedBox(height:7),const Text('Tanyakan hal seputar keuangan, anggaran, arus kas, dan pengelolaan bisnis Anda.',textAlign:TextAlign.center,style:TextStyle(color:Colors.white70,fontSize:13,height:1.5)),
+     const SizedBox(height:22),const Text('CONTOH PERTANYAAN',style:TextStyle(color:Color(0xFFD6AD70),fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1)),const SizedBox(height:10),
+     Wrap(alignment:WrapAlignment.center,spacing:8,runSpacing:8,children:[
+      _AiSuggestion(label:'Cara membuat anggaran',onTap:()=>send('Cara membuat anggaran')),
+      _AiSuggestion(label:'Apa itu arus kas?',onTap:()=>send('Apa itu arus kas?')),
+      _AiSuggestion(label:'Jelaskan diversifikasi',onTap:()=>send('Jelaskan diversifikasi')),
+     ]),
+    ])))),
+    Padding(padding:const EdgeInsets.fromLTRB(12,10,12,12),child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
+     Expanded(child:TextField(controller:input,minLines:1,maxLines:4,onSubmitted:(_)=>send(),style:const TextStyle(color:Colors.white,fontSize:13),decoration:InputDecoration(hintText:'Tanyakan sesuatu kepada MERCIVA...',hintStyle:const TextStyle(color:Colors.white54,fontSize:12),filled:true,fillColor:const Color(0xFF0C1222),contentPadding:const EdgeInsets.symmetric(horizontal:14,vertical:13),border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:BorderSide.none)))),
+     const SizedBox(width:8),SizedBox(width:46,height:46,child:FilledButton(onPressed:()=>send(),style:FilledButton.styleFrom(backgroundColor:const Color(0xFFD6AD70),foregroundColor:const Color(0xFF101522),padding:EdgeInsets.zero,shape:const CircleBorder()),child:const Icon(Icons.arrow_upward_rounded))),
+    ])),
+   ]))),
+  ]))));
+ }
+}
+class _AiSuggestion extends StatelessWidget {
+ final String label;final VoidCallback onTap;
+ const _AiSuggestion({required this.label,required this.onTap});
+ @override Widget build(BuildContext context)=>ActionChip(label:Text(label,style:const TextStyle(fontSize:11)),onPressed:onTap,backgroundColor:const Color(0xFF202B42),side:BorderSide(color:const Color(0xFFD6AD70).withOpacity(.35)),labelStyle:const TextStyle(color:Colors.white));
 }
 
 IconData _businessTypeIcon(String v){switch(v){case 'Kuliner':return Icons.restaurant_rounded;case 'Retail / Toko':return Icons.storefront_rounded;case 'Kafe / Restoran':return Icons.local_cafe_rounded;case 'Fashion':return Icons.checkroom_rounded;case 'Manufaktur':return Icons.precision_manufacturing_rounded;case 'Pertanian':return Icons.agriculture_rounded;case 'Jasa / Konsultan':return Icons.support_agent_rounded;case 'E-commerce':return Icons.shopping_cart_checkout_rounded;case 'Teknologi':return Icons.devices_rounded;case 'Konstruksi':return Icons.construction_rounded;case 'Pendidikan':return Icons.school_rounded;default:return Icons.business_center_rounded;}}
