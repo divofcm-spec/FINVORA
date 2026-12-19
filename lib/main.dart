@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'academy_content.dart';
 
@@ -75,7 +76,42 @@ class DemoLedger extends ChangeNotifier {
   }
   void reset(){transactions.clear();stock.clear();stockUnitCost.clear();openingBalance=100000000;businessType='Kuliner';costOfGoodsSold=0;_save();notifyListeners();}
 }
-String rupiah(double n) => 'Rp ' + n.round().toString();
+String formatThousands(num value) {
+  final negative = value < 0;
+  final digits = value.abs().round().toString();
+  final grouped = digits.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => '.',
+  );
+  return negative ? '-$grouped' : grouped;
+}
+
+String rupiah(double n) => 'Rp ${formatThousands(n)}';
+
+class ThousandsSeparatorInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final raw = newValue.text.replaceAll('.', '');
+    if (raw.isEmpty) return newValue.copyWith(text: '');
+    final parts = raw.split(',');
+    if (parts.length > 2) return oldValue;
+    final digits = parts.first.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.isEmpty) return oldValue;
+    final grouped = formatThousands(int.tryParse(digits) ?? 0);
+    final decimals = parts.length == 2
+        ? ',${parts[1].replaceAll(RegExp(r'[^0-9]'), '')}'
+        : '';
+    final formatted = grouped + decimals;
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
+      composing: TextRange.empty,
+    );
+  }
+}
 
 
 const mint = Color(0xFFD6AD70); // Champagne gold
@@ -85,9 +121,9 @@ const ivory = Color(0xFFF2EEE7);
 const slateBlue = Color(0xFF68738C);
 
 
-class FinvoraLogoMark extends StatelessWidget {
+class MercivaLogoMark extends StatelessWidget {
   final double size;
-  const FinvoraLogoMark({super.key, this.size = 40});
+  const MercivaLogoMark({super.key, this.size = 40});
   @override
   Widget build(BuildContext context) => SizedBox(
     width: size,
@@ -157,7 +193,7 @@ class _MercivaSplashState extends State<MercivaSplash> {
       backgroundColor: bg,
       body: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          FinvoraLogoMark(size: 112),
+          MercivaLogoMark(size: 112),
           const SizedBox(height: 14),
           Text('M E R C I V A', textAlign: TextAlign.center,
             style: TextStyle(color: ink, fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: 3.2)),
@@ -184,7 +220,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
     ];
     return Scaffold(
       appBar: (wide || selected != 0) ? AppBar(automaticallyImplyLeading:false,title:Row(children:[
-        const FinvoraLogoMark(size:34),
+        const MercivaLogoMark(size:34),
         const SizedBox(width:10),const Text('MERCIVA',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),
         const SizedBox(width:8),Text(tr('• Financial Intelligence'),style:TextStyle(fontSize:11,color:Theme.of(context).colorScheme.onSurface.withOpacity(.55))),
       ]),actions:[IconButton(onPressed:()=>showDialog(context:context,builder:(c)=>AlertDialog(title:Text(tr('Notifikasi')),content:Text(tr('Belum ada notifikasi baru.')),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:Text(tr('Tutup')))])),icon:const Icon(Icons.notifications_none_rounded)),const SizedBox(width:8)]) : null,
@@ -197,7 +233,7 @@ class _FinvoraShellState extends State<FinvoraShell> {
           ),
           child:Column(children:[
             Padding(padding:const EdgeInsets.fromLTRB(18,20,18,18),child:Row(children:[
-              const FinvoraLogoMark(size:39),const SizedBox(width:10),
+              const MercivaLogoMark(size:39),const SizedBox(width:10),
               Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                 const Text('MERCIVA',style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,letterSpacing:1.4)),
                 Text(tr('Financial Intelligence Platform'),style:const TextStyle(fontSize:8,color:Color(0xFF9AA8BE))),
@@ -333,7 +369,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
         SegmentedButton<bool>(segments:[ButtonSegment(value:false,label:Text(tr('Pengeluaran')),icon:Icon(Icons.north_east)),ButtonSegment(value:true,label:Text(tr('Pendapatan')),icon:Icon(Icons.south_west))],selected:{isIncome},onSelectionChanged:(v)=>setModal(() { isIncome=v.first; category=isIncome?'Penjualan':'Operasional'; })),
         const SizedBox(height:12),
         TextField(controller:titleCtrl,decoration:InputDecoration(labelText:tr('Nama transaksi'),hintText:tr('Contoh: Beli bahan baku'))),
-        TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:tr('Nominal (Rp)'),hintText:tr('Contoh: 250000'))),
+        TextField(controller:amountCtrl,keyboardType:const TextInputType.numberWithOptions(decimal:true),inputFormatters:[ThousandsSeparatorInputFormatter()],decoration:InputDecoration(labelText:tr('Nominal (Rp)'),hintText:tr('Contoh: 250000'))),
         const SizedBox(height:8),
         DropdownButtonFormField<String>(value:category,decoration:InputDecoration(labelText:tr('Kategori')),items:(isIncome?['Penjualan','Jasa','Pendapatan lain']:['Persediaan','Produksi','Gaji','Operasional','Sewa','Transportasi','Pemasaran','Aset','Ekspansi','Lainnya']).map((v)=>DropdownMenuItem(value:v,child:Text(tr(v)))).toList(),onChanged:(v)=>setModal(()=>category=v??category)),
         TextField(controller:noteCtrl,decoration:InputDecoration(labelText:tr('Catatan (opsional)'))),
@@ -395,7 +431,7 @@ class DashboardPage extends StatelessWidget {
             padding:EdgeInsets.fromLTRB(compact?18:28,compact?8:22,compact?18:28,compact?14:28),
             child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:850),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
               Row(children:[
-                FinvoraLogoMark(size:compact?40:48),const SizedBox(width:9),
+                MercivaLogoMark(size:compact?40:48),const SizedBox(width:9),
                 Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Text('MERCIVA',style:TextStyle(fontSize:compact?22:26,fontWeight:FontWeight.w900,letterSpacing:1.2,color:primaryText)),
                   Text(tr('Build. Manage. Grow.'),style:TextStyle(fontSize:10,color:secondaryText)),
@@ -765,7 +801,7 @@ class _BusinessPageState extends State<BusinessPage> {
     final name=TextEditingController(text:title),amount=TextEditingController(),note=TextEditingController();
     final ok=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:Text(title),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
       TextField(controller:name,decoration:InputDecoration(labelText:tr('Keterangan'))),
-      TextField(controller:amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:tr('Nominal (Rp)'))),
+      TextField(controller:amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),inputFormatters:[ThousandsSeparatorInputFormatter()],decoration:InputDecoration(labelText:tr('Nominal (Rp)'))),
       TextField(controller:note,decoration:InputDecoration(labelText:tr('Catatan'))),
     ])),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(c,true),child:Text(tr('Simpan')))]));
     if(ok==true){final n=double.tryParse(amount.text.replaceAll('.','').replaceAll(',','.').trim());if(n==null||n<=0||(!income&&n>DemoLedger.instance.balance)){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(tr('Nominal tidak valid atau saldo tidak cukup.'))));}else{DemoLedger.instance.add(DemoTransaction(id:DateTime.now().microsecondsSinceEpoch.toString(),title:name.text.trim().isEmpty?title:name.text.trim(),category:category,amount:n,isIncome:income,date:DateTime.now(),note:note.text.trim()));}}
@@ -782,8 +818,8 @@ class _BusinessPageState extends State<BusinessPage> {
     item.dispose();qty.dispose();amount.dispose();
   }
   Future<void> _capital() async {
-    final c=TextEditingController(text:DemoLedger.instance.openingBalance.round().toString());
-    final ok=await showDialog<bool>(context:context,builder:(x)=>AlertDialog(title:Text(tr('Atur modal awal')),content:TextField(controller:c,keyboardType:TextInputType.number,decoration:InputDecoration(labelText:tr('Modal awal (Rp)'))),actions:[TextButton(onPressed:()=>Navigator.pop(x,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(x,true),child:Text(tr('Simpan')))]));
+    final c=TextEditingController(text:formatThousands(DemoLedger.instance.openingBalance));
+    final ok=await showDialog<bool>(context:context,builder:(x)=>AlertDialog(title:Text(tr('Atur modal awal')),content:TextField(controller:c,keyboardType:TextInputType.number,inputFormatters:[ThousandsSeparatorInputFormatter()],decoration:InputDecoration(labelText:tr('Modal awal (Rp)'))),actions:[TextButton(onPressed:()=>Navigator.pop(x,false),child:Text(tr('Batal'))),FilledButton(onPressed:()=>Navigator.pop(x,true),child:Text(tr('Simpan')))]));
     if(ok==true){final n=double.tryParse(c.text.replaceAll('.','').replaceAll(',','.'));if(n!=null&&n>0)DemoLedger.instance.setOpeningBalance(n);}c.dispose();
   }
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:DemoLedger.instance,builder:(context,_) {
