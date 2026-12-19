@@ -365,7 +365,7 @@ class DashboardPage extends StatelessWidget {
               ]),
               SizedBox(height:compact?15:20),
               _DashboardPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),const Expanded(child:Text(tr('Performa Bisnis'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill('30 Hari')]),
+                Row(children:[const Icon(Icons.query_stats_rounded,color:Color(0xFFD6AD70),size:22),const SizedBox(width:8),const Expanded(child:Text(tr('Performa Bisnis'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),_smallPill(context,'30 Hari')]),
                 const SizedBox(height:10),SizedBox(height:compact?142:180,child:CustomPaint(painter:FinvoraDashboardChart(),child:const SizedBox.expand())),
                 const SizedBox(height:4),const Row(mainAxisAlignment:MainAxisAlignment.center,children:[
                   _LegendDot(color:Color(0xFFD6AD70),label:'Pendapatan'),SizedBox(width:18),_LegendDot(color:Color(0xFF9B8B70),label:'Laba'),
@@ -379,7 +379,7 @@ class DashboardPage extends StatelessWidget {
                   const SizedBox(height:4),Text(l.businessType,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:14)),
                   Text(tr('Bisnis simulasi Anda'),style:TextStyle(color:Color(0xFFB9B4A9),fontSize:10)),
                 ])),
-                _smallPill('Aktif',green:true),
+                _smallPill(context,'Aktif',green:true),
               ])),
               SizedBox(height:compact?15:20),
               Row(children:[const Icon(Icons.bolt_rounded,color:Color(0xFFFFC44D),size:22),const SizedBox(width:7),const Expanded(child:Text(tr('Menu Cepat'),style:TextStyle(color:Colors.white,fontSize:16,fontWeight:FontWeight.w800))),TextButton(onPressed:()=>onGo(1),child:Text(tr('Lihat Semua  ›'),style:TextStyle(color:Color(0xFFB9B4A9),fontSize:11)))]),
@@ -402,12 +402,12 @@ class DashboardPage extends StatelessWidget {
     });
 }
 Widget _roundHeaderButton(IconData icon)=>Container(width:37,height:37,decoration:BoxDecoration(color:Colors.white.withOpacity(.08),shape:BoxShape.circle,border:Border.all(color:Colors.white.withOpacity(.16))),child:Icon(icon,color:Colors.white,size:20));
-Widget _smallPill(String text,{bool green=false}) {
+Widget _smallPill(BuildContext context,String text,{bool green=false}) {
   final dark=Theme.of(context).brightness==Brightness.dark;
   final accent=green?const Color(0xFFD6AD70):const Color(0xFF68738C);
   return Container(
     padding:const EdgeInsets.symmetric(horizontal:10,vertical:6),
-    decoration:BoxDecoration(color:accent.withOpacity(dark?.30:.12),borderRadius:BorderRadius.circular(20),border:Border.all(color:accent.withOpacity(dark?.8:.55))),
+    decoration:BoxDecoration(color:accent.withOpacity(dark ? .30 : .12),borderRadius:BorderRadius.circular(20),border:Border.all(color:accent.withOpacity(dark ? .8 : .55))),
     child:Text(tr(text),style:TextStyle(color:dark?const Color(0xFFF2EEE7):const Color(0xFF344055),fontSize:10,fontWeight:FontWeight.w700)),
   );
 }
