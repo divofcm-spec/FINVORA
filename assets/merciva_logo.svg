@@ -4,9 +4,10 @@
  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE0A2"/><stop offset=".5" stop-color="#D6AD70"/><stop offset="1" stop-color="#A8753C"/></linearGradient>
 </defs>
 <rect width="512" height="512" fill="#080B12"/>
+<g transform="translate(0 30) translate(256 226) scale(1.45) translate(-256 -226)">
 <path d="M105 145 H151 Q164 145 174 157 L221 212 L180 251 L105 178Z" fill="url(#silver)"/>
 <path d="M105 169 L148 211 V279 L105 307Z" fill="url(#silver)"/>
 <path d="M154 279 L297 158 Q311 145 331 145 H350 V192 H334 Q324 192 314 201 L197 294 Q180 307 154 307 H154Z" fill="url(#gold)"/>
 <path d="M308 203 Q327 187 350 187 V300 L308 272Z" fill="url(#gold)"/>
-<text x="256" y="390" text-anchor="middle" fill="#F2EEE7" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="600" letter-spacing="15">MERCIVA</text>
+</g>
 </svg>
