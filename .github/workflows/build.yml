@@ -34,6 +34,7 @@ jobs:
         run: |
           mkdir -p merciva_build/assets
           cp lib/main.dart merciva_build/lib/main.dart
+          cp lib/academy_content.dart merciva_build/lib/academy_content.dart
           python -m pip install --quiet cairosvg
           python -c "import cairosvg; cairosvg.svg2png(url='assets/merciva_logo.svg', write_to='merciva_build/assets/merciva_logo.png', output_width=512, output_height=512)"
           python - <<'PY'
