@@ -740,3 +740,5 @@ class Disclaimer extends StatelessWidget {
   const Disclaimer({super.key});
   @override Widget build(BuildContext context)=>const Padding(padding:EdgeInsets.symmetric(vertical:16),child:Text('Catatan: angka dan grafik pada versi ini adalah data simulasi, bukan data pasar real-time atau rekomendasi investasi.',style:TextStyle(fontSize:10,color:Colors.grey,height:1.5)));
 }
+
+// Trigger APK build for the approved MERCIVA UI refresh.
